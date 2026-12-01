@@ -3120,6 +3120,7 @@ body{padding-top:0!important}
   .sjs-chk{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--text-2);padding:9px 0;cursor:pointer}
   .sjs-chk input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
   @media (max-width:1080px){.sjs-body{grid-template-columns:210px 1fr 262px}}
+  @media (max-width:900px){.sjs-body{grid-template-columns:1fr!important;overflow-y:auto!important;overflow-x:hidden}.sjs-body>*{min-width:0}.sjs-toolbox{border-right:none!important;border-bottom:1px solid var(--border);max-height:210px}.sjs-props{border-left:none!important;border-top:1px solid var(--border)}}
   .lib-cat{font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;margin:18px 0 9px}
   .lib-q{padding:11px 13px;border-radius:12px;border:1.5px solid var(--border);font-size:13px;cursor:pointer;background:var(--surface);transition:transform .14s cubic-bezier(.2,.8,.2,1),border-color .14s,box-shadow .14s,background .14s;display:flex;align-items:center;gap:12px;margin-bottom:8px}
   .lib-q:hover{border-color:rgba(63,110,153,.30);background:#fff;box-shadow:0 5px 16px rgba(58,65,64,.07);transform:translateY(-1px)}
@@ -3138,6 +3139,7 @@ body{padding-top:0!important}
   .survey-list-name{font-size:14px;font-weight:700;font-family:&quot;Manrope&quot;}
   .survey-list-meta{font-size:12px;color:var(--text-3);margin-top:3px}
   .survey-list-actions{display:flex;gap:8px;align-items:center}
+  @media(max-width:600px){#smTab-library .survey-list-card{flex-wrap:wrap}#smTab-library .survey-list-card>*{min-width:0}#smTab-library .survey-list-actions{width:100%;flex-wrap:wrap}}
 
   /* ── INJECTED VISUALS ── */
   .viz-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch}
