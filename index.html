@@ -6206,11 +6206,12 @@ function tbMarkAllRead(e){e.stopPropagation();document.querySelectorAll('#tbNoti
 function tbNotifViewAll(e){e.stopPropagation();tbCloseNotif();if(window.toast)toast('Opening all notifications…','info');}
 </script>
 <button id=&quot;mobMenuBtn&quot; onclick=&quot;toggleMobSidebar()&quot; aria-label=&quot;Open menu&quot;><i data-lucide='menu'></i></button>
+<div id=&quot;mobLogo&quot; aria-hidden=&quot;true&quot;></div>
 <div id=&quot;mobOverlay&quot; onclick=&quot;toggleMobSidebar()&quot;></div>
 <script>
 function toggleMobSidebar(){var s=document.querySelector('.sidebar'),o=document.getElementById('mobOverlay');if(!s)return;var open=s.classList.toggle('mob-open');if(o)o.classList.toggle('show',open);}
 function closeMobSidebar(){var s=document.querySelector('.sidebar'),o=document.getElementById('mobOverlay');if(s)s.classList.remove('mob-open');if(o)o.classList.remove('show');}
-(function(){function setup(){document.querySelectorAll('.sidebar .nav-item').forEach(function(n){n.addEventListener('click',function(){if(window.innerWidth<=900)closeMobSidebar();});});if(window.lucide)lucide.createIcons();}if(document.readyState!=='loading')setup();else document.addEventListener('DOMContentLoaded',setup);})();
+(function(){function setup(){var _lg=document.getElementById('mobLogo');var _si=document.querySelector('.sidebar-logo-img');if(_lg&&_si&&!_lg.firstChild){_lg.appendChild(_si.cloneNode(true));}document.querySelectorAll('.sidebar .nav-item').forEach(function(n){n.addEventListener('click',function(){if(window.innerWidth<=900)closeMobSidebar();});});if(window.lucide)lucide.createIcons();}if(document.readyState!=='loading')setup();else document.addEventListener('DOMContentLoaded',setup);})();
 </script>
 <!-- ═══ FEATURES: push notifications · desktop high-risk alert · voice+chat assistant ═══ -->
 <style id=&quot;feat-notify-assistant&quot;>
@@ -8547,6 +8548,9 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
 </script>
 <style>
 body:not(.rh-authed) #mobMenuBtn,body:not(.rh-authed) #mobOverlay{display:none!important}
+#mobLogo{display:none}
+body:not(.rh-authed) #mobLogo{display:none!important}
+@media(max-width:900px){body.rh-authed #mobLogo{display:flex;align-items:center;position:fixed;top:12px;left:64px;height:42px;z-index:256}#mobLogo img{height:22px;width:auto;display:block}}
 @media(max-width:900px){
   .rl-pills{flex-wrap:wrap!important}
   table.rtable{min-width:0!important;width:100%;display:block}
