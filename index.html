@@ -6207,6 +6207,7 @@ function tbNotifViewAll(e){e.stopPropagation();tbCloseNotif();if(window.toast)to
 </script>
 <button id=&quot;mobMenuBtn&quot; onclick=&quot;toggleMobSidebar()&quot; aria-label=&quot;Open menu&quot;><i data-lucide='menu'></i></button>
 <div id=&quot;mobLogo&quot; aria-hidden=&quot;true&quot;></div>
+<div id=&quot;mobTopbar&quot; aria-hidden=&quot;true&quot;></div>
 <div id=&quot;mobOverlay&quot; onclick=&quot;toggleMobSidebar()&quot;></div>
 <script>
 function toggleMobSidebar(){var s=document.querySelector('.sidebar'),o=document.getElementById('mobOverlay');if(!s)return;var open=s.classList.toggle('mob-open');if(o)o.classList.toggle('show',open);}
@@ -8551,6 +8552,8 @@ body:not(.rh-authed) #mobMenuBtn,body:not(.rh-authed) #mobOverlay{display:none!i
 #mobLogo{display:none}
 body:not(.rh-authed) #mobLogo{display:none!important}
 @media(max-width:900px){body.rh-authed #mobLogo{display:flex;align-items:center;position:fixed;top:12px;left:64px;height:42px;z-index:256}#mobLogo img{height:22px;width:auto;display:block}}
+#mobTopbar{display:none}
+@media(max-width:900px){body.rh-authed #mobTopbar{display:block;position:fixed;top:0;left:0;right:0;height:66px;background:rgba(241,241,245,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(60,70,60,.09);box-shadow:0 2px 10px rgba(30,41,59,.05);z-index:254}}
 @media(max-width:900px){
   .rl-pills{flex-wrap:wrap!important}
   table.rtable{min-width:0!important;width:100%;display:block}
