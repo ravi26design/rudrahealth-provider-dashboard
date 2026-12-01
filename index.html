@@ -2760,6 +2760,10 @@ body{padding-top:0!important}
   .freq-chip:hover{border-color:var(--accent);color:var(--accent)}
   .freq-chip.sel{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
   .channel-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  /* Trigger-type grid: 4 cards per row, rest wrap below */
+  #wizStep1 .channel-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  #wizStep1 .channel-btn{min-width:0}
+  @media(max-width:620px){#wizStep1 .channel-row{grid-template-columns:repeat(2,1fr)}}
   .channel-btn{flex:1;min-width:90px;padding:14px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);text-align:center;cursor:pointer;font-size:13px;font-weight:600;transition:.15s;background:var(--surface)}
   .channel-btn:hover{border-color:var(--accent)}
   .channel-btn.sel{border-color:var(--accent);background:var(--surface);color:var(--accent)}
