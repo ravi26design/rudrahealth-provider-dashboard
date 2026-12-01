@@ -4884,6 +4884,11 @@ body{padding-top:0!important}
   .bday-when #bdayWhen{min-width:140px}
   .bday-when select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(44,99,157,.16)}
   .bday-when > span{color:#6E766C;font-weight:600}
+  .bday-when input[type=time]{height:40px;padding:0 10px 0 13px;border:1.5px solid #DBE2DA;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;color:#20261F;background:#fff;box-sizing:border-box;outline:none;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .bday-when input[type=time]:hover{border-color:#C3CEBF}
+  .bday-when input[type=time]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,99,157,.16)}
+  .bday-when input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.55;padding:4px;margin-left:2px;border-radius:7px;transition:opacity .15s,background .15s}
+  .bday-when input[type=time]::-webkit-calendar-picker-indicator:hover{opacity:1;background:#EAF0E8}
   .bday-when.on-day .bday-off{display:none}
   .channel-btn{position:relative}
   .channel-btn::before{content:'';position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:6px;border:1.5px solid #CBD3CB;background:#fff;box-sizing:border-box;transition:.15s}
