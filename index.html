@@ -5943,7 +5943,7 @@ body{padding-top:0!important}
     <div class=&quot;grid-2&quot;>
       <div class=&quot;field&quot;><label>First Name (Preferred)</label><input type=&quot;text&quot; placeholder=&quot;First&quot;></div>
       <div class=&quot;field&quot;><label>Last name</label><input type=&quot;text&quot; placeholder=&quot;Last&quot;></div>
-      <div class=&quot;field&quot;><label>Date of birth</label><input type=&quot;date&quot;></div>
+      <div class=&quot;field&quot;><label>Date of birth</label><div class=&quot;rh-datewrap&quot;><input type=&quot;text&quot; class=&quot;rh-date&quot; readonly placeholder=&quot;dd/mm/yyyy&quot;><i data-lucide='calendar' class='rh-date-ic'></i></div></div>
       <div class=&quot;field&quot;><label>Phone</label><input type=&quot;tel&quot; placeholder=&quot;+1 (555) 000-0000&quot;></div>
       <div class=&quot;field&quot;><label>Diagnosis</label><select><option>OUD</option><option>AUD</option><option>SUD</option><option>Co-occurring</option></select></div>
       <div class=&quot;field&quot;><label>Assigned clinician</label><select><option>Dr. Rivera</option><option>L. Chen</option></select></div>
@@ -5953,7 +5953,7 @@ body{padding-top:0!important}
       <div class=&quot;field&quot;><label>Contingency level</label><select><option>High</option><option>Low</option><option selected>No Contingency</option></select></div>
     </div>
     <div class=&quot;grid-2&quot;>
-      <div class=&quot;field&quot;><label>Start date</label><input type=&quot;date&quot;></div>
+      <div class=&quot;field&quot;><label>Start date</label><div class=&quot;rh-datewrap&quot;><input type=&quot;text&quot; class=&quot;rh-date&quot; readonly placeholder=&quot;dd/mm/yyyy&quot;><i data-lucide='calendar' class='rh-date-ic'></i></div></div>
       <div class=&quot;field&quot;><label>Duration</label><input type=&quot;text&quot; placeholder=&quot;e.g. 60 days&quot;></div>
     </div>
     <div class=&quot;modal-footer&quot;>
@@ -5963,6 +5963,64 @@ body{padding-top:0!important}
   </div>
 </div>
 
+<style>
+.rh-datewrap{position:relative}
+.rh-datewrap .rh-date{padding-right:40px;cursor:pointer}
+.rh-date-ic{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#6E766C;pointer-events:none}
+.rh-date-ic svg{width:17px;height:17px}
+.rhcal{position:fixed;z-index:3000;width:288px;background:#fff;border:1px solid #E7EAEC;border-radius:16px;box-shadow:0 18px 44px rgba(30,41,59,.18);padding:14px;font-family:inherit;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.rhcal.open{opacity:1;transform:translateY(0);pointer-events:auto}
+.rhcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rhcal-my{font:700 14px/1 Sora,Manrope,sans-serif;color:#20261F}
+.rhcal-nav{width:30px;height:30px;border-radius:9px;border:1px solid #E7EAEC;background:#fff;color:#4A514A;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .13s,border-color .13s}
+.rhcal-nav:hover{background:#F3F5F2;border-color:#D4DAD3}
+.rhcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.rhcal-dow span{text-align:center;font:700 11px/1 Manrope,Inter,sans-serif;color:#9AA0A8;padding:5px 0 7px}
+.rhcal-day{height:34px;border:none;background:none;border-radius:9px;font:600 13px/1 Manrope,Inter,sans-serif;color:#2C3A2F;cursor:pointer;transition:background .12s,color .12s}
+.rhcal-day:hover{background:#EAF0E8}
+.rhcal-day.today{color:var(--accent);box-shadow:inset 0 0 0 1.5px rgba(44,99,157,.4)}
+.rhcal-day.sel{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(44,99,157,.34)}
+.rhcal-day.sel:hover{background:var(--accent)}
+.rhcal-e{height:34px}
+.rhcal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:11px;border-top:1px solid #F1F1F4}
+.rhcal-link{border:none;background:none;color:var(--accent);font:600 12.5px/1 Manrope,Inter,sans-serif;cursor:pointer;padding:5px 8px;border-radius:7px;transition:background .12s}
+.rhcal-link:hover{background:#EEF3FA}
+</style>
+<script>
+(function(){
+  var cal=null,inp=null,view=null,openFlag=false;
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOW=['S','M','T','W','T','F','S'];
+  function pad(n){return (n<10?'0':'')+n;}
+  function fmt(d){return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();}
+  function parse(v){var m=/^([0-9]{2})\/([0-9]{2})\/([0-9]{4})$/.exec(v||'');if(!m)return null;var d=new Date(+m[3],+m[2]-1,+m[1]);d.setHours(0,0,0,0);return isNaN(d.getTime())?null:d;}
+  function ensure(){if(cal)return;cal=document.createElement('div');cal.className='rhcal';document.body.appendChild(cal);cal.addEventListener('mousedown',function(e){e.stopPropagation();});cal.addEventListener('click',onCalClick);}
+  function render(){
+    var y=view.getFullYear(),m=view.getMonth();
+    var start=new Date(y,m,1).getDay();
+    var days=new Date(y,m+1,0).getDate();
+    var sel=parse(inp.value);
+    var today=new Date();today.setHours(0,0,0,0);
+    var h='<div class=\'rhcal-head\'><button type=\'button\' class=\'rhcal-nav\' data-nav=\'-1\'>‹</button><div class=\'rhcal-my\'>'+MON[m]+' '+y+'</div><button type=\'button\' class=\'rhcal-nav\' data-nav=\'1\'>›</button></div><div class=\'rhcal-grid rhcal-dow\'>';
+    for(var i=0;i<7;i++)h+='<span>'+DOW[i]+'</span>';
+    h+='</div><div class=\'rhcal-grid rhcal-days\'>';
+    for(var b=0;b<start;b++)h+='<span class=\'rhcal-e\'></span>';
+    for(var dd=1;dd<=days;dd++){var t=new Date(y,m,dd).getTime();var c='rhcal-day';if(sel&&t===sel.getTime())c+=' sel';if(t===today.getTime())c+=' today';h+='<button type=\'button\' class=\''+c+'\' data-d=\''+dd+'\'>'+dd+'</button>';}
+    h+='</div><div class=\'rhcal-foot\'><button type=\'button\' class=\'rhcal-link\' data-act=\'clear\'>Clear</button><button type=\'button\' class=\'rhcal-link\' data-act=\'today\'>Today</button></div>';
+    cal.innerHTML=h;
+  }
+  function place(){var r=inp.getBoundingClientRect();var cw=cal.offsetWidth||288,ch=cal.offsetHeight||330;var left=r.left;if(left+cw>window.innerWidth-8)left=Math.max(8,window.innerWidth-cw-8);var top=r.bottom+6;if(top+ch>window.innerHeight-8){var ab=r.top-6-ch;top=ab>8?ab:Math.max(8,window.innerHeight-ch-8);}cal.style.left=Math.round(left)+'px';cal.style.top=Math.round(top)+'px';}
+  function openCal(el){ensure();inp=el;var p=parse(el.value);view=p?new Date(p.getTime()):new Date();view.setDate(1);render();cal.classList.add('open');place();openFlag=true;}
+  function closeCal(){if(cal)cal.classList.remove('open');openFlag=false;}
+  function onCalClick(e){var t=e.target;if(!t||!t.getAttribute)return;var nav=t.getAttribute('data-nav');if(nav){view.setMonth(view.getMonth()+(+nav));render();place();return;}var act=t.getAttribute('data-act');if(act==='clear'){inp.value='';closeCal();return;}if(act==='today'){inp.value=fmt(new Date());closeCal();return;}var d=t.getAttribute('data-d');if(d){inp.value=fmt(new Date(view.getFullYear(),view.getMonth(),+d));closeCal();return;}}
+  function bind(el){if(el.__rhb)return;el.__rhb=1;el.addEventListener('click',function(ev){ev.stopPropagation();openCal(this);});}
+  function init(){var l=document.querySelectorAll('.rh-date');for(var i=0;i<l.length;i++)bind(l[i]);}
+  document.addEventListener('mousedown',function(e){if(!openFlag)return;var t=e.target;if(t&&t.classList&&t.classList.contains('rh-date'))return;closeCal();});
+  window.addEventListener('resize',function(){if(openFlag)closeCal();});
+  document.addEventListener('keydown',function(e){if(openFlag&&(e.key==='Escape'||e.keyCode===27))closeCal();});
+  if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
 <div class=&quot;modal-overlay&quot; id=&quot;modalEditPatient&quot; onclick=&quot;closeModal('modalEditPatient')&quot;>
   <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot;>
     <div class=&quot;modal-title&quot;>Edit Patient</div>
