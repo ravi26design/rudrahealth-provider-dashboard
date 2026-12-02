@@ -2751,6 +2751,8 @@ body{padding-top:0!important}
   #sec-triggers #trigTabs{width:100%;border-bottom:1px solid #E4E6EC;padding-bottom:18px}
   #tab-appt-upcoming>.card,#tab-appt-past>.card{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
   #tab-appt-upcoming>.card>.card-header,#tab-appt-past>.card>.card-header{padding:0 2px 4px}
+  #sec-feedback>.card{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+  #sec-feedback>.card>.card-header{padding:0 2px 4px}
   #sec-appointments table.rtable td .flex{flex-wrap:nowrap!important;gap:10px;width:100%}
   #sec-appointments table.rtable td .flex .btn{flex:1 1 auto;padding:10px 10px;font-size:12px;white-space:nowrap;border:1px solid var(--border);border-radius:10px;gap:5px}
   #sec-appointments table.rtable td .flex .btn svg{width:13px;height:13px;flex-shrink:0}
@@ -2940,6 +2942,7 @@ body{padding-top:0!important}
   .modal{background:var(--surface);border-radius:20px;padding:28px;width:100%;max-width:500px;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto}
   .modal-title{font-family:&quot;Manrope&quot;;font-size:18px;font-weight:800;margin-bottom:18px;letter-spacing:-.01em}
   .modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+  @media(max-width:600px){.modal .modal-footer{flex-direction:column;gap:10px}.modal .modal-footer .btn{width:100%;min-width:0}}
   /* compact confirmation modal */
   .modal.modal-sm{max-width:412px;text-align:center;padding:30px 28px 24px}
   .modal.modal-sm .modal-title{margin-bottom:8px}
@@ -3190,6 +3193,8 @@ body{padding-top:0!important}
     .grid-2,.grid-3{grid-template-columns:1fr}
   }
   @media (max-width:560px){.stat-grid{grid-template-columns:1fr}}
+  @media (max-width:600px){#sec-feedback .stat-grid{grid-template-columns:1fr 1fr}}
+  #sec-feedback .stat-valrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
   /* ── TOASTS ── */
   .toast-wrap{position:fixed;bottom:24px;right:24px;left:auto;z-index:1200;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
@@ -6227,7 +6232,7 @@ function tbNotifViewAll(e){e.stopPropagation();tbCloseNotif();if(window.toast)to
 <script>
 function toggleMobSidebar(){var s=document.querySelector('.sidebar'),o=document.getElementById('mobOverlay');if(!s)return;var open=s.classList.toggle('mob-open');if(o)o.classList.toggle('show',open);}
 function closeMobSidebar(){var s=document.querySelector('.sidebar'),o=document.getElementById('mobOverlay');if(s)s.classList.remove('mob-open');if(o)o.classList.remove('show');}
-(function(){function setup(){var _lg=document.getElementById('mobLogo');var _si=document.querySelector('.sidebar-logo-img');if(_lg&&_si&&!_lg.firstChild){_lg.appendChild(_si.cloneNode(true));}document.querySelectorAll('.sidebar .nav-item').forEach(function(n){n.addEventListener('click',function(){if(window.innerWidth<=900)closeMobSidebar();});});if(window.lucide)lucide.createIcons();}if(document.readyState!=='loading')setup();else document.addEventListener('DOMContentLoaded',setup);})();
+(function(){function setup(){var _lg=document.getElementById('mobLogo');var _si=document.querySelector('.sidebar-logo-img');if(_lg&&_si&&!_lg.firstChild){_lg.appendChild(_si.cloneNode(true));}var _fbt=document.querySelectorAll('#sec-feedback .stat-grid .stat-tile');for(var _i=0;_i<_fbt.length;_i++){var _t=_fbt[_i],_del=_t.querySelector('.stat-top .delta'),_val=_t.querySelector('.stat-val');if(_del&&_val&&_val.parentNode&&!_val.parentNode.classList.contains('stat-valrow')){var _r=document.createElement('div');_r.className='stat-valrow';_val.parentNode.insertBefore(_r,_val);_r.appendChild(_val);_r.appendChild(_del);}}document.querySelectorAll('.sidebar .nav-item').forEach(function(n){n.addEventListener('click',function(){if(window.innerWidth<=900)closeMobSidebar();});});if(window.lucide)lucide.createIcons();}if(document.readyState!=='loading')setup();else document.addEventListener('DOMContentLoaded',setup);})();
 </script>
 <!-- ═══ FEATURES: push notifications · desktop high-risk alert · voice+chat assistant ═══ -->
 <style id=&quot;feat-notify-assistant&quot;>
