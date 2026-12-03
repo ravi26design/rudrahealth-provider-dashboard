@@ -5156,7 +5156,7 @@ body{padding-top:0!important}
     <div id=&quot;sec-chat&quot; class=&quot;section hidden&quot;>
       <div class=&quot;topbar&quot;>
         <div><h2>Patient Chat</h2><div class=&quot;desc&quot;>Message patients directly or respond to their messages &middot; reply as a doctor or nurse</div></div>
-        <div class=&quot;pc-top-r&quot;><button class=&quot;pc-ai-btn&quot; onclick=&quot;aiToggle()&quot;><i data-lucide='sparkles'></i> AI Assistant</button><div class=&quot;pc-sender&quot;><span class=&quot;pc-sender-lbl&quot;>Replying as</span><select id=&quot;pcSender&quot; onchange=&quot;pcSenderChange()&quot;><option value=&quot;doctor&quot;>Dr. Rivera &middot; Doctor</option><option value=&quot;nurse&quot;>Nurse Taylor &middot; Nurse</option></select></div></div>
+        <div class=&quot;pc-sender&quot;><span class=&quot;pc-sender-lbl&quot;>Replying as</span><select id=&quot;pcSender&quot; onchange=&quot;pcSenderChange()&quot;><option value=&quot;doctor&quot;>Dr. Rivera &middot; Doctor</option><option value=&quot;nurse&quot;>Nurse Taylor &middot; Nurse</option></select></div>
       </div>
       <style>
       .pc-card{padding:0;overflow:hidden;transform:none!important;transition:none!important;will-change:auto!important}
@@ -5229,6 +5229,7 @@ body{padding-top:0!important}
       .pc-ai-btn:hover{filter:brightness(1.04)}
       .pc-ai-btn:active{transform:translateY(1px)}
       .pc-ai-btn svg{width:16px;height:16px}
+      .pc-ai-side{width:100%;justify-content:center;margin-top:11px;padding:11px 16px}
       body:has(#sec-chat:not(.hidden)) #aiFab{display:none!important}
       @media(max-width:600px){.pc-top-r{width:100%;flex-wrap:wrap;gap:9px}.pc-ai-btn{flex:1 1 auto;justify-content:center}}
       @media(max-width:900px){
@@ -5247,7 +5248,7 @@ body{padding-top:0!important}
       <div class=&quot;card pc-card&quot;>
         <div class=&quot;pc-wrap&quot; id=&quot;pcWrap&quot;>
           <aside class=&quot;pc-list&quot;>
-            <div class=&quot;pc-list-head&quot;><div class=&quot;pc-list-title&quot;>Chats <span class=&quot;pc-unread-pill&quot; id=&quot;pcListUnread&quot;>3</span></div><div class=&quot;pc-search&quot;><i data-lucide='search'></i><input id=&quot;pcSearch&quot; placeholder=&quot;Search patients&quot; oninput=&quot;pcRenderList(this.value)&quot;></div></div>
+            <div class=&quot;pc-list-head&quot;><div class=&quot;pc-list-title&quot;>Chats <span class=&quot;pc-unread-pill&quot; id=&quot;pcListUnread&quot;>3</span></div><div class=&quot;pc-search&quot;><i data-lucide='search'></i><input id=&quot;pcSearch&quot; placeholder=&quot;Search patients&quot; oninput=&quot;pcRenderList(this.value)&quot;></div><button class=&quot;pc-ai-btn pc-ai-side&quot; onclick=&quot;aiToggle()&quot;><i data-lucide='sparkles'></i> AI Assistant</button></div>
             <div class=&quot;pc-items&quot; id=&quot;pcItems&quot;></div>
           </aside>
           <section class=&quot;pc-thread&quot; id=&quot;pcThread&quot;>
