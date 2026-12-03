@@ -5172,7 +5172,7 @@ body{padding-top:0!important}
       .pc-items{overflow-y:auto;flex:1;min-height:0}
       .pc-item{display:flex;gap:12px;align-items:center;padding:11px 15px;cursor:pointer;border-bottom:1px solid #F2F4F7;transition:background .12s}
       .pc-item:hover{background:#F6F8FB}
-      .pc-item.active{background:#E7F0FA}
+      .pc-item.active{background:#EAF2FB;box-shadow:inset 3px 0 0 #2F6DB0}
       .pc-ava{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 14px/1 Sora,Manrope,sans-serif;position:relative}
       .pc-ava-dot{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#3F9D5A;border:2px solid #fff}
       .pc-item-main{flex:1;min-width:0}
@@ -5215,7 +5215,7 @@ body{padding-top:0!important}
       .pc-quick{display:flex;gap:7px;padding:11px 16px 0;flex-wrap:wrap;flex-shrink:0;background:#F7F8FB}
       .pc-chip{background:#E7F0FA;color:#2F6DB0;border:1px solid #D6E6F5;border-radius:999px;padding:6px 13px;font:600 12.5px/1 Manrope,Inter,sans-serif;cursor:pointer}
       .pc-chip:hover{background:#DCEAF8}
-      .pc-composer{display:flex;align-items:flex-end;gap:10px;padding:12px 16px;background:#F7F8FB;flex-shrink:0}
+      .pc-composer{display:flex;align-items:flex-end;gap:10px;padding:12px 16px 6px;background:#F7F8FB;flex-shrink:0}
       .pc-composer textarea{flex:1;resize:none;max-height:120px;min-height:44px;padding:11px 15px;border:1.5px solid #E6E9EF;border-radius:22px;font:500 15px/1.4 Manrope,Inter,sans-serif;outline:none;font-family:inherit;box-sizing:border-box;background:#fff}
       .pc-composer textarea:focus{border-color:#2F6DB0;box-shadow:0 0 0 3px rgba(47,109,176,.12)}
       .pc-send{width:46px;height:46px;border-radius:50%;border:none;background:#2F6DB0;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(47,109,176,.28)}
@@ -5252,7 +5252,7 @@ body{padding-top:0!important}
             <div class=&quot;pc-items&quot; id=&quot;pcItems&quot;></div>
           </aside>
           <section class=&quot;pc-thread&quot; id=&quot;pcThread&quot;>
-            <div class=&quot;pc-th-head&quot;><button class=&quot;pc-back&quot; onclick=&quot;pcBack()&quot; aria-label=&quot;Back&quot;><i data-lucide='arrow-left'></i></button><div class=&quot;pc-th-ava&quot; id=&quot;pcThAva&quot;></div><div class=&quot;pc-th-id&quot;><div class=&quot;pc-th-name&quot; id=&quot;pcThName&quot;></div><div class=&quot;pc-th-sub&quot; id=&quot;pcThSub&quot;></div></div><div class=&quot;pc-th-actions&quot;><button onclick=&quot;pcAct('Calling')&quot; aria-label=&quot;Call&quot;><i data-lucide='phone'></i></button><button onclick=&quot;pcAct('Opening profile for')&quot; aria-label=&quot;Profile&quot;><i data-lucide='user-round'></i></button></div></div>
+            <div class=&quot;pc-th-head&quot;><button class=&quot;pc-back&quot; onclick=&quot;pcBack()&quot; aria-label=&quot;Back&quot;><i data-lucide='arrow-left'></i></button><div class=&quot;pc-th-ava&quot; id=&quot;pcThAva&quot;></div><div class=&quot;pc-th-id&quot;><div class=&quot;pc-th-name&quot; id=&quot;pcThName&quot;></div></div><div class=&quot;pc-th-actions&quot;><button onclick=&quot;pcAct('Calling')&quot; aria-label=&quot;Call&quot;><i data-lucide='phone'></i></button><button onclick=&quot;pcAct('Opening profile for')&quot; aria-label=&quot;Profile&quot;><i data-lucide='user-round'></i></button></div></div>
             <div class=&quot;pc-msgs&quot; id=&quot;pcMsgs&quot;></div>
             <div class=&quot;pc-quick&quot; id=&quot;pcQuick&quot;></div>
             <div class=&quot;pc-composer&quot;><textarea id=&quot;pcInput&quot; rows=&quot;1&quot; placeholder=&quot;Type a message&quot; onkeydown=&quot;pcKey(event)&quot;></textarea><button class=&quot;pc-send&quot; onclick=&quot;pcSend()&quot; aria-label=&quot;Send&quot;><i data-lucide='send-horizontal'></i></button></div>
