@@ -5164,7 +5164,7 @@ body{padding-top:0!important}
       .pc-list{display:flex;flex-direction:column;min-height:0;border-right:1px solid #ECEEF2;background:#fff}
       .pc-list-head{padding:15px 16px 12px;background:#F7F8FB;border-bottom:1px solid #ECEEF2;flex-shrink:0}
       .pc-list-title{font:800 15px/1 Sora,Manrope,sans-serif;color:#20261F;display:flex;align-items:center;gap:8px;margin-bottom:12px}
-      .pc-unread-pill{background:#2F6DB0;color:#fff;font:700 11px/1 Manrope,Inter,sans-serif;padding:3px 8px;border-radius:999px}
+      .pc-unread-pill{background:#2F6DB0;color:#fff;font:700 11px/1 Manrope,Inter,sans-serif;min-width:19px;height:19px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;box-sizing:border-box}
       .pc-search{position:relative;display:flex;align-items:center}
       .pc-search svg{position:absolute;left:13px;width:15px;height:15px;color:#9AA0A8;pointer-events:none}
       .pc-search input{width:100%;box-sizing:border-box;padding:9px 12px 9px 36px;border:1.5px solid #E6E9EF;border-radius:10px;font-size:13px;font-family:inherit;outline:none;background:#fff}
@@ -5215,7 +5215,26 @@ body{padding-top:0!important}
       .pc-quick{display:flex;gap:7px;padding:11px 16px 0;flex-wrap:wrap;flex-shrink:0;background:#F7F8FB}
       .pc-chip{background:#E7F0FA;color:#2F6DB0;border:1px solid #D6E6F5;border-radius:999px;padding:6px 13px;font:600 12.5px/1 Manrope,Inter,sans-serif;cursor:pointer}
       .pc-chip:hover{background:#DCEAF8}
-      .pc-composer{display:flex;align-items:flex-end;gap:10px;padding:12px 16px 4px;background:#F7F8FB;flex-shrink:0}
+      .pc-call{position:fixed;inset:0;z-index:4000;display:none;align-items:center;justify-content:center;background:rgba(18,28,42,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pc-call.open{display:flex}
+.pc-call-box{width:330px;max-width:calc(100vw - 40px);background:linear-gradient(160deg,#2F6DB0,#234E82);border-radius:24px;padding:34px 26px 26px;text-align:center;color:#fff;box-shadow:0 30px 70px rgba(16,34,58,.45);animation:pcCallIn .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes pcCallIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.pc-call-ava{width:92px;height:92px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font:800 32px/1 Manrope,Inter,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.3)}
+.pc-call-ava.ring{animation:pcCallPulse 1.5s ease-out infinite}
+@keyframes pcCallPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.38)}70%{box-shadow:0 0 0 20px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.pc-call-name{font:800 22px/1.2 Manrope,Inter,sans-serif;margin-bottom:6px}
+.pc-call-status{font:600 13.5px/1.3 Manrope,Inter,sans-serif;color:rgba(255,255,255,.85);letter-spacing:.2px;min-height:18px}
+.pc-call-sub{font:500 12px/1.3 Manrope,Inter,sans-serif;color:rgba(255,255,255,.6);margin-top:3px}
+.pc-call-ctrls{display:flex;justify-content:center;gap:34px;margin-top:30px}
+.pc-call-cwrap{display:flex;flex-direction:column;align-items:center}
+.pc-call-btn{width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);color:#fff;transition:filter .14s,transform .1s,background .14s}
+.pc-call-btn:hover{filter:brightness(1.12)}
+.pc-call-btn:active{transform:scale(.93)}
+.pc-call-btn.end{background:#E5484D}
+.pc-call-btn.active{background:#fff;color:#2F6DB0}
+.pc-call-btn svg{width:24px;height:24px}
+.pc-call-blabel{font:600 11px/1 Manrope,Inter,sans-serif;color:rgba(255,255,255,.72);margin-top:8px}
+.pc-composer{display:flex;align-items:flex-end;gap:10px;padding:12px 16px 4px;background:#F7F8FB;flex-shrink:0}
       .pc-composer textarea{flex:1;resize:none;max-height:120px;min-height:44px;padding:11px 15px;border:1.5px solid #E6E9EF;border-radius:22px;font:500 15px/1.4 Manrope,Inter,sans-serif;outline:none;font-family:inherit;box-sizing:border-box;background:#fff}
       .pc-composer textarea:focus{border-color:#2F6DB0;box-shadow:0 0 0 3px rgba(47,109,176,.12)}
       .pc-send{width:46px;height:46px;border-radius:50%;border:none;background:#2F6DB0;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(47,109,176,.28)}
@@ -5252,7 +5271,7 @@ body{padding-top:0!important}
             <div class=&quot;pc-items&quot; id=&quot;pcItems&quot;></div>
           </aside>
           <section class=&quot;pc-thread&quot; id=&quot;pcThread&quot;>
-            <div class=&quot;pc-th-head&quot;><button class=&quot;pc-back&quot; onclick=&quot;pcBack()&quot; aria-label=&quot;Back&quot;><i data-lucide='arrow-left'></i></button><div class=&quot;pc-th-ava&quot; id=&quot;pcThAva&quot;></div><div class=&quot;pc-th-id&quot;><div class=&quot;pc-th-name&quot; id=&quot;pcThName&quot;></div></div><div class=&quot;pc-th-actions&quot;><button onclick=&quot;pcAct('Calling')&quot; aria-label=&quot;Call&quot;><i data-lucide='phone'></i></button><button onclick=&quot;pcAct('Opening profile for')&quot; aria-label=&quot;Profile&quot;><i data-lucide='user-round'></i></button></div></div>
+            <div class=&quot;pc-th-head&quot;><button class=&quot;pc-back&quot; onclick=&quot;pcBack()&quot; aria-label=&quot;Back&quot;><i data-lucide='arrow-left'></i></button><div class=&quot;pc-th-ava&quot; id=&quot;pcThAva&quot;></div><div class=&quot;pc-th-id&quot;><div class=&quot;pc-th-name&quot; id=&quot;pcThName&quot;></div></div><div class=&quot;pc-th-actions&quot;><button onclick=&quot;pcCall()&quot; aria-label=&quot;Call&quot;><i data-lucide='phone'></i></button><button onclick=&quot;pcAct('Opening profile for')&quot; aria-label=&quot;Profile&quot;><i data-lucide='user-round'></i></button></div></div>
             <div class=&quot;pc-msgs&quot; id=&quot;pcMsgs&quot;></div>
             <div class=&quot;pc-quick&quot; id=&quot;pcQuick&quot;></div>
             <div class=&quot;pc-composer&quot;><textarea id=&quot;pcInput&quot; rows=&quot;1&quot; placeholder=&quot;Type a message&quot; onkeydown=&quot;pcKey(event)&quot;></textarea><button class=&quot;pc-send&quot; onclick=&quot;pcSend()&quot; aria-label=&quot;Send&quot;><i data-lucide='send-horizontal'></i></button></div>
@@ -5287,7 +5306,14 @@ body{padding-top:0!important}
       function pcAct(k){var c=_pcGet(_pcActive);if(window.toast)toast(k+' '+(c?c.name:''),'info');}
       function pcFit(){var wrap=document.getElementById('pcWrap'),th=document.getElementById('pcThread');if(!wrap)return;if(window.innerWidth>900){if(th&amp;&amp;th.parentNode!==wrap)wrap.appendChild(th);if(th)th.classList.remove('pc-open');document.documentElement.style.overflow='';var card=wrap.closest('.pc-card');var top=card?card.getBoundingClientRect().top:160;var h=Math.max(420,Math.round(window.innerHeight-top-4));wrap.style.height=h+'px';}else{wrap.style.height='';}}
       function pcInit(){pcRenderQuick();if(window.innerWidth>900){pcOpen(_pcActive);}else{pcRenderList('');pcRenderThread();}pcFit();if(window.lucide)lucide.createIcons();}
-      window.pcInit=pcInit;window.pcOpen=pcOpen;window.pcBack=pcBack;window.pcSend=pcSend;window.pcKey=pcKey;window.pcSenderChange=pcSenderChange;window.pcRenderList=pcRenderList;window.pcAct=pcAct;window.pcFit=pcFit;window.addEventListener('resize',function(){pcFit();});
+      var _pcCallT=null,_pcCallSec=0,_pcCallMuted=false,_pcCallTimers=[];
+      function _pcCallEl(){var el=document.getElementById('pcCallOverlay');if(el)return el;function mk(tag,cls,id){var e=document.createElement(tag);if(cls)e.className=cls;if(id)e.id=id;return e;}function ic(e,name){var i=document.createElement('i');i.setAttribute('data-lucide',name);e.appendChild(i);return e;}el=mk('div','pc-call');el.id='pcCallOverlay';var box=mk('div','pc-call-box');box.appendChild(mk('div','pc-call-ava','pcCallAva'));box.appendChild(mk('div','pc-call-name','pcCallName'));box.appendChild(mk('div','pc-call-status','pcCallStatus'));box.appendChild(mk('div','pc-call-sub','pcCallSub'));var ctr=mk('div','pc-call-ctrls');var w1=mk('div','pc-call-cwrap');var mute=mk('button','pc-call-btn','pcCallMute');mute.setAttribute('onclick','pcCallMute()');mute.setAttribute('aria-label','Mute');ic(mute,'mic');var l1=mk('span','pc-call-blabel','pcCallMuteLbl');l1.textContent='Mute';w1.appendChild(mute);w1.appendChild(l1);var w2=mk('div','pc-call-cwrap');var end=mk('button','pc-call-btn end');end.setAttribute('onclick','pcCallEnd()');end.setAttribute('aria-label','End call');ic(end,'phone-off');var l2=mk('span','pc-call-blabel');l2.textContent='End';w2.appendChild(end);w2.appendChild(l2);ctr.appendChild(w1);ctr.appendChild(w2);box.appendChild(ctr);el.appendChild(box);el.addEventListener('click',function(ev){if(ev.target===el)pcCallEnd();});document.body.appendChild(el);return el;}
+      function _pcCallClear(){if(_pcCallT){clearInterval(_pcCallT);_pcCallT=null;}_pcCallTimers.forEach(function(t){clearTimeout(t);});_pcCallTimers=[];}
+      function _pcCallTick(){var s=document.getElementById('pcCallStatus');if(!s)return;var m=Math.floor(_pcCallSec/60),sec=_pcCallSec%60;var mm=(m>9?''+m:'0'+m),ss=(sec>9?''+sec:'0'+sec);s.textContent='Connected · '+mm+':'+ss;_pcCallSec++;}
+      function pcCall(){var c=_pcGet(_pcActive);if(!c)return;var el=_pcCallEl();_pcCallClear();_pcCallMuted=false;_pcCallSec=0;var ava=document.getElementById('pcCallAva');ava.textContent=c.ini;ava.classList.add('ring');document.getElementById('pcCallName').textContent=c.name;document.getElementById('pcCallSub').textContent='Voice call';var mb=document.getElementById('pcCallMute');if(mb){mb.classList.remove('active');while(mb.firstChild){mb.removeChild(mb.firstChild);}var mi=document.createElement('i');mi.setAttribute('data-lucide','mic');mb.appendChild(mi);}var lbl=document.getElementById('pcCallMuteLbl');if(lbl)lbl.textContent='Mute';document.getElementById('pcCallStatus').textContent='Calling…';el.classList.add('open');if(window.lucide)lucide.createIcons();_pcCallTimers.push(setTimeout(function(){var s=document.getElementById('pcCallStatus');if(s)s.textContent='Ringing…';},1200));_pcCallTimers.push(setTimeout(function(){var a=document.getElementById('pcCallAva');if(a)a.classList.remove('ring');_pcCallSec=0;_pcCallTick();_pcCallT=setInterval(_pcCallTick,1000);},2800));}
+      function pcCallEnd(){_pcCallClear();var el=document.getElementById('pcCallOverlay');if(el)el.classList.remove('open');}
+      function pcCallMute(){_pcCallMuted=!_pcCallMuted;var mb=document.getElementById('pcCallMute');if(!mb)return;while(mb.firstChild){mb.removeChild(mb.firstChild);}var i=document.createElement('i');i.setAttribute('data-lucide',_pcCallMuted?'mic-off':'mic');mb.appendChild(i);if(_pcCallMuted){mb.classList.add('active');}else{mb.classList.remove('active');}var lbl=document.getElementById('pcCallMuteLbl');if(lbl)lbl.textContent=_pcCallMuted?'Unmute':'Mute';if(window.lucide)lucide.createIcons();}
+      window.pcInit=pcInit;window.pcOpen=pcOpen;window.pcBack=pcBack;window.pcSend=pcSend;window.pcKey=pcKey;window.pcSenderChange=pcSenderChange;window.pcRenderList=pcRenderList;window.pcAct=pcAct;window.pcFit=pcFit;window.pcCall=pcCall;window.pcCallEnd=pcCallEnd;window.pcCallMute=pcCallMute;window.addEventListener('resize',function(){pcFit();});
       try{pcUpdateBadges();}catch(e){}
       })();
       </script>
