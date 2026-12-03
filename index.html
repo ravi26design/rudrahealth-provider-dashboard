@@ -3635,6 +3635,7 @@ body{padding-top:0!important}
     </div>
     <script>function toggleSidebar(){if(window.innerWidth<=900){var _s=document.querySelector('.sidebar'),_o=document.getElementById('mobOverlay');if(_s)_s.classList.remove('mob-open');if(_o)_o.classList.remove('show');return;}var p=document.getElementById('page-app');if(!p)return;var c=p.classList.toggle('sb-collapsed');try{localStorage.setItem('rhSbCollapsed',c?'1':'0');}catch(e){}if(window.lucide)lucide.createIcons();}(function(){try{if(localStorage.getItem('rhSbCollapsed')==='1'){var p=document.getElementById('page-app');if(p)p.classList.add('sb-collapsed');}}catch(e){}})();document.addEventListener('DOMContentLoaded',function(){var tip=document.createElement('div');tip.className='sb-tip';(document.getElementById('page-app')||document.body).appendChild(tip);document.querySelectorAll('.sidebar .nav-item').forEach(function(it){var cl=it.cloneNode(true);var b=cl.querySelector('.badge');if(b)b.remove();it.setAttribute('data-tip',cl.textContent.trim());it.addEventListener('mouseenter',function(){var p=document.getElementById('page-app');if(!p||!p.classList.contains('sb-collapsed'))return;tip.textContent=it.getAttribute('data-tip');var r=it.getBoundingClientRect();tip.style.top=(r.top+r.height/2)+'px';tip.style.left=(r.right+12)+'px';tip.classList.add('on');});it.addEventListener('mouseleave',function(){tip.classList.remove('on');});});});</script>
 
+    <button class=&quot;sb-ai-btn&quot; onclick=&quot;aiToggle()&quot; title=&quot;Ask the AI Assistant&quot;><span class=&quot;sb-ai-ic&quot;><i data-lucide='sparkles'></i></span><span class=&quot;sb-ai-label&quot;>AI Assistant</span></button>
     <div class=&quot;nav-section&quot; data-group=&quot;insights&quot; onclick=&quot;toggleNavGroup(this)&quot;><span>Insights</span><i data-lucide='chevron-down' class='ns-chev'></i></div>
     <div class=&quot;nav-item active&quot; onclick=&quot;showSection('dashboard',this)&quot;><span class=&quot;icon&quot;><i data-lucide='layout-dashboard'></i></span> Clinician Dashboard</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('engagement',this)&quot;><span class=&quot;icon&quot;><i data-lucide='bar-chart-3'></i></span> Engagement Dashboard</div>
@@ -5248,7 +5249,7 @@ body{padding-top:0!important}
       <div class=&quot;card pc-card&quot;>
         <div class=&quot;pc-wrap&quot; id=&quot;pcWrap&quot;>
           <aside class=&quot;pc-list&quot;>
-            <div class=&quot;pc-list-head&quot;><div class=&quot;pc-list-title&quot;>Chats <span class=&quot;pc-unread-pill&quot; id=&quot;pcListUnread&quot;>3</span></div><div class=&quot;pc-search&quot;><i data-lucide='search'></i><input id=&quot;pcSearch&quot; placeholder=&quot;Search patients&quot; oninput=&quot;pcRenderList(this.value)&quot;></div><button class=&quot;pc-ai-btn pc-ai-side&quot; onclick=&quot;aiToggle()&quot;><i data-lucide='sparkles'></i> AI Assistant</button></div>
+            <div class=&quot;pc-list-head&quot;><div class=&quot;pc-list-title&quot;>Chats <span class=&quot;pc-unread-pill&quot; id=&quot;pcListUnread&quot;>3</span></div><div class=&quot;pc-search&quot;><i data-lucide='search'></i><input id=&quot;pcSearch&quot; placeholder=&quot;Search patients&quot; oninput=&quot;pcRenderList(this.value)&quot;></div></div>
             <div class=&quot;pc-items&quot; id=&quot;pcItems&quot;></div>
           </aside>
           <section class=&quot;pc-thread&quot; id=&quot;pcThread&quot;>
@@ -6387,6 +6388,14 @@ function closeMobSidebar(){var s=document.querySelector('.sidebar'),o=document.g
 <!-- ═══ FEATURES: push notifications · desktop high-risk alert · voice+chat assistant ═══ -->
 <style id=&quot;feat-notify-assistant&quot;>
   #aiFab{display:none;position:fixed;right:22px;bottom:22px;z-index:400;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#F5BE46,#E09E2B);color:#fff;box-shadow:0 12px 30px rgba(224,158,43,.42);align-items:center;justify-content:center;transition:transform .18s,box-shadow .18s}
+  .sb-ai-btn{display:flex;align-items:center;gap:11px;width:calc(100% - 28px);margin:10px 14px 12px;padding:12px 14px;border:none;border-radius:13px;background:linear-gradient(135deg,#F5BE46,#E09E2B);color:#fff;font:700 14px/1 Manrope,Inter,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(224,158,43,.3);transition:filter .14s,transform .1s;text-align:left}
+  .sb-ai-btn:hover{filter:brightness(1.05)}
+  .sb-ai-btn:active{transform:translateY(1px)}
+  .sb-ai-ic{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .sb-ai-btn svg{width:16px;height:16px}
+  #page-app.sb-collapsed .sb-ai-btn{width:46px;height:46px;margin:10px 15px 12px;padding:0;justify-content:center;gap:0}
+  #page-app.sb-collapsed .sb-ai-label{display:none}
+  #page-app.sb-collapsed .sb-ai-ic{background:transparent;width:auto;height:auto}
   #aiFab:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 16px 40px rgba(224,158,43,.52)}
   #aiFab svg{width:24px;height:24px}
   .ai-panel{position:fixed;inset:0;z-index:401;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff;border:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:scale(.99);pointer-events:none;transition:opacity .2s,transform .2s}
