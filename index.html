@@ -2648,6 +2648,10 @@ body{padding-top:0!important}
   .sidebar-logo .sb-word .r{color:#E7968D} .sidebar-logo .sb-word .h{color:#6DA0CC} .sidebar-logo .sb-word sup{color:#EABA6C;font-size:.5em;font-weight:800;vertical-align:super;margin-left:.5px}
   .nav-section{font-size:11px;font-weight:800;color:#3A4140;letter-spacing:.1em;text-transform:uppercase;padding:16px 24px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none;transition:color .13s}
 .nav-section:hover{color:var(--accent)}
+.nav-section .ns-l{display:flex;align-items:center;gap:10px;min-width:0}
+.nav-section .ns-ic{width:16px;height:16px;stroke-width:2.2;opacity:.75;flex-shrink:0;color:#6B7280;transition:color .13s,opacity .13s}
+.nav-section:hover .ns-ic{color:var(--accent);opacity:1}
+.nav-section.collapsed .ns-ic{opacity:.6}
 .nav-section .ns-chev{width:13px;height:13px;stroke-width:2.6;opacity:.6;transition:transform .18s;flex-shrink:0}
 .nav-section.collapsed .ns-chev{transform:rotate(-90deg)}
 #page-app:not(.sb-collapsed) .nav-item.ns-hidden{display:none!important}
@@ -3636,23 +3640,23 @@ body{padding-top:0!important}
     <script>function toggleSidebar(){if(window.innerWidth<=900){var _s=document.querySelector('.sidebar'),_o=document.getElementById('mobOverlay');if(_s)_s.classList.remove('mob-open');if(_o)_o.classList.remove('show');return;}var p=document.getElementById('page-app');if(!p)return;var c=p.classList.toggle('sb-collapsed');try{localStorage.setItem('rhSbCollapsed',c?'1':'0');}catch(e){}if(window.lucide)lucide.createIcons();}(function(){try{if(localStorage.getItem('rhSbCollapsed')==='1'){var p=document.getElementById('page-app');if(p)p.classList.add('sb-collapsed');}}catch(e){}})();document.addEventListener('DOMContentLoaded',function(){var tip=document.createElement('div');tip.className='sb-tip';(document.getElementById('page-app')||document.body).appendChild(tip);document.querySelectorAll('.sidebar .nav-item').forEach(function(it){var cl=it.cloneNode(true);var b=cl.querySelector('.badge');if(b)b.remove();it.setAttribute('data-tip',cl.textContent.trim());it.addEventListener('mouseenter',function(){var p=document.getElementById('page-app');if(!p||!p.classList.contains('sb-collapsed'))return;tip.textContent=it.getAttribute('data-tip');var r=it.getBoundingClientRect();tip.style.top=(r.top+r.height/2)+'px';tip.style.left=(r.right+12)+'px';tip.classList.add('on');});it.addEventListener('mouseleave',function(){tip.classList.remove('on');});});});</script>
 
     <button class=&quot;sb-ai-btn&quot; onclick=&quot;aiToggle()&quot; title=&quot;Ask the AI Assistant&quot;><span class=&quot;sb-ai-ic&quot;><i data-lucide='sparkles'></i></span><span class=&quot;sb-ai-label&quot;>AI Assistant</span></button>
-    <div class=&quot;nav-section&quot; data-group=&quot;insights&quot; onclick=&quot;toggleNavGroup(this)&quot;><span>Insights</span><i data-lucide='chevron-down' class='ns-chev'></i></div>
+    <div class=&quot;nav-section&quot; data-group=&quot;insights&quot; onclick=&quot;toggleNavGroup(this)&quot;><span class='ns-l'><i data-lucide='layout-dashboard' class='ns-ic'></i><span>Insights</span></span><i data-lucide='chevron-down' class='ns-chev'></i></div>
     <div class=&quot;nav-item active&quot; onclick=&quot;showSection('dashboard',this)&quot;><span class=&quot;icon&quot;><i data-lucide='layout-dashboard'></i></span> Clinician Dashboard</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('engagement',this)&quot;><span class=&quot;icon&quot;><i data-lucide='bar-chart-3'></i></span> Engagement Dashboard</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('outcomes',this)&quot;><span class=&quot;icon&quot;><i data-lucide='trending-up'></i></span> Outcomes Data</div>
 
-    <div class=&quot;nav-section&quot; data-group=&quot;engagement&quot; onclick=&quot;toggleNavGroup(this)&quot;><span>Patient Engagement</span><i data-lucide='chevron-down' class='ns-chev'></i></div>
+    <div class=&quot;nav-section&quot; data-group=&quot;engagement&quot; onclick=&quot;toggleNavGroup(this)&quot;><span class='ns-l'><i data-lucide='heart-handshake' class='ns-ic'></i><span>Patient Engagement</span></span><i data-lucide='chevron-down' class='ns-chev'></i></div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('triggers',this)&quot;><span class=&quot;icon&quot;><i data-lucide='megaphone'></i></span> Communication Management</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('appointments',this)&quot;><span class=&quot;icon&quot;><i data-lucide='calendar-days'></i></span> Appointments</div><div class=&quot;nav-item&quot; onclick=&quot;showSection('chat',this)&quot;><span class=&quot;icon&quot;><i data-lucide='messages-square'></i></span> Patient Chat<span class=&quot;badge&quot; id=&quot;pcNavBadge&quot;>3</span></div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('feedback',this)&quot;><span class=&quot;icon&quot;><i data-lucide='message-square-heart'></i></span> Feedback Management</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('rewards',this)&quot;><span class=&quot;icon&quot;><i data-lucide='gift'></i></span> Contingency &amp; Rewards</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('surveymanager',this)&quot;><span class=&quot;icon&quot;><i data-lucide='clipboard-list'></i></span> Survey Management</div>
 
-    <div class=&quot;nav-section&quot; data-group=&quot;administration&quot; onclick=&quot;toggleNavGroup(this)&quot;><span>Administration</span><i data-lucide='chevron-down' class='ns-chev'></i></div>
+    <div class=&quot;nav-section&quot; data-group=&quot;administration&quot; onclick=&quot;toggleNavGroup(this)&quot;><span class='ns-l'><i data-lucide='shield' class='ns-ic'></i><span>Administration</span></span><i data-lucide='chevron-down' class='ns-chev'></i></div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('patients',this)&quot;><span class=&quot;icon&quot;><i data-lucide='heart-pulse'></i></span> Patient Management</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('users',this)&quot;><span class=&quot;icon&quot;><i data-lucide='users'></i></span> User Management</div>
 
-    <div class=&quot;nav-section&quot; data-group=&quot;configuration&quot; onclick=&quot;toggleNavGroup(this)&quot;><span>Configuration</span><i data-lucide='chevron-down' class='ns-chev'></i></div>
+    <div class=&quot;nav-section&quot; data-group=&quot;configuration&quot; onclick=&quot;toggleNavGroup(this)&quot;><span class='ns-l'><i data-lucide='sliders-horizontal' class='ns-ic'></i><span>Configuration</span></span><i data-lucide='chevron-down' class='ns-chev'></i></div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('integrations',this)&quot;><span class=&quot;icon&quot;><i data-lucide='plug-zap'></i></span> Integration <span class=&quot;badge&quot;>2</span></div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('messaging',this)&quot;><span class=&quot;icon&quot;><i data-lucide='message-square-text'></i></span> Messaging Setup</div>
     <div class=&quot;nav-item&quot; onclick=&quot;showSection('profile',this)&quot;><span class=&quot;icon&quot;><i data-lucide='circle-user'></i></span> Profile Page</div>
