@@ -3208,6 +3208,21 @@ body{padding-top:0!important}
   @media (max-width:600px){#sec-feedback .stat-grid{grid-template-columns:1fr 1fr}}
   #sec-feedback .stat-valrow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
   @media(max-width:600px){#sec-feedback .stat-grid .stat-val{font-size:28px}#sec-feedback .stat-valrow{gap:6px}#sec-feedback .stat-valrow .delta{font-size:11px;padding:3px 7px;flex-shrink:0}}
+  /* ── Feedback: Top positive / negative ── */
+  #sec-feedback .fb-top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:900px){#sec-feedback .fb-top-grid{grid-template-columns:1fr}}
+  #sec-feedback .fb-list{display:flex;flex-direction:column}
+  #sec-feedback .fb-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #F0F2F5}
+  #sec-feedback .fb-row:first-child{border-top:none}
+  #sec-feedback .fb-rank{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px/1 Sora,sans-serif}
+  #sec-feedback .fb-rank.pos{background:#E6F4EC;color:#1F9254}
+  #sec-feedback .fb-rank.neg{background:#FCECEC;color:#D1495B}
+  #sec-feedback .fb-main{min-width:0;flex:1}
+  #sec-feedback .fb-nmrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+  #sec-feedback .fb-name{font:700 13.5px/1.2 Manrope,sans-serif;color:#20261F}
+  #sec-feedback .fb-stars{color:#E6A935;letter-spacing:1px;font-size:12px}
+  #sec-feedback .fb-cmt{font-size:12.5px;line-height:1.45;color:#5B6360}
+  #sec-feedback .fb-meta{font-size:11px;color:#9AA29C;margin-top:3px}
 
   /* ── TOASTS ── */
   .toast-wrap{position:fixed;bottom:24px;right:24px;left:auto;z-index:1200;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
@@ -4739,7 +4754,7 @@ body{padding-top:0!important}
   function userToggleActive(btn){var tr=btn.closest('tr');if(!tr)return;var tag=tr.children[4]?tr.children[4].querySelector('.tag'):null;if(!tag)return;if(/Active/i.test(tag.textContent)){tag.textContent='Inactive';tag.className='tag tag-gray';btn.textContent='Activate';if(window.toast)toast('User deactivated','info');}else{tag.textContent='Active';tag.className='tag tag-green';btn.textContent='Deactivate';if(window.toast)toast('User activated','ok');}}
   var APPT_AVA_C=[['#EAF2FB','#3E6DA0'],['#E7F0EA','#234E7B'],['#F3EEF9','#6A5CB0'],['#FBF1E2','#9A7C28'],['#F7E9E6','#B9543F']];
   function surveyCardEnhance(){try{var cards=document.querySelectorAll('#smTab-library .survey-list-card');var data=[[184,81],[142,74],[167,88],[0,0],[0,0]];var di=0;for(var i=0;i<cards.length;i++){var c=cards[i];var acts=c.querySelector('.survey-list-actions');if(!acts)continue;if(c.querySelector('.sl-stat')){di++;continue;}var d=data[di]||[0,0];di++;var tag=acts.querySelector('.tag');var draft=!!(tag&&/draft/i.test(tag.textContent));var wrap=document.createElement('div');wrap.className='sl-stat';if(draft||d[0]===0){wrap.innerHTML='<span class=&quot;sl-stat-draft&quot;>Draft · not sent yet</span>';}else{wrap.innerHTML='<div class=&quot;sl-stat-top&quot;><b>'+d[0]+'</b> responses · <span>'+d[1]+'%</span> complete</div><div class=&quot;sl-stat-bar&quot;><i style=&quot;width:'+d[1]+'%&quot;></i></div>';}c.insertBefore(wrap,acts);}}catch(e){}}
-  function apptKpiDeco(){try{var cards=document.querySelectorAll('#sec-appointments .appt-kpi, #sec-outcomes .stat-grid .stat-tile');var ns='http://www.w3.org/2000/svg';for(var i=0;i<cards.length;i++){if(cards[i].querySelector('.kpi-deco'))continue;var svg=document.createElementNS(ns,'svg');svg.setAttribute('class','kpi-deco');svg.setAttribute('viewBox','0 0 120 80');var bars=[[8,46,24,34],[48,28,24,52],[88,12,24,68]];for(var b=0;b<bars.length;b++){var r=document.createElementNS(ns,'rect');r.setAttribute('x',bars[b][0]);r.setAttribute('y',bars[b][1]);r.setAttribute('width',bars[b][2]);r.setAttribute('height',bars[b][3]);r.setAttribute('rx','6');svg.appendChild(r);}cards[i].appendChild(svg);}}catch(e){}}
+  function apptKpiDeco(){try{var cards=document.querySelectorAll('#sec-appointments .appt-kpi, #sec-feedback .appt-kpi, #sec-outcomes .stat-grid .stat-tile');var ns='http://www.w3.org/2000/svg';for(var i=0;i<cards.length;i++){if(cards[i].querySelector('.kpi-deco'))continue;var svg=document.createElementNS(ns,'svg');svg.setAttribute('class','kpi-deco');svg.setAttribute('viewBox','0 0 120 80');var bars=[[8,46,24,34],[48,28,24,52],[88,12,24,68]];for(var b=0;b<bars.length;b++){var r=document.createElementNS(ns,'rect');r.setAttribute('x',bars[b][0]);r.setAttribute('y',bars[b][1]);r.setAttribute('width',bars[b][2]);r.setAttribute('height',bars[b][3]);r.setAttribute('rx','6');svg.appendChild(r);}cards[i].appendChild(svg);}}catch(e){}}
   function apptEnhanceRows(){try{var ts=document.querySelectorAll('#tab-appt-upcoming table, #tab-appt-past table');for(var t=0;t<ts.length;t++){var rows=ts[t].querySelectorAll('tbody tr');for(var r=0;r<rows.length;r++){var td=rows[r].querySelector('td.fw-600');if(!td||td.getAttribute('data-enh'))continue;td.setAttribute('data-enh','1');var name=td.textContent.trim();var parts=name.replace(/[^A-Za-z .]/g,'').split(/\s+/);var init=((parts[0]||'')[0]||'')+((parts[parts.length-1]||'')[0]||'');init=init.toUpperCase();var c=APPT_AVA_C[(name.charCodeAt(0)+name.length)%APPT_AVA_C.length];td.classList.add('appt-pt-cell');td.innerHTML='<span class=&quot;appt-ava&quot; style=&quot;background:'+c[0]+';color:'+c[1]+'&quot;>'+init+'</span><span class=&quot;appt-pt-name&quot;>'+name+'</span>';}}}catch(e){}}
   function apptType(el){var row=el.parentNode;row.querySelectorAll('.channel-btn').forEach(function(b){b.classList.remove('sel');});el.classList.add('sel');}
   function saveAppointment(){if(window.toast)toast('Appointment booked - confirmation sent to the patient','success');closeNewAppt();}
@@ -5865,11 +5880,33 @@ body{padding-top:0!important}
         <div><h2>Feedback Management</h2><div class=&quot;desc&quot;>Collect, review and act on patient feedback and public reviews</div></div>
         <button class=&quot;btn btn-primary&quot; style=&quot;padding:12px 26px;font-size:14px&quot; onclick=&quot;newTrigger('review')&quot;>+ Request Review</button>
       </div>
-      <div class=&quot;stat-grid&quot;>
-        <div class=&quot;stat-tile&quot;><div class=&quot;stat-top&quot;><div class=&quot;stat-label&quot;>Avg Rating</div><span class=&quot;delta up&quot;>&#8593; 0.3</span></div><div class=&quot;stat-val&quot;>4.6</div><div class=&quot;stat-sub&quot;>out of 5 &middot; 312 reviews</div></div>
-        <div class=&quot;stat-tile&quot;><div class=&quot;stat-top&quot;><div class=&quot;stat-label&quot;>Feedback Collected</div><span class=&quot;delta up&quot;>&#8593; 24</span></div><div class=&quot;stat-val&quot;>312</div><div class=&quot;stat-sub&quot;>last 30 days</div></div>
-        <div class=&quot;stat-tile&quot;><div class=&quot;stat-top&quot;><div class=&quot;stat-label&quot;>Response Rate</div><span class=&quot;delta up&quot;>&#8593; 6%</span></div><div class=&quot;stat-val&quot;>71%</div><div class=&quot;stat-sub&quot;>of requests answered</div></div>
-        <div class=&quot;stat-tile&quot;><div class=&quot;stat-top&quot;><div class=&quot;stat-label&quot;>Public Reviews</div><span class=&quot;delta up&quot;>&#8593; 9</span></div><div class=&quot;stat-val&quot;>128</div><div class=&quot;stat-sub&quot;>across 4 platforms</div></div>
+      <div class=&quot;appt-kpi-grid&quot;>
+        <div class=&quot;appt-kpi&quot;><div class=&quot;k-top&quot;><span class=&quot;k-ic&quot; style=&quot;background:#E8F1EB;color:#234E7B&quot;><i data-lucide='star'></i></span>Avg Rating</div><div class=&quot;k-val&quot;>4.6</div><div class=&quot;k-sub&quot;>out of 5 &middot; 312 reviews</div></div>
+        <div class=&quot;appt-kpi&quot;><div class=&quot;k-top&quot;><span class=&quot;k-ic&quot; style=&quot;background:#EAF2FB;color:#6C9FCC&quot;><i data-lucide='message-square-text'></i></span>Feedback Collected</div><div class=&quot;k-val&quot;>312</div><div class=&quot;k-sub&quot;>last 30 days &middot; &#8593; 24</div></div>
+        <div class=&quot;appt-kpi&quot;><div class=&quot;k-top&quot;><span class=&quot;k-ic&quot; style=&quot;background:#E8F1EB;color:#234E7B&quot;><i data-lucide='reply'></i></span>Response Rate</div><div class=&quot;k-val&quot;>71%</div><div class=&quot;k-sub&quot;>of requests answered &middot; &#8593; 6%</div></div>
+        <div class=&quot;appt-kpi&quot;><div class=&quot;k-top&quot;><span class=&quot;k-ic&quot; style=&quot;background:#EFEAF8;color:#6A5CB0&quot;><i data-lucide='globe'></i></span>Public Reviews</div><div class=&quot;k-val&quot;>128</div><div class=&quot;k-sub&quot;>across 4 platforms &middot; &#8593; 9</div></div>
+      </div>
+      <div class=&quot;fb-top-grid&quot;>
+        <div class=&quot;card&quot;>
+          <div class=&quot;card-header&quot;><div class=&quot;card-title&quot;><i data-lucide='thumbs-up'></i> Top 5 Positive Feedback</div><span class=&quot;card-sub&quot;>Highest-rated comments</span></div>
+          <div class=&quot;fb-list&quot;>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank pos&quot;>1</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Grace M.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class=&quot;fb-cmt&quot;>The rewards program keeps me motivated every week.</div><div class=&quot;fb-meta&quot;>SMS &middot; 3 days ago</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank pos&quot;>2</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Alex M.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class=&quot;fb-cmt&quot;>Easy to book, and the reminders really help me stay on track.</div><div class=&quot;fb-meta&quot;>SMS &middot; Today</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank pos&quot;>3</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Sofia R.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class=&quot;fb-cmt&quot;>Dr. Patel genuinely listens &mdash; the best care I&#39;ve had in years.</div><div class=&quot;fb-meta&quot;>Email &middot; 5 days ago</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank pos&quot;>4</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>James L.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div><div class=&quot;fb-cmt&quot;>Telehealth visits saved me so much time &mdash; smooth and simple.</div><div class=&quot;fb-meta&quot;>In-app &middot; 1 week ago</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank pos&quot;>5</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Priya N.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9734;</span></div><div class=&quot;fb-cmt&quot;>Care team is responsive and friendly throughout.</div><div class=&quot;fb-meta&quot;>Email &middot; Yesterday</div></div></div>
+          </div>
+        </div>
+        <div class=&quot;card&quot;>
+          <div class=&quot;card-header&quot;><div class=&quot;card-title&quot;><i data-lucide='thumbs-down'></i> Top 5 Negative Feedback</div><span class=&quot;card-sub&quot;>Lowest-rated comments to act on</span></div>
+          <div class=&quot;fb-list&quot;>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank neg&quot;>1</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Derek H.</span><span class=&quot;fb-stars&quot;>&#9733;&#9734;&#9734;&#9734;&#9734;</span></div><div class=&quot;fb-cmt&quot;>Waited over 40 minutes past my appointment time.</div><div class=&quot;fb-meta&quot;>In-app &middot; 2 days ago</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank neg&quot;>2</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Kevin W.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9734;&#9734;&#9734;</span></div><div class=&quot;fb-cmt&quot;>Had trouble resetting my password.</div><div class=&quot;fb-meta&quot;>In-app &middot; 4 days ago</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank neg&quot;>3</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Lena F.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9734;&#9734;&#9734;</span></div><div class=&quot;fb-cmt&quot;>Billing statement was confusing and hard to read.</div><div class=&quot;fb-meta&quot;>Email &middot; 6 days ago</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank neg&quot;>4</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Marcus T.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9734;&#9734;</span></div><div class=&quot;fb-cmt&quot;>Appointment wait times could be shorter.</div><div class=&quot;fb-meta&quot;>In-app &middot; 2 days ago</div></div></div>
+            <div class=&quot;fb-row&quot;><div class=&quot;fb-rank neg&quot;>5</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Nina B.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9734;&#9734;</span></div><div class=&quot;fb-cmt&quot;>Wish I could reschedule without calling the office.</div><div class=&quot;fb-meta&quot;>SMS &middot; 1 week ago</div></div></div>
+          </div>
+        </div>
       </div>
       <div class=&quot;card&quot; style=&quot;margin-top:16px&quot;>
         <div class=&quot;card-header&quot;><div class=&quot;card-title&quot;><i data-lucide='message-square-text'></i> Recent Feedback</div><span class=&quot;card-sub&quot;>Latest patient responses</span></div>
@@ -7256,7 +7293,7 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     if (id === 'dashboard') animateDashboard();
     if (window.rhLabelTables) rhLabelTables();
     if (id === 'appointments' && window.apptEnhanceRows) apptEnhanceRows();
-    if ((id === 'appointments' || id === 'outcomes') && window.apptKpiDeco) apptKpiDeco();
+    if ((id === 'appointments' || id === 'outcomes' || id === 'feedback') && window.apptKpiDeco) apptKpiDeco();
     if (id === 'surveymanager' && window.surveyCardEnhance) surveyCardEnhance();
     if (id === 'chat' && window.pcInit) pcInit();
     if ((id === 'users' || id === 'surveys') && window.rhDeleteEnhance) rhDeleteEnhance();
