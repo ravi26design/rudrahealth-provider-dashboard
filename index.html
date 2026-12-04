@@ -7338,6 +7338,7 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     if (window.rhLabelTables) rhLabelTables();
     if (id === 'appointments' && window.apptEnhanceRows) apptEnhanceRows();
     if ((id === 'appointments' || id === 'outcomes' || id === 'feedback') && window.apptKpiDeco) apptKpiDeco();
+    if (id === 'feedback' && window.fbPaintAvatars) fbPaintAvatars();
     if (id === 'surveymanager' && window.surveyCardEnhance) surveyCardEnhance();
     if (id === 'chat' && window.pcInit) pcInit();
     if ((id === 'users' || id === 'surveys') && window.rhDeleteEnhance) rhDeleteEnhance();
@@ -7513,6 +7514,8 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     if (!el) return; var t = (el.textContent || '').trim();
     if (t.length >= 1 && t.length <= 3) { el.style.background = avatarColor(t); el.style.color = '#fff'; }
   }
+  function fbPaintAvatars(){ try { document.querySelectorAll('#sec-feedback .fb-ava').forEach(function(a){ paintAvatar(a); }); } catch(e){} }
+  window.fbPaintAvatars = fbPaintAvatars;
   function nameInitials(name){
     var parts = (name || '').replace(/[^A-Za-z .]/g,'').trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return '?';
