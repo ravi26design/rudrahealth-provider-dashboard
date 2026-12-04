@@ -3217,6 +3217,8 @@ body{padding-top:0!important}
   #sec-feedback .fb-rank{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px/1 Sora,sans-serif}
   #sec-feedback .fb-rank.pos{background:#E6F4EC;color:#1F9254}
   #sec-feedback .fb-rank.neg{background:#FCECEC;color:#D1495B}
+  #sec-feedback .fb-ava{flex-shrink:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 11px/1 Sora,sans-serif;background:#EAF2FB;color:#2F6DB0}
+  #sec-feedback .fb-tag{margin-left:auto;flex-shrink:0}
   #sec-feedback .fb-main{min-width:0;flex:1}
   #sec-feedback .fb-nmrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
   #sec-feedback .fb-name{font:700 13.5px/1.2 Manrope,sans-serif;color:#20261F}
@@ -3234,8 +3236,6 @@ body{padding-top:0!important}
   #sec-feedback .fb-pair-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px;margin-top:16px;align-items:stretch}
   @media(max-width:900px){#sec-feedback .fb-pair-grid{grid-template-columns:1fr}}
   #sec-feedback .fb-pair-grid>.card{margin-top:0;min-width:0;display:flex;flex-direction:column}
-  #sec-feedback .fb-pair-grid .rf-scroll{overflow-x:auto}
-  #sec-feedback .fb-pair-grid .rf-scroll table{min-width:520px}
 
   /* ── TOASTS ── */
   .toast-wrap{position:fixed;bottom:24px;right:24px;left:auto;z-index:1200;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
@@ -5951,17 +5951,12 @@ body{padding-top:0!important}
       </div>
         <div class=&quot;card&quot;>
         <div class=&quot;card-header&quot;><div class=&quot;card-title&quot;><i data-lucide='message-square-text'></i> Recent Feedback</div><span class=&quot;card-sub&quot;>Latest patient responses</span></div>
-        <div class=&quot;rf-scroll&quot;>
-        <table class=&quot;hr-table&quot;>
-          <thead><tr><th>Patient</th><th>Rating</th><th>Comment</th><th>Channel</th><th>Date</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td><div class=&quot;fw-600&quot;>Alex M.</div></td><td><span style=&quot;color:#E6A935;letter-spacing:1px&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span></td><td>Easy to book, and the reminders really help me stay on track.</td><td>SMS</td><td>Today</td><td><span class=&quot;tag tag-blue&quot;>Published</span></td></tr>
-            <tr><td><div class=&quot;fw-600&quot;>Priya N.</div></td><td><span style=&quot;color:#E6A935;letter-spacing:1px&quot;>&#9733;&#9733;&#9733;&#9733;&#9734;</span></td><td>Care team is responsive. Wish the app had dark mode.</td><td>Email</td><td>Yesterday</td><td><span class=&quot;tag tag-blue&quot;>Published</span></td></tr>
-            <tr><td><div class=&quot;fw-600&quot;>Marcus T.</div></td><td><span style=&quot;color:#E6A935;letter-spacing:1px&quot;>&#9733;&#9733;&#9733;&#9734;&#9734;</span></td><td>Appointment wait times could be shorter.</td><td>In-app</td><td>2 days ago</td><td><span class=&quot;tag tag-yellow&quot;>Needs reply</span></td></tr>
-            <tr><td><div class=&quot;fw-600&quot;>Grace M.</div></td><td><span style=&quot;color:#E6A935;letter-spacing:1px&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span></td><td>The rewards program keeps me motivated every week.</td><td>SMS</td><td>3 days ago</td><td><span class=&quot;tag tag-blue&quot;>Published</span></td></tr>
-            <tr><td><div class=&quot;fw-600&quot;>Kevin W.</div></td><td><span style=&quot;color:#E6A935;letter-spacing:1px&quot;>&#9733;&#9733;&#9734;&#9734;&#9734;</span></td><td>Had trouble resetting my password.</td><td>In-app</td><td>4 days ago</td><td><span class=&quot;tag tag-yellow&quot;>Needs reply</span></td></tr>
-          </tbody>
-        </table>
+        <div class=&quot;fb-list&quot;>
+          <div class=&quot;fb-row&quot;><div class=&quot;fb-ava&quot;>AM</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Alex M.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class=&quot;tag tag-blue fb-tag&quot;>Published</span></div><div class=&quot;fb-cmt&quot;>Easy to book, and the reminders really help me stay on track.</div><div class=&quot;fb-meta&quot;>SMS &middot; Today</div></div></div>
+          <div class=&quot;fb-row&quot;><div class=&quot;fb-ava&quot;>PN</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Priya N.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class=&quot;tag tag-blue fb-tag&quot;>Published</span></div><div class=&quot;fb-cmt&quot;>Care team is responsive. Wish the app had dark mode.</div><div class=&quot;fb-meta&quot;>Email &middot; Yesterday</div></div></div>
+          <div class=&quot;fb-row&quot;><div class=&quot;fb-ava&quot;>MT</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Marcus T.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9734;&#9734;</span><span class=&quot;tag tag-yellow fb-tag&quot;>Needs reply</span></div><div class=&quot;fb-cmt&quot;>Appointment wait times could be shorter.</div><div class=&quot;fb-meta&quot;>In-app &middot; 2 days ago</div></div></div>
+          <div class=&quot;fb-row&quot;><div class=&quot;fb-ava&quot;>GM</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Grace M.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class=&quot;tag tag-blue fb-tag&quot;>Published</span></div><div class=&quot;fb-cmt&quot;>The rewards program keeps me motivated every week.</div><div class=&quot;fb-meta&quot;>SMS &middot; 3 days ago</div></div></div>
+          <div class=&quot;fb-row&quot;><div class=&quot;fb-ava&quot;>KW</div><div class=&quot;fb-main&quot;><div class=&quot;fb-nmrow&quot;><span class=&quot;fb-name&quot;>Kevin W.</span><span class=&quot;fb-stars&quot;>&#9733;&#9733;&#9734;&#9734;&#9734;</span><span class=&quot;tag tag-yellow fb-tag&quot;>Needs reply</span></div><div class=&quot;fb-cmt&quot;>Had trouble resetting my password.</div><div class=&quot;fb-meta&quot;>In-app &middot; 4 days ago</div></div></div>
         </div>
         </div>
       </div>
