@@ -6207,25 +6207,25 @@ body{padding-top:0!important}
       </div>
       <div class=&quot;card&quot;>
         <div style=&quot;display:flex;align-items:center;gap:18px;flex-wrap:wrap&quot;>
-          <div style=&quot;width:68px;height:68px;border-radius:20px;background:linear-gradient(140deg,#2F6DB0,#6DA0CC);color:#fff;font:800 22px/1 Sora,sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0&quot;>AR</div>
+          <div id=&quot;pfAva&quot; style=&quot;width:68px;height:68px;border-radius:20px;background:linear-gradient(140deg,#2F6DB0,#6DA0CC);color:#fff;font:800 22px/1 Sora,sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0&quot;>AR</div>
           <div style=&quot;flex:1;min-width:200px&quot;>
-            <div style=&quot;font:800 22px/1.1 Sora,sans-serif;color:#1A2230&quot;>Dr. Alex Rivera</div>
-            <div style=&quot;font-size:13px;color:#8A928A;margin-top:5px&quot;>Clinical Lead &middot; Demo Clinic</div>
-            <div style=&quot;display:flex;gap:8px;margin-top:11px;flex-wrap:wrap&quot;><span class=&quot;tag tag-blue&quot;>Administrator</span><span class=&quot;tag tag-gray&quot;>ravi@pseudocode.co</span></div>
+            <div id=&quot;pfName&quot; style=&quot;font:800 22px/1.1 Sora,sans-serif;color:#1A2230&quot;>Dr. Alex Rivera</div>
+            <div id=&quot;pfSubtitle&quot; style=&quot;font-size:13px;color:#8A928A;margin-top:5px&quot;>Clinical Lead &middot; Demo Clinic</div>
+            <div style=&quot;display:flex;gap:8px;margin-top:11px;flex-wrap:wrap&quot;><span class=&quot;tag tag-blue&quot;>Administrator</span><span class=&quot;tag tag-gray&quot; id=&quot;pfEmailTag&quot;>ravi@pseudocode.co</span></div>
           </div>
-          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;toast('Edit profile','info')&quot;><i data-lucide='pencil'></i> Edit</button>
+          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;openEditProfile()&quot;><i data-lucide='pencil'></i> Edit</button>
         </div>
       </div>
       <div class=&quot;pd-grid&quot; style=&quot;margin-top:16px&quot;>
         <div class=&quot;card&quot;>
           <div class=&quot;card-title&quot;><i data-lucide='user-round'></i> Account Details</div>
           <div class=&quot;pd-rows&quot; style=&quot;margin-top:8px&quot;>
-            <div class=&quot;pd-row&quot;><span>Full name</span><b>Dr. Alex Rivera</b></div>
-            <div class=&quot;pd-row&quot;><span>Email</span><b>ravi@pseudocode.co</b></div>
-            <div class=&quot;pd-row&quot;><span>Phone</span><b>(415) 555-0132</b></div>
-            <div class=&quot;pd-row&quot;><span>Role</span><b>Clinical Lead &middot; Admin</b></div>
-            <div class=&quot;pd-row&quot;><span>Clinic</span><b>Demo Clinic</b></div>
-            <div class=&quot;pd-row&quot;><span>Timezone</span><b>Pacific (PT)</b></div>
+            <div class=&quot;pd-row&quot;><span>Full name</span><b id=&quot;pfvName&quot;>Dr. Alex Rivera</b></div>
+            <div class=&quot;pd-row&quot;><span>Email</span><b id=&quot;pfvEmail&quot;>ravi@pseudocode.co</b></div>
+            <div class=&quot;pd-row&quot;><span>Phone</span><b id=&quot;pfvPhone&quot;>(415) 555-0132</b></div>
+            <div class=&quot;pd-row&quot;><span>Role</span><b id=&quot;pfvRole&quot;>Clinical Lead &middot; Admin</b></div>
+            <div class=&quot;pd-row&quot;><span>Clinic</span><b id=&quot;pfvClinic&quot;>Demo Clinic</b></div>
+            <div class=&quot;pd-row&quot;><span>Timezone</span><b id=&quot;pfvTz&quot;>Pacific (PT)</b></div>
           </div>
         </div>
         <div class=&quot;card&quot;>
@@ -6238,7 +6238,7 @@ body{padding-top:0!important}
           </div>
         </div>
       </div>
-      <div class=&quot;card&quot; style=&quot;margin-top:16px&quot;>
+      <div class=&quot;card&quot; style=&quot;margin-top:2px&quot;>
         <div class=&quot;card-title&quot;><i data-lucide='shield-check'></i> Security</div>
         <div style=&quot;display:flex;gap:12px;flex-wrap:wrap;margin-top:12px&quot;>
           <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;toast('Password change requested','info')&quot;><i data-lucide='key-round'></i> Change Password</button>
@@ -6484,6 +6484,24 @@ body{padding-top:0!important}
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
+<div class=&quot;modal-overlay&quot; id=&quot;modalEditProfile&quot; onclick=&quot;closeModal('modalEditProfile')&quot;>
+  <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot;>
+    <div class=&quot;modal-title&quot;>Edit Profile</div>
+    <div class=&quot;grid-2&quot;>
+      <div class=&quot;field&quot;><label>Full name</label><input id=&quot;epName&quot; type=&quot;text&quot; placeholder=&quot;Full name&quot;></div>
+      <div class=&quot;field&quot;><label>Email</label><input id=&quot;epEmail&quot; type=&quot;email&quot; placeholder=&quot;name@clinic.com&quot;></div>
+      <div class=&quot;field&quot;><label>Phone</label><input id=&quot;epPhone&quot; type=&quot;tel&quot; placeholder=&quot;(415) 555-0100&quot;></div>
+      <div class=&quot;field&quot;><label>Role</label><input id=&quot;epRole&quot; type=&quot;text&quot; placeholder=&quot;Clinical Lead&quot;></div>
+      <div class=&quot;field&quot;><label>Clinic</label><input id=&quot;epClinic&quot; type=&quot;text&quot; placeholder=&quot;Demo Clinic&quot;></div>
+      <div class=&quot;field&quot;><label>Timezone</label><select id=&quot;epTz&quot;><option>Pacific (PT)</option><option>Mountain (MT)</option><option>Central (CT)</option><option>Eastern (ET)</option></select></div>
+    </div>
+    <div class=&quot;modal-footer&quot;>
+      <button class=&quot;btn btn-secondary&quot; onclick=&quot;closeModal('modalEditProfile')&quot;>Cancel</button>
+      <button class=&quot;btn btn-primary&quot; onclick=&quot;profileSave()&quot;>Save changes</button>
+    </div>
+  </div>
+</div>
+
 <div class=&quot;modal-overlay&quot; id=&quot;modalEditPatient&quot; onclick=&quot;closeModal('modalEditPatient')&quot;>
   <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot;>
     <div class=&quot;modal-title&quot;>Edit Patient</div>
@@ -7836,6 +7854,8 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
   }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function openEditProfile(){var g=function(id){var e=document.getElementById(id);return e?e.textContent.trim():'';};var sv=function(id,v){var e=document.getElementById(id);if(e)e.value=v;};sv('epName',g('pfvName'));sv('epEmail',g('pfvEmail'));sv('epPhone',g('pfvPhone'));sv('epRole',g('pfvRole'));sv('epClinic',g('pfvClinic'));var tz=g('pfvTz');var tzSel=document.getElementById('epTz');if(tzSel){for(var i=0;i<tzSel.options.length;i++){if(tzSel.options[i].text===tz){tzSel.selectedIndex=i;break;}}}openModal('modalEditProfile');}
+  function profileSave(){var val=function(id){var e=document.getElementById(id);return e?e.value.trim():'';};var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};var name=val('epName')||'Dr. Alex Rivera';var email=val('epEmail');var phone=val('epPhone');var role=val('epRole');var clinic=val('epClinic');var tz=val('epTz');set('pfvName',name);set('pfvEmail',email);set('pfvPhone',phone);set('pfvRole',role);set('pfvClinic',clinic);set('pfvTz',tz);set('pfName',name);set('pfSubtitle',role+(clinic?' · '+clinic:''));set('pfEmailTag',email);var parts=name.replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/).filter(Boolean);if(parts.length>1&amp;&amp;/^(dr|mr|mrs|ms|prof|miss)$/i.test(parts[0]))parts.shift();var ini=((parts[0]?parts[0][0]:'')+(parts.length>1?parts[parts.length-1][0]:(parts[0]&amp;&amp;parts[0][1]?parts[0][1]:''))).toUpperCase()||'U';var av=document.getElementById('pfAva');if(av)av.textContent=ini;closeModal('modalEditProfile');if(window.toast)toast('Profile updated','success');}
   function openConnectModal(name, verb) {
     document.getElementById('modalConnectTitle').textContent = (verb || 'Connect') + ' ' + name;
     openModal('modalConnectEHR');
