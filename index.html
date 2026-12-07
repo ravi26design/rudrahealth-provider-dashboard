@@ -3364,8 +3364,14 @@ body{padding-top:0!important}
 
   /* ═══ Dashboard topbar — search + bell + avatar ═══ */
   .tb-actions{display:flex;align-items:center;gap:11px;align-self:center;flex-wrap:wrap}
-  .app-topbar{position:sticky;top:0;z-index:70;background:var(--bg);margin:-10px -14px 10px;padding:12px 14px 12px;border-bottom:1px solid var(--border)}
-  .app-topbar-inner{display:flex;align-items:center;justify-content:flex-end;gap:11px;flex-wrap:wrap}
+  .app-topbar{position:sticky;top:0;z-index:70;background:var(--bg);margin:-10px -14px 16px;padding:12px 14px 12px;border-bottom:1px solid var(--border)}
+  /* Uniform gap below the global bar: every page's first row starts flush, same distance everywhere */
+  .main>.section>.topbar,.main>.section>.pd-crumbs{margin-top:0!important}
+  .app-topbar-inner{display:flex;align-items:center;justify-content:flex-start;gap:11px;flex-wrap:wrap}
+  .app-org{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+  .app-org-name{font:800 18px/1.1 Sora,Manrope,sans-serif;color:#1A2230;white-space:nowrap}
+  .app-org .loc-dd{margin-top:0}
+  @media (max-width:700px){.app-org-name{font-size:16px}}
   .app-topbar:empty,.app-topbar-inner:empty{display:none}
   .app-topbar .dash-search input{width:260px}
   @media (max-width:600px){.app-topbar .dash-search{flex:1 1 100%}.app-topbar .dash-search input{width:100%!important}}
@@ -3711,16 +3717,12 @@ body{padding-top:0!important}
   <div class=&quot;main&quot;>
 
     <!-- ── GLOBAL TOP BAR (shared across all pages) ── -->
-    <div class=&quot;app-topbar&quot; id=&quot;appTopbar&quot;><div class=&quot;app-topbar-inner&quot; id=&quot;appTopbarInner&quot;></div></div>
+    <div class=&quot;app-topbar&quot; id=&quot;appTopbar&quot;><div class=&quot;app-topbar-inner&quot; id=&quot;appTopbarInner&quot;><div class=&quot;app-org&quot; id=&quot;appOrg&quot;></div></div></div>
     <script>(function(){function mv(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-filled'))return;var ds=document.querySelector('#sec-dashboard .dash-search');var ic=document.querySelector('#sec-dashboard .tb-icons');if(ds)inner.appendChild(ds);if(ic)inner.appendChild(ic);inner.setAttribute('data-filled','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')mv();else document.addEventListener('DOMContentLoaded',mv);})();</script>
 
     <!-- ── DASHBOARD ── -->
     <div id=&quot;sec-dashboard&quot; class=&quot;section&quot;>
       <div class=&quot;topbar&quot;>
-        <div>
-          <h2 id=&quot;dashGreeting&quot;>Demo Clinic</h2>
-          <div class=&quot;desc&quot; id=&quot;dashDate&quot;>Here's what's happening with your patient population today.</div>
-        </div>
         <div class=&quot;tb-actions&quot;><div class=&quot;dash-filter&quot;><button class=&quot;df-seg active&quot; onclick=&quot;dashFilter('Daily',this)&quot;>Daily</button><button class=&quot;df-seg&quot; onclick=&quot;dashFilter('Weekly',this)&quot;>Weekly</button><button class=&quot;df-seg&quot; onclick=&quot;dashFilter('Monthly',this)&quot;>Monthly</button></div><script>var DF={Daily:{v:[248,17,81,71],sub:['new today','Needs intervention','vs yesterday','out of 100'],delta:['↑ 12','3 new','↑ 4%','↑ 3'],hr:17,ret:'76% today',chart:[60,62,64,63,66,68,69,71,72,74,75,76],badge:'76%'},Weekly:{v:[262,14,84,72],sub:['new this week','Needs intervention','vs last week','out of 100'],delta:['↑ 18','2 new','↑ 6%','↑ 4'],hr:22,ret:'76% this week',chart:[58,60,62,61,64,66,68,69,71,73,74,76],badge:'76%'},Monthly:{v:[310,23,88,74],sub:['new this month','Needs intervention','vs last month','out of 100'],delta:['↑ 34','5 new','↑ 9%','↑ 6'],hr:30,ret:'78% this month',chart:[50,54,57,60,62,65,67,70,72,74,76,78],badge:'78%'}};function dashFilter(p,el){var s=el.parentNode.querySelectorAll('.df-seg');for(var i=0;i<s.length;i++)s[i].classList.remove('active');el.classList.add('active');var d=DF[p];if(d){var v=document.querySelectorAll('#sec-dashboard .stat-grid .stat-val');var u=document.querySelectorAll('#sec-dashboard .stat-grid .stat-sub');var g=document.querySelectorAll('#sec-dashboard .stat-grid .delta');for(var j=0;j<v.length&&j<d.v.length;j++){var sf=v[j].getAttribute('data-suffix')||'';v[j].setAttribute('data-count',d.v[j]);v[j].textContent=d.v[j]+sf;}for(var k=0;k<u.length&&k<d.sub.length;k++)u[k].textContent=d.sub[k];for(var m=0;m<g.length&&m<d.delta.length;m++)g[m].textContent=d.delta[m];var hrEl=document.getElementById('hrSub');if(hrEl)hrEl.textContent=d.hr+' High-Risk Patients';var rt=document.getElementById('retTag');if(rt)rt.textContent=d.ret;var bars=document.querySelectorAll('#sec-dashboard .retbar');if(bars.length&&d.chart){for(var b=0;b<bars.length&&b<d.chart.length;b++){var cv=d.chart[b];var yt=185-cv*1.59;bars[b].setAttribute('y',yt.toFixed(1));bars[b].setAttribute('height',(185-yt).toFixed(1));bars[b].setAttribute('data-t','Wk '+(b+1)+' · '+cv+'%');}}var bd=document.getElementById('retBadge');if(bd)bd.textContent=d.badge;}if(window.toast)toast('Showing '+p.toLowerCase()+' view','info');}</script>
           <div class=&quot;dash-search&quot; style=&quot;position:relative;display:inline-flex;align-items:center&quot;><i data-lucide='search' style='position:absolute;left:13px;width:16px;height:16px;color:#9AA0A8;pointer-events:none'></i><input id=&quot;dashPatientSearch&quot; type=&quot;text&quot; placeholder=&quot;Search patient by name&hellip;&quot; autocomplete=&quot;off&quot; onkeydown=&quot;dashSearchKey(event)&quot; style=&quot;height:42px;box-sizing:border-box;border:1px solid #E1E4E0;border-radius:999px;padding:0 16px 0 35px;font:500 13px/1 Manrope,Inter,sans-serif;color:#242A24;outline:none;width:224px;background:#fff&quot;></div><script>function dashSearchKey(e){if(e.key!=='Enter')return;var q=(e.target.value||'').trim();if(!q)return;if(window.openPatientByName&&openPatientByName(q)){e.target.value='';return;}var ns=document.querySelectorAll('.hr-table .fw-600');var ql=q.toLowerCase();for(var i=0;i<ns.length;i++){if(ns[i].textContent.toLowerCase().indexOf(ql)>-1){var tr=ns[i].closest('tr');if(tr&&tr.querySelector('.hr-rec')){openPatient(tr);e.target.value='';return;}}}if(window.toast)toast('No patient found by that name','info');}</script>
           <div class=&quot;tb-icons&quot;><button class=&quot;tb-icon-btn&quot; onclick=&quot;exportReport()&quot; title=&quot;Export report&quot;><i data-lucide='download'></i></button>
@@ -7650,25 +7652,15 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
   document.addEventListener('click', function(){ var m = document.getElementById('locMenu'); if (m) m.classList.remove('open'); });
 
   // ── DASHBOARD: greeting, count-up, animated bars ──
-  function setGreeting() {
+  function renderOrgLabel() {
+    var el = document.getElementById('appOrg'); if (!el) return;
     var role = 'doctor'; try { role = localStorage.getItem('rhRole') || 'doctor'; } catch(e){}
-    var g = document.getElementById('dashGreeting');
-    var d = document.getElementById('dashDate');
-    var today = '';
-    try { today = new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' }); } catch(e){}
-    var gp = g ? g.parentNode : null;
-    if (role === 'clinic') {
-      if (gp) gp.classList.add('greet-row');
-      if (g) g.textContent = RH_ROLES.clinic.clinic;
-      if (d) { d.innerHTML = locDropdownHTML(); try { if (window.lucide) lucide.createIcons(); } catch(e){} }
-    } else {
-      if (gp) gp.classList.add('greet-row');
-      var h = new Date().getHours();
-      var part = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
-      if (g) g.textContent = 'Demo Clinic';
-      if (d) { d.innerHTML = locStaticHTML('Venice, CA'); try { if (window.lucide) lucide.createIcons(); } catch(e){} }
-    }
+    var clinic = (RH_ROLES.clinic && RH_ROLES.clinic.clinic) || 'Demo Clinic';
+    var loc = (role === 'clinic') ? locDropdownHTML() : locStaticHTML(rhCurrentLocation());
+    el.innerHTML = '<span class=&quot;app-org-name&quot;>' + clinic + '</span>' + loc;
+    try { if (window.lucide) lucide.createIcons(); } catch(e){}
   }
+  function setGreeting() { renderOrgLabel(); }
 
   function animateDashboard() {
     // re-trigger the tile entrance animation
