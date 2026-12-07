@@ -3613,12 +3613,6 @@ body{padding-top:0!important}
         <h2 class='rl-formtitle'>Sign in to your portal</h2>
         <p class='rl-formsub'>Welcome back. Let's check on your panel.</p>
 
-        <div class='rl-orglabel'>Sign in as</div>
-        <div class='rl-orggrid rl-rolegrid'>
-          <button type='button' class='rl-org rl-role selected' data-role='doctor' onclick='rlSelectRole(this)'>Doctor</button>
-          <button type='button' class='rl-org rl-role' data-role='clinic' onclick='rlSelectRole(this)'>Clinic Admin</button>
-        </div>
-
         <div class='rl-field'>
           <label class='rl-flabel' for='loginEmail'>Work email</label>
           <input class='rl-input' type='email' id='loginEmail' value='dr.rivera@baymark.org' placeholder='you@clinic.org'>
@@ -3640,7 +3634,7 @@ body{padding-top:0!important}
           <a class='rl-forgot' onclick='fpGo(1)'>Forgot password?</a>
         </div>
 
-        <button class='rl-signin' onclick='doLogin()'>Sign in <i data-lucide='arrow-right'></i></button><div class='rl-divider'>or continue with</div><button type='button' class='sso-btn full' onclick='ssoSAML()'><i data-lucide='building-2'></i> Single Sign-On (SSO)</button><div class='rl-divider'>quick access</div><div class='rl-quick'><button type='button' class='sso-btn full' style='margin-top:0' onclick='connectAs(&quot;uw&quot;)'><i data-lucide='users-round'></i> Connect as UW Staff</button><button type='button' class='sso-btn full' style='margin-top:0' onclick='connectAs(&quot;clinician&quot;)'><i data-lucide='stethoscope'></i> Connect as Clinician</button><button type='button' class='sso-btn full' style='margin-top:0' onclick='connectAs(&quot;admin&quot;)'><i data-lucide='shield-check'></i> Connect as Admin</button></div><script>function ssoLogin(p){if(window.toast)toast('Redirecting to '+p+'…','info');setTimeout(function(){if(window.doLogin)doLogin();},700);}function ssoSAML(){ssoLogin('your organization');}function connectAs(r){var map={uw:'doctor',clinician:'doctor',admin:'clinic'};var role=map[r]||'doctor';window._rhRole=role;try{localStorage.setItem('rhRole',role);}catch(e){}if(window.doLogin)doLogin();}</script>
+        <button class='rl-signin' onclick='doLogin()'>Sign in <i data-lucide='arrow-right'></i></button><div class='rl-divider'>or continue with</div><button type='button' class='sso-btn full' onclick='ssoSAML()'><i data-lucide='building-2'></i> Single Sign-On (SSO)</button><div class='rl-divider'>quick access</div><div class='rl-quick'><button type='button' class='sso-btn full' style='margin-top:0' onclick='connectAs(&quot;uw&quot;)'><i data-lucide='users-round'></i> Connect as UW Staff</button><button type='button' class='sso-btn full' style='margin-top:0' onclick='connectAs(&quot;clinician&quot;)'><i data-lucide='stethoscope'></i> Connect as Clinician</button><button type='button' class='sso-btn full' style='margin-top:0' onclick='connectAs(&quot;admin&quot;)'><i data-lucide='shield-check'></i> Connect as Admin</button></div><script>function ssoLogin(p){if(window.toast)toast('Redirecting to '+p+'…','info');setTimeout(function(){if(window.doLogin)doLogin();},700);}function ssoSAML(){ssoLogin('your organization');}function connectAs(r){var persona=(r==='admin')?'admin':(r==='clinician')?'clinician':'uw';window._rhPersona=persona;try{localStorage.setItem('rhPersona',persona);}catch(e){}window._rhRole='doctor';try{localStorage.setItem('rhRole','doctor');}catch(e){}if(window.doLogin)doLogin();}</script>
       </div>
 
     </div>
@@ -6694,6 +6688,7 @@ function closeMobSidebar(){var s=document.querySelector('.sidebar'),o=document.g
 <!-- ═══ FEATURES: push notifications · desktop high-risk alert · voice+chat assistant ═══ -->
 <style id=&quot;feat-notify-assistant&quot;>
   #aiFab{display:none;position:fixed;right:22px;bottom:22px;z-index:400;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#F5BE46,#E09E2B);color:#fff;box-shadow:0 12px 30px rgba(224,158,43,.42);align-items:center;justify-content:center;transition:transform .18s,box-shadow .18s}
+  body.no-ai .sb-ai-btn,body.no-ai #aiFab{display:none!important}
   .sb-ai-btn{display:flex;align-items:center;gap:9px;width:calc(100% - 28px);margin:10px 14px 12px;padding:9px 14px;border:none;border-radius:12px;background:linear-gradient(135deg,#F5BE46,#E09E2B);color:#fff;font:700 13.5px/1 Manrope,Inter,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(224,158,43,.3);transition:filter .14s,transform .1s;text-align:left}
   .sb-ai-btn:hover{filter:brightness(1.05)}
   .sb-ai-btn:active{transform:translateY(1px)}
@@ -7496,12 +7491,14 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     if (_role === 'clinic' && window.rhApplyLocation) rhApplyLocation(rhCurrentLocation());
     try { localStorage.setItem('rhLogin', '1'); } catch(e){}
     if (window.dhrMaybeShow) dhrMaybeShow();
+    try { if (window.applyRoleNav) applyRoleNav(rhPersona()); } catch(e){}
   }
   function doLogout() {
     document.getElementById('page-app').style.display = 'none';
     document.getElementById('page-login').style.display = 'flex';
     document.body.classList.remove('rh-authed');
-    try { localStorage.removeItem('rhLogin'); localStorage.removeItem('rhSection'); } catch(e){}
+    window._rhPersona = null;
+    try { localStorage.removeItem('rhLogin'); localStorage.removeItem('rhSection'); localStorage.removeItem('rhPersona'); } catch(e){}
   }
   // Restore the same page after a refresh (logged-in state + active section)
   (function(){
@@ -7511,7 +7508,7 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
         var det = localStorage.getItem('rhDetail');
         doLogin();
         var sec = localStorage.getItem('rhSection');
-        if (sec && sec !== 'dashboard') {
+        if (sec && sec !== 'dashboard' && (!window.rhSectionAllowed || rhSectionAllowed(sec))) {
           var nav = document.querySelector('.nav-item[onclick*=&quot;' + sec + '&quot;]');
           if (document.getElementById('sec-' + sec)) showSection(sec, nav);
         }
@@ -7563,6 +7560,8 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
   function rlSelectRole(el){
     document.querySelectorAll('.rl-role').forEach(function(b){ b.classList.remove('selected'); });
     el.classList.add('selected');
+    window._rhPersona = 'admin';
+    try { localStorage.setItem('rhPersona','admin'); } catch(e){}
     window._rhRole = el.getAttribute('data-role') || 'doctor';
     var em = document.getElementById('loginEmail');
     if (em) em.value = (window._rhRole === 'clinic') ? RH_ROLES.clinic.email : RH_ROLES.doctor.email;
@@ -7577,6 +7576,46 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     byId('tbPmAv', r.av); byId('tbPmName', r.name); byId('tbPmEmail', r.email);
     setGreeting();
     try { if (window.lucide) lucide.createIcons(); } catch(e){}
+  }
+  // ── ROLE-BASED NAV VISIBILITY (login personas) ──
+  var RH_NAV_ACCESS = {
+    uw:        { sections:['rewards','patients','profile'], ai:false, home:'rewards',   name:'UW Staff',         role:'Utilization & Workflow', av:'UW' },
+    clinician: { sections:['dashboard','profile'],          ai:true,  home:'dashboard', name:'Dr. Rivera',       role:'Clinician',              av:'DR' },
+    admin:     { sections:'all',                            ai:true,  home:'dashboard', name:'Dr. Alex Rivera',  role:'Administrator',          av:'AR' }
+  };
+  function rhPersona(){ var p; try{ p=window._rhPersona||localStorage.getItem('rhPersona')||'admin'; }catch(e){ p=window._rhPersona||'admin'; } return RH_NAV_ACCESS[p]?p:'admin'; }
+  function rhSectionAllowed(id){ var c=RH_NAV_ACCESS[rhPersona()]; if(!c||c.sections==='all')return true; return c.sections.indexOf(id)>=0; }
+  function applyRoleNav(persona){
+    persona = RH_NAV_ACCESS[persona] ? persona : 'admin';
+    var cfg = RH_NAV_ACCESS[persona];
+    var all = cfg.sections === 'all';
+    var items = document.querySelectorAll('.sidebar .nav-item');
+    items.forEach(function(it){
+      var oc = it.getAttribute('onclick') || '';
+      var m = oc.match(/showSection\('([^']+)'/);
+      var id = m ? m[1] : '';
+      it.style.display = (all || cfg.sections.indexOf(id) >= 0) ? '' : 'none';
+    });
+    var secs = document.querySelectorAll('.sidebar .nav-section');
+    secs.forEach(function(sec){
+      var any=false, n=sec.nextElementSibling;
+      while(n && !(n.classList && n.classList.contains('nav-section'))){
+        if(n.classList && n.classList.contains('nav-item') && n.style.display!=='none') any=true;
+        n=n.nextElementSibling;
+      }
+      sec.style.display = any ? '' : 'none';
+    });
+    if(cfg.ai){document.body.classList.remove('no-ai');} else {document.body.classList.add('no-ai'); try{ if(window.aiClose)aiClose(); }catch(e){}}
+    if(persona !== 'admin'){
+      var byId=function(id,v){ var e=document.getElementById(id); if(e)e.textContent=v; };
+      byId('sbUserName',cfg.name); byId('sbUserRole',cfg.role); byId('sbAvatar',cfg.av);
+      byId('tbPmName',cfg.name); byId('tbPmAv',cfg.av);
+    }
+    var cur; try{ cur=localStorage.getItem('rhSection')||'dashboard'; }catch(e){ cur='dashboard'; }
+    var target=(all || cfg.sections.indexOf(cur)>=0) ? cur : cfg.home;
+    var nav=document.querySelector('.sidebar .nav-item[onclick*=&quot;'+target+'&quot;]');
+    if(document.getElementById('sec-'+target) && window.showSection) showSection(target,nav);
+    try{ if(window.lucide) lucide.createIcons(); }catch(e){}
   }
   function locDropdownHTML(){
     var cur = rhCurrentLocation();
