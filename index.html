@@ -3364,6 +3364,11 @@ body{padding-top:0!important}
 
   /* ═══ Dashboard topbar — search + bell + avatar ═══ */
   .tb-actions{display:flex;align-items:center;gap:11px;align-self:center;flex-wrap:wrap}
+  .app-topbar{position:sticky;top:0;z-index:70;background:var(--bg);margin:-10px -14px 10px;padding:12px 14px 12px;border-bottom:1px solid var(--border)}
+  .app-topbar-inner{display:flex;align-items:center;justify-content:flex-end;gap:11px;flex-wrap:wrap}
+  .app-topbar:empty,.app-topbar-inner:empty{display:none}
+  .app-topbar .dash-search input{width:260px}
+  @media (max-width:600px){.app-topbar .dash-search{flex:1 1 100%}.app-topbar .dash-search input{width:100%!important}}
   .tb-icons{display:contents}
   .tb-search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 16px;min-width:220px;box-shadow:var(--shadow)}
   .tb-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,99,157,.14)}
@@ -3704,6 +3709,10 @@ body{padding-top:0!important}
 
   <!-- MAIN -->
   <div class=&quot;main&quot;>
+
+    <!-- ── GLOBAL TOP BAR (shared across all pages) ── -->
+    <div class=&quot;app-topbar&quot; id=&quot;appTopbar&quot;><div class=&quot;app-topbar-inner&quot; id=&quot;appTopbarInner&quot;></div></div>
+    <script>(function(){function mv(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-filled'))return;var ds=document.querySelector('#sec-dashboard .dash-search');var ic=document.querySelector('#sec-dashboard .tb-icons');if(ds)inner.appendChild(ds);if(ic)inner.appendChild(ic);inner.setAttribute('data-filled','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')mv();else document.addEventListener('DOMContentLoaded',mv);})();</script>
 
     <!-- ── DASHBOARD ── -->
     <div id=&quot;sec-dashboard&quot; class=&quot;section&quot;>
