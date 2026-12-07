@@ -3364,7 +3364,7 @@ body{padding-top:0!important}
 
   /* ═══ Dashboard topbar — search + bell + avatar ═══ */
   .tb-actions{display:flex;align-items:center;gap:11px;align-self:center;flex-wrap:wrap}
-  .app-topbar{position:sticky;top:0;z-index:70;background:var(--bg);margin:-10px -14px 16px;padding:12px 14px 12px;border-bottom:1px solid var(--border)}
+  .app-topbar{position:sticky;top:0;z-index:70;background:var(--bg);margin:-10px -14px 12px;padding:6px 14px;border-bottom:1px solid var(--border)}
   /* Uniform gap below the global bar: every page's first row starts flush, same distance everywhere */
   .main>.section>.topbar,.main>.section>.pd-crumbs{margin-top:0!important}
   .app-topbar-inner{display:flex;align-items:center;justify-content:flex-start;gap:11px;flex-wrap:wrap}
@@ -3376,7 +3376,7 @@ body{padding-top:0!important}
   @media (max-width:700px){.app-org-name{font-size:16px}}
   .app-topbar:empty,.app-topbar-inner:empty{display:none}
   /* Page title now lives in the global bar — hide the duplicate in-page title/description, keep right-side controls */
-  .main>.section>.topbar{justify-content:flex-end}
+  .main>.section>.topbar{justify-content:flex-end;margin-bottom:14px}
   .main>.section>.topbar>div:has(>h2){display:none}
   .main>.section>.topbar:not(:has(.tb-actions,.dash-filter,.btn,button,.tabs,select,input,a,.loc-dd)){margin:0;min-height:0;padding:0}
   .main>.section>.topbar>.tabs{margin:0 auto 0 0}
