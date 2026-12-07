@@ -6259,9 +6259,9 @@ body{padding-top:0!important}
       <div class=&quot;card&quot; style=&quot;margin-top:2px&quot;>
         <div class=&quot;card-title&quot;><i data-lucide='shield-check'></i> Security</div>
         <div style=&quot;display:flex;gap:12px;flex-wrap:wrap;margin-top:12px&quot;>
-          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;toast('Password change requested','info')&quot;><i data-lucide='key-round'></i> Change Password</button>
-          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;toast('Two-factor settings','info')&quot;><i data-lucide='smartphone'></i> Two-Factor: On</button>
-          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;toast('Active sessions','info')&quot;><i data-lucide='monitor'></i> Active Sessions</button>
+          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;openModal('modalChangePwd')&quot;><i data-lucide='key-round'></i> Change Password</button>
+          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; id=&quot;pf2faBtn&quot; onclick=&quot;openTwoFactor()&quot;><i data-lucide='smartphone'></i> <span id=&quot;pf2faLabel&quot;>Two-Factor: On</span></button>
+          <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;openSessions()&quot;><i data-lucide='monitor'></i> Active Sessions</button>
         </div>
         <div style=&quot;margin-top:16px;padding-top:16px;border-top:1px solid #ECEEF2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap&quot;>
           <div><div style=&quot;font-weight:600;color:#1F2430&quot;>Sign out</div><div class=&quot;desc&quot; style=&quot;margin:2px 0 0&quot;>Log out of your account on this device.</div></div>
@@ -6675,6 +6675,62 @@ function tbChangePassword(e){e.stopPropagation();tbCloseProfile();if(window.open
 </div>
 <script>
 function doChangePwd(){var c=document.getElementById('cpwCur'),n=document.getElementById('cpwNew'),f=document.getElementById('cpwConf');var nv=n?n.value.trim():'',fv=f?f.value.trim():'';if(!c.value.trim()){c.focus();return;}if(nv.length<8){if(window.toast)toast('New password must be at least 8 characters','info');n.focus();return;}if(nv!==fv){if(window.toast)toast('Passwords do not match','info');f.focus();return;}closeModal('modalChangePwd');c.value='';n.value='';f.value='';if(window.toast)toast('Password updated successfully','success');}
+</script>
+
+<div class=&quot;modal-overlay&quot; id=&quot;modalTwoFactor&quot; onclick=&quot;closeModal('modalTwoFactor')&quot;>
+  <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot; style=&quot;max-width:440px&quot;>
+    <div style=&quot;display:flex;gap:14px;align-items:flex-start;margin-bottom:6px&quot;>
+      <div style=&quot;flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;color:var(--accent)&quot;><i data-lucide='shield-check'></i></div>
+      <div><div class=&quot;modal-title&quot; style=&quot;margin:0&quot;>Two-Factor Authentication</div><div style=&quot;font-size:13px;color:#8A928A;margin-top:2px&quot;>Add a second step when signing in.</div></div>
+    </div>
+    <div style=&quot;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:12px;margin:14px 0 4px&quot;>
+      <div style=&quot;display:flex;align-items:center;gap:11px&quot;><i data-lucide='smartphone' style=&quot;width:18px;height:18px;color:var(--accent)&quot;></i><div><div style=&quot;font-weight:700;font-size:13.5px&quot;>Authenticator app</div><div id=&quot;tfStatusLine&quot; style=&quot;font-size:12px;color:#6BA368&quot;>Enabled &middot; verification code required at sign-in</div></div></div>
+      <span id=&quot;tfBadge&quot; style=&quot;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#E8F3E8;color:#4E8C4E&quot;>ON</span>
+    </div>
+    <div class=&quot;modal-footer&quot;>
+      <button class=&quot;btn btn-secondary&quot; onclick=&quot;closeModal('modalTwoFactor')&quot;>Close</button>
+      <button class=&quot;btn btn-primary&quot; id=&quot;tfToggleBtn&quot; onclick=&quot;toggleTwoFactor()&quot;>Turn off</button>
+    </div>
+  </div>
+</div>
+<script>
+window._rh2fa=true;
+function openTwoFactor(){render2fa();if(window.openModal)openModal('modalTwoFactor');if(window.lucide)lucide.createIcons();}
+function render2fa(){var on=window._rh2fa;var badge=document.getElementById('tfBadge'),line=document.getElementById('tfStatusLine'),btn=document.getElementById('tfToggleBtn'),lbl=document.getElementById('pf2faLabel');
+if(badge){badge.textContent=on?'ON':'OFF';badge.style.background=on?'#E8F3E8':'#F1F1F5';badge.style.color=on?'#4E8C4E':'#8A928A';}
+if(line){line.textContent=on?'Enabled · verification code required at sign-in':'Disabled · sign in with password only';line.style.color=on?'#6BA368':'#8A928A';}
+if(btn){btn.textContent=on?'Turn off':'Turn on';}
+if(lbl){lbl.textContent='Two-Factor: '+(on?'On':'Off');}}
+function toggleTwoFactor(){window._rh2fa=!window._rh2fa;render2fa();if(window.toast)toast(window._rh2fa?'Two-factor authentication enabled':'Two-factor authentication disabled',window._rh2fa?'success':'info');}
+</script>
+
+<div class=&quot;modal-overlay&quot; id=&quot;modalSessions&quot; onclick=&quot;closeModal('modalSessions')&quot;>
+  <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot; style=&quot;max-width:480px&quot;>
+    <div class=&quot;modal-title&quot;>Active Sessions</div>
+    <div style=&quot;font-size:13px;color:#8A928A;margin:-2px 0 14px&quot;>Devices currently signed in to your account.</div>
+    <div id=&quot;sessList&quot; style=&quot;display:flex;flex-direction:column;gap:9px&quot;></div>
+    <div class=&quot;modal-footer&quot;>
+      <button class=&quot;btn btn-secondary&quot; onclick=&quot;closeModal('modalSessions')&quot;>Close</button>
+      <button class=&quot;btn btn-danger&quot; onclick=&quot;signOutAllSessions()&quot;><i data-lucide='log-out'></i> Sign out all others</button>
+    </div>
+  </div>
+</div>
+<script>
+window._rhSessions=[
+  {id:'s1',device:'MacBook Pro · Chrome',loc:'Glendale, CA',when:'Active now',cur:true,icon:'monitor'},
+  {id:'s2',device:'iPhone 15 · Safari',loc:'Glendale, CA',when:'2 hours ago',cur:false,icon:'smartphone'},
+  {id:'s3',device:'iPad · RudraHealth App',loc:'Los Angeles, CA',when:'Yesterday',cur:false,icon:'tablet'}
+];
+function openSessions(){renderSessions();if(window.openModal)openModal('modalSessions');if(window.lucide)lucide.createIcons();}
+function renderSessions(){var el=document.getElementById('sessList');if(!el)return;var h='';window._rhSessions.forEach(function(s){
+h+='<div style=\'display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid var(--border);border-radius:12px\'>';
+h+='<div style=\'flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;color:var(--accent)\'><i data-lucide=\''+s.icon+'\'></i></div>';
+h+='<div style=\'flex:1;min-width:0\'><div style=\'font-weight:700;font-size:13.5px\'>'+s.device+(s.cur?' <span style=\'font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-light);padding:2px 7px;border-radius:999px;margin-left:4px\'>This device</span>':'')+'</div><div style=\'font-size:12px;color:#8A928A\'>'+s.loc+' &middot; '+s.when+'</div></div>';
+h+=s.cur?'':'<button class=\'btn btn-secondary\' style=\'width:auto;padding:7px 13px;font-size:12.5px\' onclick=\'signOutSession(&quot;'+s.id+'&quot;)\'>Sign out</button>';
+h+='</div>';});
+el.innerHTML=h;if(window.lucide)lucide.createIcons();}
+function signOutSession(id){window._rhSessions=window._rhSessions.filter(function(s){return s.id!==id;});renderSessions();if(window.toast)toast('Session signed out','success');}
+function signOutAllSessions(){window._rhSessions=window._rhSessions.filter(function(s){return s.cur;});renderSessions();if(window.toast)toast('All other sessions signed out','success');}
 </script>
 <div class=&quot;modal-overlay&quot; id=&quot;modalLogout&quot; onclick=&quot;closeModal('modalLogout')&quot;>
   <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot; style=&quot;max-width:400px&quot;>
