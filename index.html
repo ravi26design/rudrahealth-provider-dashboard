@@ -3379,6 +3379,8 @@ body{padding-top:0!important}
   .main>.section>.topbar{justify-content:flex-end}
   .main>.section>.topbar>div:has(>h2){display:none}
   .main>.section>.topbar:not(:has(.tb-actions,.dash-filter,.btn,button,.tabs,select,input,a,.loc-dd)){margin:0;min-height:0;padding:0}
+  .main>.section>.topbar>.tabs{margin:0 auto 0 0}
+  #aiFab{display:none!important}
   .app-topbar .dash-search input{width:260px}
   @media (max-width:600px){.app-topbar .dash-search{flex:1 1 100%}.app-topbar .dash-search input{width:100%!important}}
   .tb-icons{display:contents}
@@ -3725,6 +3727,7 @@ body{padding-top:0!important}
     <!-- ── GLOBAL TOP BAR (shared across all pages) ── -->
     <div class=&quot;app-topbar&quot; id=&quot;appTopbar&quot;><div class=&quot;app-topbar-inner&quot; id=&quot;appTopbarInner&quot;><div class=&quot;app-org&quot; id=&quot;appOrg&quot;></div><div class=&quot;app-loc&quot; id=&quot;appLoc&quot;></div></div></div>
     <script>(function(){function mv(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-filled'))return;var ds=document.querySelector('#sec-dashboard .dash-search');var ic=document.querySelector('#sec-dashboard .tb-icons');var lc=document.getElementById('appLoc');if(ds)inner.appendChild(ds);if(lc)inner.appendChild(lc);if(ic)inner.appendChild(ic);inner.setAttribute('data-filled','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')mv();else document.addEventListener('DOMContentLoaded',mv);})();</script>
+    <script>(function(){function liftTabs(){var secs=document.querySelectorAll('.main>.section');for(var i=0;i<secs.length;i++){var sec=secs[i];var tb=sec.querySelector(':scope>.topbar');if(!tb||tb.getAttribute('data-tabs-lifted'))continue;var nx=sec.querySelector(':scope>.tabs');if(nx){nx.style.marginRight='auto';tb.insertBefore(nx,tb.firstChild);tb.setAttribute('data-tabs-lifted','1');}}try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')liftTabs();else document.addEventListener('DOMContentLoaded',liftTabs);})();</script>
 
     <!-- ── DASHBOARD ── -->
     <div id=&quot;sec-dashboard&quot; class=&quot;section&quot;>
