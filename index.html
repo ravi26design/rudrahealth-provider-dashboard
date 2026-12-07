@@ -2583,6 +2583,11 @@ body{padding-top:0!important}
   }
   .field{margin-bottom:16px}
   .field label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:7px}
+  .radio-row{display:flex;gap:8px;flex-wrap:wrap}
+  .radio-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 0;min-width:84px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font:600 13px/1 Manrope,Inter,sans-serif;cursor:pointer;margin:0;transition:border-color .14s,background .14s,color .14s}
+  .radio-pill input{accent-color:var(--accent);width:15px;height:15px;margin:0;cursor:pointer}
+  .radio-pill:hover{border-color:var(--accent);background:var(--bg)}
+  .radio-pill:has(input:checked){border-color:var(--accent);background:var(--accent-light);color:var(--accent)}
   .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);outline:none;transition:border-color .15s, box-shadow .15s, background .15s}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:#fff;box-shadow:var(--ring)}
   .field textarea{resize:vertical;min-height:80px;line-height:1.5}
@@ -6385,7 +6390,7 @@ body{padding-top:0!important}
       <div class=&quot;field&quot;><label>Last name</label><input type=&quot;text&quot; placeholder=&quot;Last&quot;></div>
       <div class=&quot;field&quot;><label>Date of birth</label><div class=&quot;rh-datewrap&quot;><input type=&quot;text&quot; class=&quot;rh-date&quot; readonly placeholder=&quot;dd/mm/yyyy&quot;><i data-lucide='calendar' class='rh-date-ic'></i></div></div>
       <div class=&quot;field&quot;><label>Phone</label><input type=&quot;tel&quot; placeholder=&quot;+1 (555) 000-0000&quot;></div>
-      <div class=&quot;field&quot;><label>Sex / Gender</label><select><option value=&quot;&quot; disabled selected>Select&hellip;</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div class=&quot;field&quot;><label>Sex / Gender</label><div class=&quot;radio-row&quot;><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Male&quot;><span>Male</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Female&quot;><span>Female</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Other&quot;><span>Other</span></label></div></div>
       <div class=&quot;field&quot;><label>Diagnosis</label><select><option>OUD</option><option>AUD</option><option>SUD</option><option>Co-occurring</option></select></div>
       <div class=&quot;field&quot;><label>Assigned clinician</label><select><option>Dr. Rivera</option><option>L. Chen</option></select></div>
     </div>
