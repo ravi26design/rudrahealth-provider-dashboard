@@ -3370,7 +3370,9 @@ body{padding-top:0!important}
   .app-topbar-inner{display:flex;align-items:center;justify-content:flex-start;gap:11px;flex-wrap:wrap}
   .app-org{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
   .app-org-name{font:800 18px/1.1 Sora,Manrope,sans-serif;color:#1A2230;white-space:nowrap}
-  .app-org .loc-dd{margin-top:0}
+  .app-loc{display:flex;align-items:center}
+  .app-loc:empty{display:none}
+  .app-loc .loc-dd{margin-top:0}
   @media (max-width:700px){.app-org-name{font-size:16px}}
   .app-topbar:empty,.app-topbar-inner:empty{display:none}
   .app-topbar .dash-search input{width:260px}
@@ -3717,7 +3719,7 @@ body{padding-top:0!important}
   <div class=&quot;main&quot;>
 
     <!-- ── GLOBAL TOP BAR (shared across all pages) ── -->
-    <div class=&quot;app-topbar&quot; id=&quot;appTopbar&quot;><div class=&quot;app-topbar-inner&quot; id=&quot;appTopbarInner&quot;><div class=&quot;app-org&quot; id=&quot;appOrg&quot;></div></div></div>
+    <div class=&quot;app-topbar&quot; id=&quot;appTopbar&quot;><div class=&quot;app-topbar-inner&quot; id=&quot;appTopbarInner&quot;><div class=&quot;app-org&quot; id=&quot;appOrg&quot;></div><div class=&quot;app-loc&quot; id=&quot;appLoc&quot;></div></div></div>
     <script>(function(){function mv(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-filled'))return;var ds=document.querySelector('#sec-dashboard .dash-search');var ic=document.querySelector('#sec-dashboard .tb-icons');if(ds)inner.appendChild(ds);if(ic)inner.appendChild(ic);inner.setAttribute('data-filled','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')mv();else document.addEventListener('DOMContentLoaded',mv);})();</script>
 
     <!-- ── DASHBOARD ── -->
@@ -7657,7 +7659,8 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     var role = 'doctor'; try { role = localStorage.getItem('rhRole') || 'doctor'; } catch(e){}
     var clinic = (RH_ROLES.clinic && RH_ROLES.clinic.clinic) || 'Demo Clinic';
     var loc = (role === 'clinic') ? locDropdownHTML() : locStaticHTML(rhCurrentLocation());
-    el.innerHTML = '<span class=&quot;app-org-name&quot;>' + clinic + '</span>' + loc;
+    el.innerHTML = '<span class=&quot;app-org-name&quot;>' + clinic + '</span>';
+    var locEl = document.getElementById('appLoc'); if (locEl) locEl.innerHTML = loc;
     try { if (window.lucide) lucide.createIcons(); } catch(e){}
   }
   function setGreeting() { renderOrgLabel(); }
