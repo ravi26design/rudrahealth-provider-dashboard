@@ -7930,15 +7930,29 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
 
   // ── TABS ──
   function switchTab(groupId, tabContentId, tabEl) {
-    // Find all tab content siblings
     const tabGroup = document.getElementById(groupId);
-    const parent = tabGroup.nextElementSibling;
-    // Hide all siblings of the active tab content container
-    let el = tabGroup.nextElementSibling;
-    while (el) { el.classList.add('hidden'); el = el.nextElementSibling; }
-    document.getElementById(tabContentId).classList.remove('hidden');
+    // Collect this group's panel ids from each tab's own onclick target
+    var panelIds = [];
+    if (tabGroup) {
+      tabGroup.querySelectorAll('.tab').forEach(function(t){
+        var oc = t.getAttribute('onclick') || '';
+        var m = oc.match(/switchTab\([^,]+,\s*'([^']+)'/);
+        if (m && panelIds.indexOf(m[1]) < 0) panelIds.push(m[1]);
+      });
+    }
+    if (panelIds.length) {
+      // Hide every panel in the group, then show the active one (robust even when
+      // the tab bar has been lifted into the topbar and is no longer a panel sibling)
+      panelIds.forEach(function(pid){ var p = document.getElementById(pid); if (p) p.classList.add('hidden'); });
+    } else if (tabGroup) {
+      // Fallback: original sibling walk
+      let el = tabGroup.nextElementSibling;
+      while (el) { el.classList.add('hidden'); el = el.nextElementSibling; }
+    }
+    var active = document.getElementById(tabContentId);
+    if (active) active.classList.remove('hidden');
     // Update tab styles
-    tabGroup.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    if (tabGroup) tabGroup.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     if (tabEl) tabEl.classList.add('active');
   }
 
