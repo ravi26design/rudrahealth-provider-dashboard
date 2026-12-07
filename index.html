@@ -5413,9 +5413,10 @@ body{padding-top:0!important}
 @media(min-width:901px){html:has(#sec-chat:not(.hidden)),body:has(#sec-chat:not(.hidden)){height:100vh;height:100dvh;overflow:hidden!important}#page-app:has(#sec-chat:not(.hidden)) .main{padding-bottom:0;overflow:hidden}}
       @media(max-width:600px){.pc-top-r{width:100%;flex-wrap:wrap;gap:9px}.pc-ai-btn{flex:1 1 auto;justify-content:center}}
       @media(max-width:900px){
-        .pc-wrap{grid-template-columns:1fr;height:auto!important}
-        .pc-list{border-right:none}
-        .pc-items{overflow:visible}
+        .pc-wrap{grid-template-columns:minmax(0,1fr)}
+        .pc-list{border-right:none;min-width:0}
+        .pc-items{overflow-y:auto;min-width:0}
+        .pc-item,.pc-item-main,.pc-item-top{min-width:0}
         .pc-thread{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:600;background:#EEF0F4;display:none}
         .pc-thread.pc-open{display:flex}
         .pc-back{display:inline-flex}
@@ -5437,9 +5438,7 @@ body{padding-top:0!important}
             <div class=&quot;pc-quick&quot; id=&quot;pcQuick&quot;></div>
             <div class=&quot;pc-reply-bar&quot; id=&quot;pcReplyBar&quot;><div class=&quot;pc-rb-main&quot;><div class=&quot;pc-rb-nm&quot; id=&quot;pcRbNm&quot;></div><div class=&quot;pc-rb-tx&quot; id=&quot;pcRbTx&quot;></div></div><button class=&quot;pc-rb-x&quot; onclick=&quot;pcReplyCancel()&quot; aria-label=&quot;Cancel reply&quot;><i data-lucide='x'></i></button></div>
             <div class=&quot;pc-composer&quot; id=&quot;pcComposer&quot;>
-              <div class=&quot;pc-pop pc-emoji-pop&quot; id=&quot;pcEmojiPop&quot;><div class=&quot;pc-emoji-grid&quot; id=&quot;pcEmojiGrid&quot;></div></div>
               <div class=&quot;pc-pop pc-attach-menu&quot; id=&quot;pcAttachMenu&quot;></div>
-              <button class=&quot;pc-cbtn&quot; id=&quot;pcEmojiBtn&quot; onclick=&quot;pcEmoji(event)&quot; aria-label=&quot;Emoji&quot;><i data-lucide='smile'></i></button>
               <button class=&quot;pc-cbtn&quot; id=&quot;pcAttachBtn&quot; onclick=&quot;pcAttach(event)&quot; aria-label=&quot;Attach&quot;><i data-lucide='paperclip'></i></button>
               <textarea id=&quot;pcInput&quot; rows=&quot;1&quot; placeholder=&quot;Type a message&quot; onkeydown=&quot;pcKey(event)&quot; oninput=&quot;pcTypingSelf()&quot;></textarea>
               <div class=&quot;pc-rec&quot; id=&quot;pcRec&quot;><span class=&quot;pc-rec-dot&quot;></span><span class=&quot;pc-rec-time&quot; id=&quot;pcRecTime&quot;>0:00</span><span class=&quot;pc-rec-hint&quot;>Recording&#8230; tap send</span></div>
@@ -5508,7 +5507,7 @@ body{padding-top:0!important}
       function pcKey(e){if((e.key==='Enter'||e.keyCode===13)&amp;&amp;!e.shiftKey){e.preventDefault();pcSend();}}
       function pcSenderChange(){var s=document.getElementById('pcSender');if(s)_pcSender=s.value;}
       function pcAct(k){var c=_pcGet(_pcActive);if(window.toast)toast(k+' '+(c?c.name:''),'info');}
-      function pcFit(){var wrap=document.getElementById('pcWrap'),th=document.getElementById('pcThread');if(!wrap)return;if(window.innerWidth>900){if(th&amp;&amp;th.parentNode!==wrap)wrap.appendChild(th);if(th)th.classList.remove('pc-open');document.documentElement.style.overflow='';var card=wrap.closest('.pc-card');var top=card?card.getBoundingClientRect().top:160;var h=Math.max(420,Math.round(window.innerHeight-top-4));wrap.style.height=h+'px';}else{wrap.style.height='';}}
+      function pcFit(){var wrap=document.getElementById('pcWrap'),th=document.getElementById('pcThread');if(!wrap)return;if(window.innerWidth>900){if(th&amp;&amp;th.parentNode!==wrap)wrap.appendChild(th);if(th)th.classList.remove('pc-open');document.documentElement.style.overflow='';var card=wrap.closest('.pc-card');var top=card?card.getBoundingClientRect().top:160;var h=Math.max(420,Math.round(window.innerHeight-top-4));wrap.style.height=h+'px';}else{var card=wrap.closest('.pc-card');var top=card?card.getBoundingClientRect().top:120;var h=Math.max(360,Math.round((window.innerHeight||600)-top-14));wrap.style.height=h+'px';}}
       function pcInit(){pcRenderQuick();if(window.innerWidth>900){pcOpen(_pcActive);}else{pcRenderList('');pcRenderThread();}pcFit();if(!window._pcDocClick){window._pcDocClick=true;document.addEventListener('click',function(){var e=document.getElementById('pcEmojiPop');if(e)e.classList.remove('on');var a=document.getElementById('pcAttachMenu');if(a)a.classList.remove('on');});}if(window.lucide)lucide.createIcons();}
       var _pcCallT=null,_pcCallSec=0,_pcCallMuted=false,_pcCamOff=false,_pcCallTimers=[];
       function _pcCallEl(){var el=document.getElementById('pcCallOverlay');if(el)return el;function mk(tag,cls,id){var e=document.createElement(tag);if(cls)e.className=cls;if(id)e.id=id;return e;}function ic(e,name){var i=document.createElement('i');i.setAttribute('data-lucide',name);e.appendChild(i);return e;}el=mk('div','pc-call');el.id='pcCallOverlay';var box=mk('div','pc-call-box');box.appendChild(mk('div','pc-call-ava','pcCallAva'));box.appendChild(mk('div','pc-call-name','pcCallName'));box.appendChild(mk('div','pc-call-status','pcCallStatus'));box.appendChild(mk('div','pc-call-sub','pcCallSub'));var ctr=mk('div','pc-call-ctrls');var w1=mk('div','pc-call-cwrap');var mute=mk('button','pc-call-btn','pcCallMute');mute.setAttribute('onclick','pcCallMute()');mute.setAttribute('aria-label','Mute');ic(mute,'mic');var l1=mk('span','pc-call-blabel','pcCallMuteLbl');l1.textContent='Mute';w1.appendChild(mute);w1.appendChild(l1);var w2=mk('div','pc-call-cwrap');var end=mk('button','pc-call-btn end');end.setAttribute('onclick','pcCallEnd()');end.setAttribute('aria-label','End call');ic(end,'phone-off');var l2=mk('span','pc-call-blabel');l2.textContent='End';w2.appendChild(end);w2.appendChild(l2);var w3=mk('div','pc-call-cwrap','pcCallCamWrap');var cam=mk('button','pc-call-btn','pcCallCam');cam.setAttribute('onclick','pcCallCam()');cam.setAttribute('aria-label','Camera');ic(cam,'video');var l3=mk('span','pc-call-blabel','pcCallCamLbl');l3.textContent='Camera';w3.appendChild(cam);w3.appendChild(l3);ctr.appendChild(w1);ctr.appendChild(w3);ctr.appendChild(w2);box.appendChild(ctr);var pip=mk('div','pc-call-pip','pcCallPip');pip.textContent='You';box.appendChild(pip);el.appendChild(box);el.addEventListener('click',function(ev){if(ev.target===el)pcCallEnd();});document.body.appendChild(el);return el;}
