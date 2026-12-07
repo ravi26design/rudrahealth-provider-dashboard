@@ -6205,7 +6205,7 @@ body{padding-top:0!important}
           <div style=&quot;flex:1;min-width:200px&quot;>
             <div id=&quot;pfName&quot; style=&quot;font:800 22px/1.1 Sora,sans-serif;color:#1A2230&quot;>Dr. Alex Rivera</div>
             <div id=&quot;pfSubtitle&quot; style=&quot;font-size:13px;color:#8A928A;margin-top:5px&quot;>Clinical Lead &middot; Demo Clinic</div>
-            <div style=&quot;display:flex;gap:8px;margin-top:11px;flex-wrap:wrap&quot;><span class=&quot;tag tag-blue&quot;>Administrator</span><span class=&quot;tag tag-gray&quot; id=&quot;pfEmailTag&quot;>ravi@pseudocode.co</span></div>
+            <div style=&quot;display:flex;gap:8px;margin-top:11px;flex-wrap:wrap&quot;><span class=&quot;tag tag-blue&quot; id=&quot;pfRoleTag&quot;>Administrator</span><span class=&quot;tag tag-gray&quot; id=&quot;pfEmailTag&quot;>ravi@pseudocode.co</span></div>
           </div>
           <button class=&quot;btn btn-secondary&quot; style=&quot;width:auto&quot; onclick=&quot;openEditProfile()&quot;><i data-lucide='pencil'></i> Edit</button>
         </div>
@@ -7606,11 +7606,19 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
       sec.style.display = any ? '' : 'none';
     });
     if(cfg.ai){document.body.classList.remove('no-ai');} else {document.body.classList.add('no-ai'); try{ if(window.aiClose)aiClose(); }catch(e){}}
+    var byId=function(id,v){ var e=document.getElementById(id); if(e)e.textContent=v; };
     if(persona !== 'admin'){
-      var byId=function(id,v){ var e=document.getElementById(id); if(e)e.textContent=v; };
       byId('sbUserName',cfg.name); byId('sbUserRole',cfg.role); byId('sbAvatar',cfg.av);
       byId('tbPmName',cfg.name); byId('tbPmAv',cfg.av);
     }
+    // Reflect the selected role on the Profile page
+    var PROF_ROLE = { uw:'UW Staff', clinician:'Clinician', admin:'Administrator' };
+    var PROF_ROW  = { uw:'UW Staff', clinician:'Clinician', admin:'Clinical Lead · Admin' };
+    var prTag=PROF_ROLE[persona]||'Administrator';
+    byId('pfRoleTag', prTag);
+    byId('pfvRole', PROF_ROW[persona]||prTag);
+    var subEl=document.getElementById('pfSubtitle');
+    if(subEl){ var clinic=(document.getElementById('pfvClinic')||{}).textContent||'Demo Clinic'; subEl.textContent=prTag+' · '+clinic; }
     var cur; try{ cur=localStorage.getItem('rhSection')||'dashboard'; }catch(e){ cur='dashboard'; }
     var target=(all || cfg.sections.indexOf(cur)>=0) ? cur : cfg.home;
     var nav=document.querySelector('.sidebar .nav-item[onclick*=&quot;'+target+'&quot;]');
