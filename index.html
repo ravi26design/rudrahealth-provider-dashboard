@@ -6435,8 +6435,8 @@ body{padding-top:0!important}
       <div class=&quot;field&quot;><label>Date of birth</label><div class=&quot;rh-datewrap&quot;><input type=&quot;text&quot; class=&quot;rh-date&quot; readonly placeholder=&quot;dd/mm/yyyy&quot;><i data-lucide='calendar' class='rh-date-ic'></i></div></div>
       <div class=&quot;field&quot;><label>Phone</label><input type=&quot;tel&quot; placeholder=&quot;+1 (555) 000-0000&quot;></div>
       <div class=&quot;field&quot; style=&quot;grid-column:1 / -1&quot;><label>Sex / Gender</label><div class=&quot;radio-row&quot;><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Male&quot;><span>Male</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Female&quot;><span>Female</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Other&quot;><span>Other</span></label></div></div>
-      <div class=&quot;field&quot;><label>Diagnosis</label><select><option>OUD</option><option>AUD</option><option>SUD</option><option>Co-occurring</option></select></div>
-      <div class=&quot;field&quot;><label>Assigned clinician</label><select><option>Dr. Rivera</option><option>L. Chen</option></select></div>
+      <div class=&quot;field&quot;><label>Diagnosis</label><select><option>OUD</option><option>AUD</option><option>SUD</option><option>OUD + AUD</option><option>Co-occurring</option></select></div>
+      <div class=&quot;field&quot;><label>Assigned clinician</label><select><option>Dr. Rivera</option><option>L. Chen</option><option>H. Ito</option></select></div>
     </div>
     <div class=&quot;grid-2&quot;>
       <div class=&quot;field&quot;><label>Care plan template</label><select><option>Standard OUD Recovery Plan</option><option>AUD Recovery Plan</option><option>Custom</option></select></div>
@@ -6535,7 +6535,7 @@ body{padding-top:0!important}
 <div class=&quot;modal-overlay&quot; id=&quot;modalEditProfile&quot; onclick=&quot;closeModal('modalEditProfile')&quot;>
   <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot;>
     <div class=&quot;modal-title&quot;>Edit Profile</div>
-    <div class=&quot;field&quot; style=&quot;margin-bottom:16px&quot;><label>Profile photo</label>
+    <div class=&quot;field&quot; style=&quot;margin-bottom:32px&quot;><label>Profile photo</label>
       <div style=&quot;display:flex;align-items:center;gap:14px;flex-wrap:wrap&quot;>
         <div id=&quot;epAvaPrev&quot; style=&quot;width:62px;height:62px;border-radius:16px;background:linear-gradient(140deg,#2F6DB0,#6DA0CC);color:#fff;font:800 20px/1 Sora,sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0;background-size:cover;background-position:center&quot;>AR</div>
         <div style=&quot;display:flex;gap:8px;flex-wrap:wrap&quot;>
@@ -6564,16 +6564,21 @@ body{padding-top:0!important}
   <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot;>
     <div class=&quot;modal-title&quot;>Edit Patient</div>
     <div class=&quot;grid-2&quot;>
-      <div class=&quot;field&quot;><label>First name</label><input id=&quot;edFirst&quot; type=&quot;text&quot; placeholder=&quot;First&quot;></div>
+      <div class=&quot;field&quot;><label>First Name (Preferred)</label><input id=&quot;edFirst&quot; type=&quot;text&quot; placeholder=&quot;First&quot;></div>
       <div class=&quot;field&quot;><label>Last name</label><input id=&quot;edLast&quot; type=&quot;text&quot; placeholder=&quot;Last&quot;></div>
       <div class=&quot;field&quot;><label>Date of birth</label><input id=&quot;edDob&quot; type=&quot;date&quot;></div>
       <div class=&quot;field&quot;><label>Phone <span class=&quot;ed-lock&quot;>&middot; not editable</span></label><input id=&quot;edPhone&quot; type=&quot;tel&quot; readonly tabindex=&quot;-1&quot;></div>
+      <div class=&quot;field&quot; style=&quot;grid-column:1 / -1&quot;><label>Sex / Gender</label><div class=&quot;radio-row&quot;><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;edSex&quot; value=&quot;Male&quot;><span>Male</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;edSex&quot; value=&quot;Female&quot;><span>Female</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;edSex&quot; value=&quot;Other&quot;><span>Other</span></label></div></div>
       <div class=&quot;field&quot;><label>Diagnosis</label><select id=&quot;edDiag&quot;><option>OUD</option><option>AUD</option><option>SUD</option><option>OUD + AUD</option><option>Co-occurring</option></select></div>
       <div class=&quot;field&quot;><label>Assigned clinician</label><select id=&quot;edClin&quot;><option>Dr. Rivera</option><option>L. Chen</option><option>H. Ito</option></select></div>
     </div>
     <div class=&quot;grid-2&quot;>
       <div class=&quot;field&quot;><label>Care plan template</label><select id=&quot;edPlan&quot;><option>Standard OUD Recovery Plan</option><option>AUD Recovery Plan</option><option>Custom</option></select></div>
       <div class=&quot;field&quot;><label>Contingency level</label><select id=&quot;edContingency&quot;><option>High</option><option>Low</option><option>No Contingency</option></select></div>
+    </div>
+    <div class=&quot;grid-2&quot;>
+      <div class=&quot;field&quot;><label>Start date</label><div class=&quot;rh-datewrap&quot;><input type=&quot;text&quot; class=&quot;rh-date&quot; id=&quot;edStart&quot; readonly placeholder=&quot;dd/mm/yyyy&quot;><i data-lucide='calendar' class='rh-date-ic'></i></div></div>
+      <div class=&quot;field&quot;><label>Duration</label><input id=&quot;edDuration&quot; type=&quot;text&quot; placeholder=&quot;e.g. 60 days&quot;></div>
     </div>
     <div class=&quot;modal-footer&quot;>
       <button class=&quot;btn btn-secondary&quot; onclick=&quot;closeModal('modalEditPatient')&quot;>Cancel</button>
