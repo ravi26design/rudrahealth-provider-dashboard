@@ -9606,6 +9606,10 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app #sec-appointments table.rtable .appt-pt-cell{justify-content:flex-start}
     /* Align the 3-dot vertically with the avatar/name row (taller header than the text-only cards) */
     #page-app #sec-appointments .hr-kebab{top:28px}
+    /* Colour-code the appointment menu actions like the trigger menu: Join blue, Reschedule amber, Cancel red */
+    #page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='video']),#page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='video']) svg{color:#3F6E99!important}
+    #page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='calendar-clock']),#page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='calendar-clock']) svg{color:#8A6A1E!important}
+    #page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='x']),#page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='x']) svg{color:#C0413F!important}
     /* Breathing room below the 3-dot: push the card's header divider down */
     #page-app .hr-table.rtable .td-title,#page-app #sec-triggers table.rtable .td-title,#page-app #sec-appointments table.rtable .td-title{padding-bottom:18px!important}
   }
