@@ -9686,6 +9686,10 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     /* Profile header: avatar + details top-aligned */
     #page-app #sec-profile .card > div:has(> #pfAva){align-items:flex-start;gap:14px}
     #page-app #sec-profile .card > div:has(> #pfAva) > div[style*='flex:1']{min-width:0}
+    /* Drop the redundant role pill (role already shown in the subtitle) */
+    #page-app #sec-profile #pfRoleTag{display:none!important}
+    /* Edit icon button: no outline/border */
+    #page-app #sec-profile .card > div:has(> #pfAva) > button.btn-secondary{border:none!important;box-shadow:none!important;background:transparent!important}
     /* Security card: action buttons as full-width list rows with a chevron */
     #page-app #sec-profile .card:has(button.btn-danger) button.btn-secondary{width:100%!important;justify-content:flex-start;position:relative;padding-right:34px}
     #page-app #sec-profile .card:has(button.btn-danger) button.btn-secondary::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;color:var(--text-3);font-weight:400}
