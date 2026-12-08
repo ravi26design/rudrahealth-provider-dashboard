@@ -9254,7 +9254,7 @@ body:not(.rh-authed) #mobMenuBtn,body:not(.rh-authed) #mobOverlay{display:none!i
 body:not(.rh-authed) #mobLogo{display:none!important}
 @media(max-width:900px){body.rh-authed #mobLogo{display:flex;align-items:center;position:fixed;top:12px;left:64px;height:42px;z-index:256}#mobLogo img{height:22px;width:auto;display:block}}
 #mobTopbar{display:none}
-@media(max-width:900px){body.rh-authed #mobTopbar{display:block;position:fixed;top:0;left:0;right:0;height:66px;background:rgba(241,241,245,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(60,70,60,.09);box-shadow:0 2px 10px rgba(30,41,59,.05);z-index:254}}
+@media(max-width:900px){body.rh-authed #mobTopbar{display:block;position:fixed;top:0;left:0;right:0;height:66px;background:#fff;z-index:254}}
 @media(max-width:900px){
   .rl-pills{flex-wrap:wrap!important}
   table.rtable{min-width:0!important;width:100%;display:block}
@@ -9547,9 +9547,11 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     /* Page title drops below the search + location on mobile */
     #page-app #appTopbarInner .dash-search{order:1}
     #page-app #appTopbarInner #appLoc{order:2}
-    /* Divider line sits ABOVE the title; search + location stay in the header above the line */
-    #page-app .app-topbar{border-bottom:none}
-    #page-app #appTopbarInner #appOrg{order:3;flex:1 1 100%;width:auto;margin:12px -14px 0;padding:14px 14px 0;border-top:1px solid var(--border)}
+    /* Header is one white surface: strip + search + location. Divider line = header's bottom edge, sitting ABOVE the title. Title sits on the grey content surface below. */
+    #page-app .app-topbar{border-bottom:none;background:var(--surface);margin:-10px -14px 12px;padding:6px 14px 0}
+    #page-app #appTopbarInner #appOrg{order:3;flex:1 1 100%;width:auto;margin:10px -14px 0;padding:12px 14px 0;border-top:1px solid var(--border);background:var(--bg)}
+    #page-app #appTopbarInner #appLoc{order:2;margin-top:2px}
+    #page-app #appTopbarInner #appLoc .loc-dd,#page-app #appTopbarInner #appLoc .loc-trigger{width:100%}
     /* Add button sits on the title row (right side); shifts down when the search bar is expanded */
     #page-app .tb-add{top:129px!important;right:16px!important}
     #page-app.search-open .tb-add{top:182px!important}
