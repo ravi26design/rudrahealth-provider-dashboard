@@ -6791,6 +6791,24 @@ function tbCloseNotif(){var m=document.getElementById('tbNotifMenu');if(m)m.clas
 document.addEventListener('click',tbCloseNotif);
 function tbMarkAllRead(e){e.stopPropagation();document.querySelectorAll('#tbNotifMenu .tb-notif-item').forEach(function(x){x.classList.remove('unread');});var d=document.getElementById('tbNotifDot');if(d)d.style.display='none';if(window.toast)toast('All notifications marked as read','success');}
 function tbNotifViewAll(e){e.stopPropagation();tbCloseNotif();if(window.toast)toast('Opening all notifications…','info');}
+(function(){
+  var menu=document.getElementById('tbNotifMenu'); if(!menu) return;
+  if(menu.parentNode!==document.body) document.body.appendChild(menu);
+  menu.addEventListener('click',function(e){e.stopPropagation();});
+  var scrim=document.createElement('div'); scrim.className='tb-notif-scrim';
+  scrim.addEventListener('click',function(){ if(window.tbCloseNotif) tbCloseNotif(); });
+  document.body.appendChild(scrim);
+  var head=menu.querySelector('.tb-notif-head');
+  if(head && !head.querySelector('.tb-notif-x')){
+    var x=document.createElement('button'); x.className='tb-notif-x'; x.setAttribute('aria-label','Close');
+    var ic=document.createElement('i'); ic.setAttribute('data-lucide','x'); x.appendChild(ic);
+    x.addEventListener('click',function(e){e.stopPropagation(); if(window.tbCloseNotif) tbCloseNotif();});
+    head.appendChild(x);
+  }
+  var mo=new MutationObserver(function(){ document.body.classList.toggle('tb-notif-active', menu.classList.contains('open')); });
+  mo.observe(menu,{attributes:true,attributeFilter:['class']});
+  if(window.lucide) lucide.createIcons();
+})();
 </script>
 <button id=&quot;mobMenuBtn&quot; onclick=&quot;toggleMobSidebar()&quot; aria-label=&quot;Open menu&quot;><i data-lucide='menu'></i></button>
 <div id=&quot;mobLogo&quot; aria-hidden=&quot;true&quot;></div>
@@ -9689,6 +9707,23 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #modalEditProfile .modal-footer .btn{flex:1 1 0;width:auto!important;justify-content:center}
     /* Rudra Assistant header: use the brand accent->sky gradient (matches avatars/logo) */
     .ai-head{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important}
+    /* Notifications: full-page sheet (slides up) */
+    .tb-notif-menu{position:fixed!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;border:none!important;border-radius:0!important;transform:translateY(100%);transition:transform .26s ease,visibility .26s;display:flex;flex-direction:column}
+    .tb-notif-menu.open{transform:translateY(0)}
+  }
+  /* Notifications side-sheet / full-page shared internals */
+  .tb-notif-scrim{position:fixed;inset:0;background:rgba(15,23,42,.45);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;z-index:999}
+  body.tb-notif-active .tb-notif-scrim{opacity:1;visibility:visible}
+  .tb-notif-menu .tb-notif-list{flex:1 1 auto;min-height:0}
+  .tb-notif-menu .tb-notif-foot{margin-top:auto;flex-shrink:0}
+  .tb-notif-x{margin-left:4px;width:30px;height:30px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#5A6160;border-radius:9px;cursor:pointer}
+  .tb-notif-x:hover{background:#F1F1F4}
+  .tb-notif-x svg{width:18px;height:18px}
+  @media(min-width:901px){
+    /* Notifications: right side sheet (slides in from the edge, full height) */
+    .tb-notif-menu{position:fixed;top:0;right:0;bottom:0;left:auto;width:400px;max-width:90vw;height:100vh;border:none;border-radius:0;box-shadow:-14px 0 44px rgba(15,23,42,.2);transform:translateX(100%);transition:transform .26s ease,visibility .26s;display:flex;flex-direction:column}
+    .tb-notif-menu.open{transform:translateX(0)}
+    .tb-notif-menu .tb-notif-list{max-height:none}
   }
   /* Profile header: Edit becomes an icon-only button in the card's top-right corner */
   #page-app #sec-profile .card:has(> div > #pfAva){position:relative}
