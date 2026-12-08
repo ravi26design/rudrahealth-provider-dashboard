@@ -6769,14 +6769,14 @@ function signOutAllSessions(){window._rhSessions=window._rhSessions.filter(funct
 </script>
 <div class=&quot;modal-overlay&quot; id=&quot;modalLogout&quot; onclick=&quot;closeModal('modalLogout')&quot;>
   <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot; style=&quot;max-width:400px&quot;>
-    <div style=&quot;display:flex;gap:14px;align-items:flex-start&quot;>
-      <div style=&quot;flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#FDECEC;display:flex;align-items:center;justify-content:center;color:#E5484D&quot;><i data-lucide='log-out'></i></div>
+    <div style=&quot;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center&quot;>
+      <div style=&quot;flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:#FDECEC;display:flex;align-items:center;justify-content:center;color:#E5484D&quot;><i data-lucide='log-out'></i></div>
       <div>
         <div class=&quot;modal-title&quot; style=&quot;margin:0&quot;>Log out?</div>
         <div style=&quot;font-size:13px;color:#8A928A;margin:4px 0 0&quot;>You'll be signed out of your account on this device and returned to the login screen.</div>
       </div>
     </div>
-    <div class=&quot;modal-footer&quot;>
+    <div class=&quot;modal-footer&quot; style=&quot;justify-content:center&quot;>
       <button class=&quot;btn btn-secondary&quot; onclick=&quot;closeModal('modalLogout')&quot;>Cancel</button>
       <button class=&quot;btn btn-danger&quot; onclick=&quot;doConfirmLogout()&quot;><i data-lucide='log-out'></i> Logout</button>
     </div>
