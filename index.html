@@ -9586,6 +9586,21 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app .hr-kebab-menu .ra:hover,#page-app .hr-kebab-menu .ra:active{background:#F3F5F2;transform:none}
     #page-app .hr-kebab-menu .ra svg{width:16px;height:16px}
   }
+  @media(max-width:900px){
+    /* Patient detail header: center the profile, action icons fill the width evenly */
+    #page-app #sec-patient-detail .pd-header{padding:22px 18px}
+    #page-app #sec-patient-detail .pd-head-top{flex-direction:column;align-items:center;text-align:center;gap:14px}
+    #page-app #sec-patient-detail .pd-id{display:flex;flex-direction:column;align-items:center;width:100%}
+    #page-app #sec-patient-detail .pd-tags{justify-content:center}
+    #page-app #sec-patient-detail .pd-actions{margin-left:0;width:100%;justify-content:center;gap:10px}
+    #page-app #sec-patient-detail .pd-actions .pd-iconbtn{flex:1 1 0;min-width:0}
+    /* Overview / Progress / Rewards tabs fill the full width */
+    #page-app #sec-patient-detail > .tabs{display:flex;width:100%}
+    #page-app #sec-patient-detail > .tabs .tab{flex:1 1 0;justify-content:center;text-align:center}
+    /* Activity card (e.g. Building Confidence): steps chip sits under the title, not floated right */
+    #page-app #sec-patient-detail .pd-act-top{align-items:flex-start}
+    #page-app #sec-patient-detail .pd-act-steps{margin-left:74px;margin-top:10px;align-self:flex-start}
+  }
   /* Profile avatar: JS clears the inline gradient, so restore it in CSS (both breakpoints) */
   #page-app #pfAva{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important;box-shadow:0 8px 20px rgba(47,109,176,.28)}
   /* Profile header: Edit becomes an icon-only button in the card's top-right corner */
