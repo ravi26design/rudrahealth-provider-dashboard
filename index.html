@@ -9529,10 +9529,10 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app .survey-list-icon{grid-area:ic}
     #page-app .survey-list-info{grid-area:info;align-self:center}
     #page-app .survey-list-actions{grid-area:act}
-    /* Patient filter tabs: single-row horizontal scroll */
-    #page-app #patientTabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
-    #page-app #patientTabs::-webkit-scrollbar{display:none}
-    #page-app #patientTabs .tab{flex:0 0 auto;white-space:nowrap}
+    /* Multi-tab groups: single-row horizontal scroll */
+    #page-app #patientTabs,#page-app #integTabs{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+    #page-app #patientTabs::-webkit-scrollbar,#page-app #integTabs::-webkit-scrollbar{display:none}
+    #page-app #patientTabs .tab,#page-app #integTabs .tab{flex:0 0 auto;white-space:nowrap}
     /* Patient high-risk card: action buttons as a horizontal row, not a squished column */
     #page-app .hr-table.rtable td.td-actions{display:block!important;width:100%!important}
     #page-app .hr-table.rtable td.td-actions .rowact{display:flex!important;flex-wrap:wrap;width:100%;gap:8px;justify-content:flex-start}
