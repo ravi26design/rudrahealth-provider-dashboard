@@ -3741,6 +3741,7 @@ body{padding-top:0!important}
     <div class=&quot;app-topbar&quot; id=&quot;appTopbar&quot;><div class=&quot;app-topbar-inner&quot; id=&quot;appTopbarInner&quot;><div class=&quot;app-org&quot; id=&quot;appOrg&quot;></div><div class=&quot;app-loc&quot; id=&quot;appLoc&quot;></div></div></div>
     <script>(function(){function mv(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-filled'))return;var ds=document.querySelector('#sec-dashboard .dash-search');var ic=document.querySelector('#sec-dashboard .tb-icons');var lc=document.getElementById('appLoc');if(ds)inner.appendChild(ds);if(lc)inner.appendChild(lc);if(ic)inner.appendChild(ic);inner.setAttribute('data-filled','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')mv();else document.addEventListener('DOMContentLoaded',mv);})();</script>
     <script>(function(){function liftTabs(){var secs=document.querySelectorAll('.main>.section');for(var i=0;i<secs.length;i++){var sec=secs[i];var tb=sec.querySelector(':scope>.topbar');if(!tb||tb.getAttribute('data-tabs-lifted'))continue;var nx=sec.querySelector(':scope>.tabs');if(nx){nx.style.marginRight='auto';tb.insertBefore(nx,tb.firstChild);tb.setAttribute('data-tabs-lifted','1');}}try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')liftTabs();else document.addEventListener('DOMContentLoaded',liftTabs);})();</script>
+    <script>(function(){function initSearch(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-search-collapsible'))return;var icons=inner.querySelector('.tb-icons');var search=inner.querySelector('.dash-search');if(!icons||!search)return;var btn=document.createElement('button');btn.type='button';btn.className='tb-icon-btn tb-search-toggle';btn.setAttribute('title','Search');var ic=document.createElement('i');ic.setAttribute('data-lucide','search');btn.appendChild(ic);btn.addEventListener('click',function(e){e.stopPropagation();var p=document.getElementById('page-app');if(!p)return;var open=p.classList.toggle('search-open');if(open){var inp=search.querySelector('input');if(inp){setTimeout(function(){inp.focus();},40);}}});icons.insertBefore(btn,icons.firstChild);document.addEventListener('click',function(e){var p=document.getElementById('page-app');if(!p||!p.classList.contains('search-open'))return;if(search.contains(e.target)||btn.contains(e.target))return;p.classList.remove('search-open');});var inp2=search.querySelector('input');if(inp2){inp2.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('page-app').classList.remove('search-open');});}inner.setAttribute('data-search-collapsible','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')initSearch();else document.addEventListener('DOMContentLoaded',initSearch);})();</script>
 
     <!-- ── DASHBOARD ── -->
     <div id=&quot;sec-dashboard&quot; class=&quot;section&quot;>
@@ -9529,10 +9530,10 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app .survey-list-icon{grid-area:ic}
     #page-app .survey-list-info{grid-area:info;align-self:center}
     #page-app .survey-list-actions{grid-area:act}
-    /* Multi-tab groups: single-row horizontal scroll */
-    #page-app #patientTabs,#page-app #integTabs{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
-    #page-app #patientTabs::-webkit-scrollbar,#page-app #integTabs::-webkit-scrollbar{display:none}
-    #page-app #patientTabs .tab,#page-app #integTabs .tab{flex:0 0 auto;white-space:nowrap}
+    /* Any topbar tab group: single-row horizontal scroll on mobile */
+    #page-app .topbar .tabs:not(.sched-toggle){flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+    #page-app .topbar .tabs:not(.sched-toggle)::-webkit-scrollbar{display:none}
+    #page-app .topbar .tabs:not(.sched-toggle) .tab{flex-shrink:0;white-space:nowrap}
     /* Patient high-risk card: action buttons as a horizontal row, not a squished column */
     #page-app .hr-table.rtable td.td-actions{display:block!important;width:100%!important}
     #page-app .hr-table.rtable td.td-actions .rowact{display:flex!important;flex-wrap:wrap;width:100%;gap:8px;justify-content:flex-start}
@@ -9546,12 +9547,37 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app #appTopbarInner .dash-search{order:1}
     #page-app #appTopbarInner #appLoc{order:2}
     #page-app #appTopbarInner #appOrg{order:3;margin-top:4px}
-    /* Add button sits on the title row (right side) instead of the header corner */
-    #page-app .tb-add{top:182px!important;right:16px!important}
+    /* Add button sits on the title row (right side); shifts down when the search bar is expanded */
+    #page-app .tb-add{top:129px!important;right:16px!important}
+    #page-app.search-open .tb-add{top:182px!important}
     /* User Management: stack title, then search + role filter below it */
     #page-app #sec-users #tab-users-list .card-header{flex-direction:column;align-items:stretch;gap:12px}
     #page-app #sec-users #tab-users-list .card-header > .flex{width:100%;flex-wrap:wrap;gap:10px}
     #page-app #sec-users #tab-users-list .card-header > .flex > *{flex:1 1 100%;width:100%;min-width:0}
+    /* More breathing room below the header divider line before the content */
+    #page-app .main > .section > .topbar{margin-bottom:24px}
+    /* Collapsible header search: icon in the header, expands to a full-width bar on tap */
+    #page-app .tb-search-toggle{display:inline-flex}
+    #page-app #appTopbarInner .dash-search{display:none!important}
+    #page-app.search-open #appTopbarInner .dash-search{display:flex!important;order:0;width:100%}
+  }
+  @media(min-width:901px){#page-app .tb-search-toggle{display:none}}
+  /* Profile avatar: JS clears the inline gradient, so restore it in CSS (both breakpoints) */
+  #page-app #pfAva{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important;box-shadow:0 8px 20px rgba(47,109,176,.28)}
+  /* Profile header: Edit becomes an icon-only button in the card's top-right corner */
+  #page-app #sec-profile .card:has(> div > #pfAva){position:relative}
+  #page-app #sec-profile .card > div:has(> #pfAva) > button.btn-secondary{position:absolute;top:14px;right:14px;width:38px!important;height:38px;min-width:0;padding:0!important;margin:0;justify-content:center;border-radius:11px;font-size:0}
+  #page-app #sec-profile .card > div:has(> #pfAva) > button.btn-secondary svg{width:17px;height:17px}
+  @media(max-width:900px){
+    /* Profile header: avatar + details top-aligned */
+    #page-app #sec-profile .card > div:has(> #pfAva){align-items:flex-start;gap:14px}
+    #page-app #sec-profile .card > div:has(> #pfAva) > div[style*='flex:1']{min-width:0}
+    /* Security card: action buttons as full-width list rows with a chevron */
+    #page-app #sec-profile .card:has(button.btn-danger) button.btn-secondary{width:100%!important;justify-content:flex-start;position:relative;padding-right:34px}
+    #page-app #sec-profile .card:has(button.btn-danger) button.btn-secondary::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;color:var(--text-3);font-weight:400}
+    /* Sign out row: stack text over a full-width Logout */
+    #page-app #sec-profile .card:has(button.btn-danger) > div:last-child{flex-direction:column;align-items:stretch;gap:12px}
+    #page-app #sec-profile .card:has(button.btn-danger) > div:last-child button.btn-danger{width:100%!important;justify-content:center}
   }
   @media(max-width:900px){#page-app .sb-toggle.sb-toggle-top{display:none}}
   #page-app .sb-toggle:hover{background:#F3F5F2;color:#2C3A2F}
