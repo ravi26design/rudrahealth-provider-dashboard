@@ -9546,6 +9546,12 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app #appTopbarInner .dash-search{order:1}
     #page-app #appTopbarInner #appLoc{order:2}
     #page-app #appTopbarInner #appOrg{order:3;margin-top:4px}
+    /* Add button sits on the title row (right side) instead of the header corner */
+    #page-app .tb-add{top:182px!important;right:16px!important}
+    /* User Management: stack title, then search + role filter below it */
+    #page-app #sec-users #tab-users-list .card-header{flex-direction:column;align-items:stretch;gap:12px}
+    #page-app #sec-users #tab-users-list .card-header > .flex{width:100%;flex-wrap:wrap;gap:10px}
+    #page-app #sec-users #tab-users-list .card-header > .flex > *{flex:1 1 100%;width:100%;min-width:0}
   }
   @media(max-width:900px){#page-app .sb-toggle.sb-toggle-top{display:none}}
   #page-app .sb-toggle:hover{background:#F3F5F2;color:#2C3A2F}
