@@ -9612,6 +9612,12 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='x']),#page-app #sec-appointments .hr-kebab-menu .btn:has([data-lucide='x']) svg{color:#C0413F!important}
     /* Feedback Word Cloud: stack the Positive/Negative legend below the title */
     #page-app #sec-feedback .card-header:has(.wc-legend){flex-direction:column;align-items:flex-start;gap:10px}
+    /* Consistent 14px spacing between cards everywhere on mobile (stacked cards + stat-tile grids) */
+    #page-app table.rtable tr{margin-bottom:14px}
+    #page-app table.rtable tr:last-child{margin-bottom:0}
+    #page-app .main .card{margin-bottom:14px}
+    #page-app .main .viz-grid .card,#page-app .main .fb-pair-grid>.card{margin-bottom:0}
+    #page-app .kpi-grid,#page-app .stat-grid,#page-app .appt-kpi-grid,#page-app #sec-outcomes .stat-grid{gap:14px}
     /* Breathing room below the 3-dot: push the card's header divider down */
     #page-app .hr-table.rtable .td-title,#page-app #sec-triggers table.rtable .td-title,#page-app #sec-appointments table.rtable .td-title{padding-bottom:18px!important}
   }
