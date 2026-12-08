@@ -9640,6 +9640,9 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app #sec-surveymanager .topbar .tabs .tab,#page-app #sec-surveys .topbar .tabs .tab{flex:1 1 0;justify-content:center;text-align:center}
     /* Breathing room below the 3-dot: push the card's header divider down */
     #page-app .hr-table.rtable .td-title,#page-app #sec-triggers table.rtable .td-title,#page-app #sec-appointments table.rtable .td-title,#page-app #sec-surveys table.rtable .td-title{padding-bottom:18px!important}
+    /* Reserve room on the right so long titles don't run under the 3-dot */
+    #page-app .hr-table.rtable .td-title,#page-app #sec-triggers table.rtable .td-title,#page-app #sec-appointments table.rtable .td-title,#page-app #sec-surveys table.rtable .td-title{padding-right:42px}
+    #page-app #sec-surveymanager .survey-list-info{padding-right:42px}
   }
   @media(max-width:900px){
     /* Patient detail header: center the profile, action icons fill the width evenly */
