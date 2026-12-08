@@ -9636,6 +9636,8 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app #sec-users table.rtable td.td-actions{display:none!important}
     /* Settings/integration cards: status badge drops below the title */
     #page-app .main .card > .card-header:has(> .tag){flex-direction:column;align-items:flex-start;gap:10px}
+    /* Card headers with a side-by-side title + subtitle: stack the subtitle under the title */
+    #page-app .main .card > .card-header:has(> .card-sub){flex-direction:column;align-items:flex-start;gap:4px}
     /* Button rows (Test / Save etc.) wrap to fit instead of overflowing off-screen */
     #page-app .main .card .flex.flex-end{flex-wrap:wrap;gap:10px}
     #page-app .main .card .flex.flex-end > .btn{flex:1 1 auto;margin-left:0!important;justify-content:center}
@@ -9653,6 +9655,8 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     /* List wrappers: drop the big white card so each row shows as its own independent card */
     #page-app .main .card:has(> .hr-scroll table.rtable),#page-app .main .card:has(> table.rtable){background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important}
     #page-app .main .card:has(> .hr-scroll table.rtable) > .hr-scroll{padding:0!important;overflow:visible!important}
+    /* ...but a config card that also holds a form keeps its white surface (higher specificity than the strip rule above) */
+    #page-app .main .card:has(.field):has(> table.rtable){background:var(--surface)!important;border:1px solid var(--border)!important;box-shadow:var(--shadow)!important;border-radius:var(--radius)!important;padding:18px!important}
   }
   @media(max-width:900px){
     /* Patient detail header: center the profile, action icons fill the width evenly */
