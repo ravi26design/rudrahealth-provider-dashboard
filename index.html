@@ -9702,6 +9702,8 @@ body:not(.rh-authed) #mobLogo{display:none!important}
   /* Profile avatar: JS clears the inline gradient, so restore it in CSS (both breakpoints) */
   #page-app #pfAva{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important;box-shadow:0 8px 20px rgba(47,109,176,.28)}
   #epAvaPrev{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important}
+  /* Patient-detail avatar: drop the coloured ring, show just the photo */
+  #page-app #sec-patient-detail .pd-av-photo{box-shadow:none!important;outline:none!important}
   @media(max-width:900px){
     /* Edit Profile modal: centered photo block (avatar on top, upload below) */
     #modalEditProfile .field:has(> div > #epAvaPrev){text-align:center}
