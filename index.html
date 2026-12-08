@@ -9643,6 +9643,9 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     /* Reserve room on the right so long titles don't run under the 3-dot */
     #page-app .hr-table.rtable .td-title,#page-app #sec-triggers table.rtable .td-title,#page-app #sec-appointments table.rtable .td-title,#page-app #sec-surveys table.rtable .td-title{padding-right:42px}
     #page-app #sec-surveymanager .survey-list-info{padding-right:42px}
+    /* List wrappers: drop the big white card so each row shows as its own independent card */
+    #page-app .main .card:has(> .hr-scroll table.rtable),#page-app .main .card:has(> table.rtable){background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important}
+    #page-app .main .card:has(> .hr-scroll table.rtable) > .hr-scroll{padding:0!important;overflow:visible!important}
   }
   @media(max-width:900px){
     /* Patient detail header: center the profile, action icons fill the width evenly */
