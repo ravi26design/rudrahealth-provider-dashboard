@@ -9678,6 +9678,16 @@ body:not(.rh-authed) #mobLogo{display:none!important}
   }
   /* Profile avatar: JS clears the inline gradient, so restore it in CSS (both breakpoints) */
   #page-app #pfAva{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important;box-shadow:0 8px 20px rgba(47,109,176,.28)}
+  #epAvaPrev{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important}
+  @media(max-width:900px){
+    /* Edit Profile modal: centered photo block (avatar on top, upload below) */
+    #modalEditProfile .field:has(> div > #epAvaPrev){text-align:center}
+    #modalEditProfile .field:has(> div > #epAvaPrev) > div{flex-direction:column;align-items:center;gap:12px}
+    #modalEditProfile #epAvaPrev{width:78px;height:78px;border-radius:20px;font-size:24px}
+    /* Footer docked to the modal's bottom edge with full-width buttons */
+    #modalEditProfile .modal-footer{position:sticky;bottom:-28px;flex-direction:row;margin:8px -28px -28px;padding:16px 28px;background:#fff;border-top:1px solid var(--border);gap:12px}
+    #modalEditProfile .modal-footer .btn{flex:1 1 0;width:auto!important;justify-content:center}
+  }
   /* Profile header: Edit becomes an icon-only button in the card's top-right corner */
   #page-app #sec-profile .card:has(> div > #pfAva){position:relative}
   #page-app #sec-profile .card > div:has(> #pfAva) > button.btn-secondary{position:absolute;top:14px;right:14px;width:38px!important;height:38px;min-width:0;padding:0!important;margin:0;justify-content:center;border-radius:11px;font-size:0}
