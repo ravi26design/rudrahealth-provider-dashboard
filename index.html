@@ -3742,6 +3742,7 @@ body{padding-top:0!important}
     <script>(function(){function mv(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-filled'))return;var ds=document.querySelector('#sec-dashboard .dash-search');var ic=document.querySelector('#sec-dashboard .tb-icons');var lc=document.getElementById('appLoc');if(ds)inner.appendChild(ds);if(lc)inner.appendChild(lc);if(ic)inner.appendChild(ic);inner.setAttribute('data-filled','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')mv();else document.addEventListener('DOMContentLoaded',mv);})();</script>
     <script>(function(){function liftTabs(){var secs=document.querySelectorAll('.main>.section');for(var i=0;i<secs.length;i++){var sec=secs[i];var tb=sec.querySelector(':scope>.topbar');if(!tb||tb.getAttribute('data-tabs-lifted'))continue;var nx=sec.querySelector(':scope>.tabs');if(nx){nx.style.marginRight='auto';tb.insertBefore(nx,tb.firstChild);tb.setAttribute('data-tabs-lifted','1');}}try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')liftTabs();else document.addEventListener('DOMContentLoaded',liftTabs);})();</script>
     <script>(function(){function initSearch(){var inner=document.getElementById('appTopbarInner');if(!inner||inner.getAttribute('data-search-collapsible'))return;var icons=inner.querySelector('.tb-icons');var search=inner.querySelector('.dash-search');if(!icons||!search)return;var btn=document.createElement('button');btn.type='button';btn.className='tb-icon-btn tb-search-toggle';btn.setAttribute('title','Search');var ic=document.createElement('i');ic.setAttribute('data-lucide','search');btn.appendChild(ic);btn.addEventListener('click',function(e){e.stopPropagation();var p=document.getElementById('page-app');if(!p)return;var open=p.classList.toggle('search-open');if(open){var inp=search.querySelector('input');if(inp){setTimeout(function(){inp.focus();},40);}}});icons.insertBefore(btn,icons.firstChild);document.addEventListener('click',function(e){var p=document.getElementById('page-app');if(!p||!p.classList.contains('search-open'))return;if(search.contains(e.target)||btn.contains(e.target))return;p.classList.remove('search-open');});var inp2=search.querySelector('input');if(inp2){inp2.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('page-app').classList.remove('search-open');});}inner.setAttribute('data-search-collapsible','1');try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')initSearch();else document.addEventListener('DOMContentLoaded',initSearch);})();</script>
+    <script>(function(){function placeIcons(){var icons=document.querySelector('.tb-icons');var pageApp=document.getElementById('page-app');var inner=document.getElementById('appTopbarInner');if(!icons||!pageApp||!inner)return;var mobile=window.matchMedia('(max-width:900px)').matches;if(mobile){if(icons.parentElement!==pageApp){pageApp.appendChild(icons);icons.classList.add('tb-icons-floated');}}else{if(icons.classList.contains('tb-icons-floated')){inner.appendChild(icons);icons.classList.remove('tb-icons-floated');}}try{if(window.lucide)lucide.createIcons();}catch(e){}}if(document.readyState!=='loading')placeIcons();else document.addEventListener('DOMContentLoaded',placeIcons);window.addEventListener('resize',placeIcons);})();</script>
 
     <!-- ── DASHBOARD ── -->
     <div id=&quot;sec-dashboard&quot; class=&quot;section&quot;>
@@ -9546,7 +9547,9 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     /* Page title drops below the search + location on mobile */
     #page-app #appTopbarInner .dash-search{order:1}
     #page-app #appTopbarInner #appLoc{order:2}
-    #page-app #appTopbarInner #appOrg{order:3;margin-top:4px}
+    /* Divider line sits ABOVE the title; search + location stay in the header above the line */
+    #page-app .app-topbar{border-bottom:none}
+    #page-app #appTopbarInner #appOrg{order:3;flex:1 1 100%;width:auto;margin:12px -14px 0;padding:14px 14px 0;border-top:1px solid var(--border)}
     /* Add button sits on the title row (right side); shifts down when the search bar is expanded */
     #page-app .tb-add{top:129px!important;right:16px!important}
     #page-app.search-open .tb-add{top:182px!important}
@@ -9562,6 +9565,9 @@ body:not(.rh-authed) #mobLogo{display:none!important}
     #page-app.search-open #appTopbarInner .dash-search{display:flex!important;order:0;width:100%}
   }
   @media(min-width:901px){#page-app .tb-search-toggle{display:none}}
+  /* All header icons share the same white circular style (search, bell, avatar) */
+  #page-app .tb-avatar{background:#fff!important;color:var(--accent)!important;border:1px solid var(--border);box-shadow:var(--shadow)}
+  #page-app .tb-avatar svg{stroke-width:2}
   /* Profile avatar: JS clears the inline gradient, so restore it in CSS (both breakpoints) */
   #page-app #pfAva{background:linear-gradient(140deg,#2F6DB0,#6DA0CC)!important;box-shadow:0 8px 20px rgba(47,109,176,.28)}
   /* Profile header: Edit becomes an icon-only button in the card's top-right corner */
