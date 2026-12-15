@@ -4930,6 +4930,21 @@ body{padding-top:0!important}
   #page-app #sec-appointments .rh-grid tbody tr:hover td.td-actions{background:#F7FAF9}
   #page-app #sec-appointments .appt-pt-col{display:inline-flex;flex-direction:column;min-width:0}
   #page-app #sec-appointments .appt-pt-ph{font-size:12px;color:#8A928A;white-space:nowrap;margin-top:1px}
+  /* Appointments: breathing room above the tab row */
+  #page-app .main > #sec-appointments.section > .topbar{margin-top:14px!important}
+  /* Appointments: vertically centre the patient avatar against name+phone */
+  #page-app #sec-appointments .appt-pt-cell{display:flex!important;align-items:center!important}
+  #page-app #sec-appointments .appt-pt-cell .appt-ava{align-self:center!important;margin-top:0!important;margin-bottom:0!important;float:none!important}
+  /* Appointments: Type + Status pill outlines (peer channel-pill style) */
+  #page-app #sec-appointments .appt-type{border:1px solid transparent}
+  #page-app #sec-appointments .appt-type.tele{border-color:#C8DCF1}
+  #page-app #sec-appointments .appt-type.inperson{border-color:#CFD8E4}
+  #page-app #sec-appointments .appt-type.phone{border-color:#EAD4A3}
+  #page-app #sec-appointments .tag{border:1px solid transparent}
+  #page-app #sec-appointments .tag.tag-green{border-color:#C6E2C9}
+  #page-app #sec-appointments .tag.tag-yellow{border-color:#ECD6A0}
+  #page-app #sec-appointments .tag.tag-red{border-color:#EFCFC8}
+  #page-app #sec-appointments .tag.tag-gray{border-color:#D5DAD3}
   /* Channel + Billing columns left-aligned (header + body) */
   #page-app #sec-peerdash .hr-table thead th:nth-child(7) .rh-th-in{justify-content:flex-start}
   #page-app #sec-peerdash .hr-table tbody td:nth-child(7){text-align:left}
