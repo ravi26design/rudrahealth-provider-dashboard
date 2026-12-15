@@ -6110,7 +6110,7 @@ function jnEnd(){clearInterval(window._jnTimer);var nm=(document.getElementById(
       };
       function engFmt(n){return n.toLocaleString('en-US');}
       function engPct(a,b){return b?Math.round(a/b*100):0;}
-      function engKpi(icon,c,bg,label,val,sub){return '<div class=&quot;appt-kpi&quot;><div class=&quot;k-top&quot;><span class=&quot;k-ic&quot; style=&quot;background:'+bg+';color:'+c+'&quot;><i data-lucide=\''+icon+'\'></i></span>'+label+'</div><div class=&quot;k-val&quot;>'+val+'</div><div class=&quot;k-sub&quot;>'+sub+'</div></div>';}
+      function engKpi(icon,c,bg,label,val,sub){return '<div class=&quot;appt-kpi kpi-h&quot;><span class=&quot;k-ic&quot;><i data-lucide=\''+icon+'\'></i></span><div class=&quot;k-body&quot;><div class=&quot;k-top&quot;>'+label+'</div><div class=&quot;k-val&quot;>'+val+'</div><div class=&quot;k-sub&quot;>'+sub+'</div></div></div>';}
       function engBarRow(label,val,pct,color,pctLabel){return '<div class=&quot;eng-row&quot;><div class=&quot;eng-row-top&quot;><span class=&quot;eng-row-label&quot;><span class=&quot;eng-row-dot&quot; style=&quot;background:'+color+'&quot;></span>'+label+'</span><span class=&quot;eng-row-val&quot;>'+engFmt(val)+(pctLabel?'<span class=&quot;eng-row-pct&quot;>'+pctLabel+'</span>':'')+'</span></div><div class=&quot;eng-bar&quot;><div class=&quot;eng-bar-fill&quot; style=&quot;width:'+pct+'%;background:'+color+'&quot;></div></div></div>';}
       function engFilter(period,el){var s=el.parentNode.querySelectorAll('.df-seg');for(var i=0;i<s.length;i++)s[i].classList.remove('active');el.classList.add('active');engRender(period);if(window.toast)toast('Showing last '+period.replace('d',' days'),'info');}
       function engRender(period){
@@ -6128,9 +6128,9 @@ function jnEnd(){clearInterval(window._jnTimer);var nm=(document.getElementById(
           var x=d[t.key];var op=engPct(x.opened,x.sent);var rp=engPct(x.responded,x.sent);
           return '<div class=&quot;eng-card&quot;>'+
             '<div class=&quot;eng-card-head&quot;><span class=&quot;eng-ic&quot; style=&quot;background:'+t.bg+';color:'+t.c+'&quot;><i data-lucide=\''+t.icon+'\'></i></span><div><div class=&quot;eng-title&quot;>'+t.title+'</div><div class=&quot;eng-sub&quot;>'+t.sub+'</div></div></div>'+
-            engBarRow(t.sentLabel,x.sent,100,t.c,'')+
-            engBarRow('Opened',x.opened,op,t.c,op+'%')+
-            engBarRow(t.respLabel,x.responded,rp,t.c,rp+'%')+
+            engBarRow('',x.sent,100,'#2F6DB0','')+
+            engBarRow('',x.opened,op,'#1FA97A',op+'%')+
+            engBarRow('',x.responded,rp,'#7A5CC0',rp+'%')+
             '<div class=&quot;eng-foot&quot;><div class=&quot;eng-chip&quot;><div class=&quot;eng-chip-val&quot; style=&quot;color:'+t.c+'&quot;>'+op+'%</div><div class=&quot;eng-chip-label&quot;>Open rate</div></div><div class=&quot;eng-chip&quot;><div class=&quot;eng-chip-val&quot; style=&quot;color:'+t.c+'&quot;>'+rp+'%</div><div class=&quot;eng-chip-label&quot;>Response rate</div></div></div>'+
           '</div>';
         }).join('');}
@@ -10419,11 +10419,11 @@ function rhPaginate(t,reset){var host=t.closest('.card')||t.closest('.section')|
 /* Unified full-row hover across all data tables */
 #page-app table tbody tr:hover > td,#page-app table tbody tr:hover > th{background:#EEF2FA!important}
 #page-app #sec-appointments .rh-grid tbody tr:hover td.td-actions,#page-app #sec-peerdash .rh-grid tbody tr:hover td.col-bill,#page-app .rh-grid:has(td.td-actions) tbody tr:hover td.td-actions,#page-app .rh-grid tbody tr:hover td:first-child{background:#EEF2FA!important}
-/* Daily / Weekly / Monthly segmented control: track + brand-blue thumb */
-#page-app .dash-filter{background:#EBEFF6!important;border:1px solid #E1E8F1!important;padding:4px!important;gap:3px!important}
-#page-app .dash-filter .df-seg{color:#5E6876!important;font-weight:600!important;transition:color .18s ease,background .18s ease,box-shadow .18s ease!important}
-#page-app .dash-filter .df-seg:hover:not(.active){color:#2F6DB0!important;background:rgba(47,109,176,.08)!important}
-#page-app .dash-filter .df-seg.active{background:linear-gradient(135deg,#2F6DB0,#4E86C0)!important;color:#fff!important;box-shadow:0 3px 9px rgba(47,109,176,.34),0 1px 2px rgba(47,109,176,.28)!important}
+/* Dashboard day-range toggles styled like the Active Triggers / Reward Levels pill tabs */
+#page-app .dash-filter{background:transparent!important;border:none!important;padding:0!important;gap:8px!important;height:auto!important;box-shadow:none!important;margin-top:14px!important}
+#page-app .dash-filter .df-seg{flex:0 0 auto!important;background:#fff!important;border:1.5px solid var(--border)!important;color:var(--text-2)!important;border-radius:11px!important;height:auto!important;padding:9px 18px!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important;transition:color .15s,border-color .15s,background .15s,box-shadow .15s!important}
+#page-app .dash-filter .df-seg:hover:not(.active){border-color:#6C9FCC!important;color:#6C9FCC!important;background:#fff!important}
+#page-app .dash-filter .df-seg.active{background:#6C9FCC!important;border-color:#6C9FCC!important;color:#fff!important;box-shadow:0 6px 16px rgba(108,159,204,.3)!important}
 </style>
 </body>
 </html>
