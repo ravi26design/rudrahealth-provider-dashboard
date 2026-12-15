@@ -6111,7 +6111,7 @@ function jnEnd(){clearInterval(window._jnTimer);var nm=(document.getElementById(
       function engFmt(n){return n.toLocaleString('en-US');}
       function engPct(a,b){return b?Math.round(a/b*100):0;}
       function engKpi(icon,c,bg,label,val,sub){return '<div class=&quot;appt-kpi kpi-h&quot;><span class=&quot;k-ic&quot;><i data-lucide=\''+icon+'\'></i></span><div class=&quot;k-body&quot;><div class=&quot;k-top&quot;>'+label+'</div><div class=&quot;k-val&quot;>'+val+'</div><div class=&quot;k-sub&quot;>'+sub+'</div></div></div>';}
-      function engBarRow(label,val,pct,color,pctLabel){return '<div class=&quot;eng-row&quot;><div class=&quot;eng-row-top&quot;><span class=&quot;eng-row-label&quot;><span class=&quot;eng-row-dot&quot; style=&quot;background:'+color+'&quot;></span>'+label+'</span><span class=&quot;eng-row-val&quot;>'+engFmt(val)+(pctLabel?'<span class=&quot;eng-row-pct&quot;>'+pctLabel+'</span>':'')+'</span></div><div class=&quot;eng-bar&quot;><div class=&quot;eng-bar-fill&quot; style=&quot;width:'+pct+'%;background:'+color+'&quot;></div></div></div>';}
+      function engBarRow(label,val,pct,color,pctLabel){return '<div class=&quot;eng-row&quot;><div class=&quot;eng-row-top&quot;><span class=&quot;eng-row-label&quot;><span class=&quot;eng-row-dot&quot; style=&quot;background:'+color+'&quot;></span>'+label+'</span><span class=&quot;eng-row-val&quot;>'+(pctLabel?'<span class=&quot;eng-row-pct&quot; style=&quot;color:'+color+';font-weight:700;font-size:inherit;margin-right:8px&quot;>'+pctLabel+'</span>':'')+engFmt(val)+'</span></div><div class=&quot;eng-bar&quot;><div class=&quot;eng-bar-fill&quot; style=&quot;width:'+pct+'%;background:'+color+'&quot;></div></div></div>';}
       function engFilter(period,el){var s=el.parentNode.querySelectorAll('.df-seg');for(var i=0;i<s.length;i++)s[i].classList.remove('active');el.classList.add('active');engRender(period);if(window.toast)toast('Showing last '+period.replace('d',' days'),'info');}
       function engRender(period){
         var d=ENG_DATA[period]||ENG_DATA['30d'];
@@ -6128,10 +6128,9 @@ function jnEnd(){clearInterval(window._jnTimer);var nm=(document.getElementById(
           var x=d[t.key];var op=engPct(x.opened,x.sent);var rp=engPct(x.responded,x.sent);
           return '<div class=&quot;eng-card&quot;>'+
             '<div class=&quot;eng-card-head&quot;><span class=&quot;eng-ic&quot; style=&quot;background:'+t.bg+';color:'+t.c+'&quot;><i data-lucide=\''+t.icon+'\'></i></span><div><div class=&quot;eng-title&quot;>'+t.title+'</div><div class=&quot;eng-sub&quot;>'+t.sub+'</div></div></div>'+
-            engBarRow('',x.sent,100,'#2F6DB0','')+
-            engBarRow('',x.opened,op,'#1FA97A',op+'%')+
-            engBarRow('',x.responded,rp,'#7A5CC0',rp+'%')+
-            '<div class=&quot;eng-foot&quot;><div class=&quot;eng-chip&quot;><div class=&quot;eng-chip-val&quot; style=&quot;color:'+t.c+'&quot;>'+op+'%</div><div class=&quot;eng-chip-label&quot;>Open rate</div></div><div class=&quot;eng-chip&quot;><div class=&quot;eng-chip-val&quot; style=&quot;color:'+t.c+'&quot;>'+rp+'%</div><div class=&quot;eng-chip-label&quot;>Response rate</div></div></div>'+
+            engBarRow(t.sentLabel,x.sent,100,'#5E9AD6','')+
+            engBarRow('Opened',x.opened,op,'#8E79D2',op+'%')+
+            engBarRow(t.respLabel,x.responded,rp,'#3FBD8E',rp+'%')+
           '</div>';
         }).join('');}
         var tb=document.getElementById('engTableBody');
@@ -10424,6 +10423,22 @@ function rhPaginate(t,reset){var host=t.closest('.card')||t.closest('.section')|
 #page-app .dash-filter .df-seg{flex:0 0 auto!important;background:#fff!important;border:1.5px solid var(--border)!important;color:var(--text-2)!important;border-radius:11px!important;height:auto!important;padding:9px 18px!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important;transition:color .15s,border-color .15s,background .15s,box-shadow .15s!important}
 #page-app .dash-filter .df-seg:hover:not(.active){border-color:#6C9FCC!important;color:#6C9FCC!important;background:#fff!important}
 #page-app .dash-filter .df-seg.active{background:#6C9FCC!important;border-color:#6C9FCC!important;color:#fff!important;box-shadow:0 6px 16px rgba(108,159,204,.3)!important}
+/* Engagement KPI tiles: pastel palette matching the progress bars */
+#page-app #sec-engagement .appt-kpi-grid .appt-kpi.kpi-h:nth-child(1){background:linear-gradient(135deg,#5E9AD6,#7CAFE0)!important}
+#page-app #sec-engagement .appt-kpi-grid .appt-kpi.kpi-h:nth-child(2){background:linear-gradient(135deg,#8E79D2,#A491DD)!important}
+#page-app #sec-engagement .appt-kpi-grid .appt-kpi.kpi-h:nth-child(3){background:linear-gradient(135deg,#3FBD8E,#5FCBA2)!important}
+#page-app #sec-engagement .appt-kpi-grid .appt-kpi.kpi-h:nth-child(4){background:linear-gradient(135deg,#E3A94F,#EEBE73)!important}
+/* Channel breakdown table polish */
+#page-app #sec-engagement .card table{border-collapse:separate!important;border-spacing:0}
+#page-app #sec-engagement .card table thead th{background:#F5F8FC!important;color:#5A6472!important;font-size:11px!important;font-weight:700!important;letter-spacing:.055em!important;text-transform:uppercase!important;padding:13px 18px!important;border-bottom:1px solid var(--border)!important}
+#page-app #sec-engagement .card table tbody td{padding:9px 18px!important;border-bottom:1px solid #EEF1F5!important;font-size:14px;color:#2A3330}
+#page-app #sec-engagement .card table tbody td.fw-600{font-weight:600}
+/* rate pills aligned to dashboard colours */
+#page-app #sec-engagement .card table td .tag{min-width:54px;display:inline-flex;align-items:center;justify-content:center;font-weight:700!important;border:none!important;border-radius:999px!important;padding:4px 12px!important}
+#page-app #sec-engagement .card table td:nth-child(4) .tag{background:rgba(142,121,210,.14)!important;color:#7458C4!important}
+#page-app #sec-engagement .card table td:nth-child(6) .tag{background:rgba(63,189,142,.16)!important;color:#2AA073!important}
+/* total row as a distinct footer */
+#page-app #sec-engagement .card table tbody tr:last-child td{background:#F4F7FB!important;font-weight:700!important;color:#1F2A26!important;border-top:2px solid #DDE3EB!important;border-bottom:none!important}
 </style>
 </body>
 </html>
