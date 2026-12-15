@@ -4885,6 +4885,24 @@ body{padding-top:0!important}
   #page-app .card:has(table.rh-grid){padding-left:0;padding-right:0}
   #page-app .card:has(table.rh-grid)>.card-header{padding-left:18px;padding-right:18px}
   #page-app .card:has(table.rh-grid) .rh-grid{border:none;border-radius:0}
+  /* Keep the scroll wrapper inside the card: drop its bleed margins and clip to card radius */
+  #page-app .card:has(table.rh-grid) .hr-scroll{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  #page-app .card:has(.hr-scroll){overflow:hidden}
+  /* SaaS compact pass: shorter controls + tighter spacing, more content per viewport */
+  #page-app .btn{padding:7px 13px!important;font-size:12.5px!important}
+  #page-app .btn-primary{padding:8px 15px!important;font-size:12.5px!important}
+  #page-app .btn-sm{padding:5px 10px!important;font-size:11.5px!important}
+  #page-app input:not([type=checkbox]):not([type=radio]):not([type=range]),#page-app select,#page-app .dash-search input{height:36px!important;min-height:36px!important;font-size:12.5px}
+  #page-app textarea{min-height:70px;padding-top:9px!important;padding-bottom:9px!important;font-size:12.5px}
+  #page-app .tab{padding:7px 15px!important;font-size:12.5px}
+  #page-app .df-seg{height:31px!important;font-size:11.5px;padding:0 13px}
+  #page-app .card{padding-top:14px!important;padding-bottom:14px!important}
+  #page-app .card-header{margin-bottom:10px!important}
+  #page-app .stat-tile{padding:12px 14px 8px!important}
+  #page-app .stat-val{font-size:28px!important}
+  #page-app .stat-grid,#page-app .qa-row,#page-app .appt-kpi-grid{gap:10px!important;margin-bottom:10px!important}
+  #page-app .main{padding:6px 14px 12px!important}
+  #page-app .topbar{margin-bottom:12px!important}
   /* Checkbox reads as its own column: divider line after the checkbox gutter */
   #page-app .rh-grid td.rh-hascheck::before,#page-app .rh-grid th.rh-hascheck::before{content:'';position:absolute;left:44px;top:0;bottom:0;width:1px;background:#ECEEF1;pointer-events:none}
   #page-app .rh-grid td.rh-hascheck,#page-app .rh-grid th.rh-hascheck{padding-left:52px!important}
