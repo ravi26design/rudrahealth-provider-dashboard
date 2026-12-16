@@ -5022,7 +5022,7 @@ body{padding-top:0!important}
 #modalJoin .jn-chat-head{background:linear-gradient(120deg,#5E95D0,#2F6DB0)}
 #modalJoin .jn-chat-ava{color:#2F6DB0}
 #modalJoin .jn-ctab.active{color:#fff;border-bottom-color:#6C9FCC}
-#modalJoin .jn-msg.out .jn-bub{background:linear-gradient(135deg,#5E95D0,#3E78C0)}
+#modalJoin .jn-msg.out .jn-bub{background:linear-gradient(135deg,#5E95D0,#3E78C0);color:#fff}
 #modalJoin .jn-bub-call{background:#1D2735;color:#AEBDD0}
 #modalJoin .jn-send{background:#2F6DB0}
 #modalJoin .jn-send:hover{background:#27598F}
@@ -5062,6 +5062,16 @@ body{padding-top:0!important}
 #modalJoin .jn-tog.off::after{background:#C0564B;box-shadow:0 0 0 3px rgba(192,86,75,.18)}
 #modalJoin .jn-join-btn{background:linear-gradient(135deg,#5E95D0,#2F6DB0);border:none;box-shadow:0 8px 20px rgba(47,109,176,.32);font-weight:700}
 #modalJoin .jn-join-btn:hover{background:linear-gradient(135deg,#5589C4,#27598F)}
+/* join-visit spacing + alignment */
+#modalJoin #jnPre .jn-sub{margin:-2px 0 18px}
+#modalJoin #jnPre .jn-pt{margin-bottom:18px}
+#modalJoin #jnPre .jn-stage{margin-bottom:18px}
+#modalJoin #jnPre .jn-ctrls{gap:12px;margin-bottom:18px}
+#modalJoin #jnPre .jn-tog{height:50px;font-size:13px}
+#modalJoin #jnPre .jn-actions{gap:12px;align-items:stretch}
+#modalJoin #jnPre .jn-actions .btn{height:52px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center}
+#modalJoin #jnPre .jn-actions .btn-ghost{min-width:120px;flex:0 0 auto}
+#modalJoin #jnPre .jn-join-btn{flex:1;box-shadow:0 6px 16px rgba(47,109,176,.26)}
   /* Patient Chat: flush to top & sides (remove surrounding + card top/left/right padding) */
   #page-app .main:has(#sec-chat:not(.hidden)){padding-top:0!important;padding-left:0!important;padding-right:0!important}
   #page-app #sec-chat .pc-card{padding-top:0!important;padding-left:0!important;padding-right:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
