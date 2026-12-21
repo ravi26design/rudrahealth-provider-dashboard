@@ -2659,7 +2659,7 @@ body{padding-top:0!important}
   #page-app #sec-clinicdetail .cd-meta-i.hue-purple .cd-meta-ic{background:rgba(139,92,200,.15);color:#8B5CC8}
   #page-app #sec-clinicdetail #cdAvatar{box-shadow:0 6px 16px rgba(0,0,0,.12)}
   #page-app #sec-clinicdetail .cd-tabs{display:flex;align-items:center;gap:8px;margin:2px 0 14px;padding:0}
-  #page-app #sec-clinicdetail .cd-tab{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;color:var(--text-2);cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+  #page-app #sec-clinicdetail .cd-tab{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 18px;font-size:13.5px;font-weight:600;color:var(--text-2);cursor:pointer;transition:background .12s,border-color .12s,color .12s}
   #page-app #sec-clinicdetail .cd-tab i,#page-app #sec-clinicdetail .cd-tab svg{width:16px;height:16px;stroke:currentColor!important}
   #page-app #sec-clinicdetail .cd-tab:hover{background:#F3F6FA;border-color:#CFE0F0;color:var(--text-1)}
   #page-app #sec-clinicdetail .cd-tab.active{background:#2F6DB0;border-color:#2F6DB0;color:#fff}
@@ -2668,8 +2668,16 @@ body{padding-top:0!important}
   #page-app #sec-clinicdetail .cd-tab.active .count-badge{background:rgba(255,255,255,.26)!important;color:#fff!important;border-color:transparent!important}
   #page-app #sec-clinicdetail .cd-tab-action{margin-left:auto}
   #page-app #sec-clinicdetail .cd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
-  #page-app #sec-clinicdetail .cd-stat{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #ECEEF2;border-radius:20px;box-shadow:0 1px 2px rgba(30,41,59,.035),0 12px 30px rgba(30,41,59,.05);padding:17px 20px}
-  #page-app #sec-clinicdetail .cd-stat-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  #page-app #sec-clinicdetail .cd-stat{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;border-radius:16px;box-shadow:0 6px 16px rgba(30,41,59,.10);padding:18px 22px;color:#fff}
+  #page-app #sec-clinicdetail .cd-stat::before{content:'';position:absolute;right:-34px;bottom:-46px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10)}
+  #page-app #sec-clinicdetail .cd-stat::after{content:'';position:absolute;right:26px;bottom:-64px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.09)}
+  #page-app #sec-clinicdetail .grad-blue{background:linear-gradient(135deg,#5E9BE0,#4A82CC)}
+  #page-app #sec-clinicdetail .grad-teal{background:linear-gradient(135deg,#3FB094,#2E9478)}
+  #page-app #sec-clinicdetail .grad-purple{background:linear-gradient(135deg,#9B86DB,#7E69C2)}
+  #page-app #sec-clinicdetail .grad-indigo{background:linear-gradient(135deg,#6E78D8,#5560C0)}
+  #page-app #sec-clinicdetail .grad-amber{background:linear-gradient(135deg,#E6B45A,#D1933E)}
+  #page-app #sec-clinicdetail .grad-green{background:linear-gradient(135deg,#54BA82,#3FA06A)}
+  #page-app #sec-clinicdetail .cd-stat-ic{position:relative;z-index:1;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,255,255,.22);color:#fff}
   #page-app #sec-clinicdetail .cd-stat-ic i,#page-app #sec-clinicdetail .cd-stat-ic svg{width:20px;height:20px;stroke:currentColor!important}
   #page-app #sec-clinicdetail .cd-stat-ic.hue-blue{background:rgba(47,109,176,.12);color:#2F6DB0}
   #page-app #sec-clinicdetail .cd-stat-ic.hue-indigo{background:rgba(91,99,200,.14);color:#5B63C8}
@@ -2677,8 +2685,9 @@ body{padding-top:0!important}
   #page-app #sec-clinicdetail .cd-stat-ic.hue-amber{background:rgba(216,134,43,.16);color:#D8862B}
   #page-app #sec-clinicdetail .cd-stat-ic.hue-teal{background:rgba(14,159,142,.14);color:#0E9F8E}
   #page-app #sec-clinicdetail .cd-stat-ic.hue-purple{background:rgba(139,92,200,.14);color:#8B5CC8}
-  #page-app #sec-clinicdetail .cd-stat-num{font-size:22px;font-weight:700;color:var(--text-1);line-height:1.1;font-family:'Sora',sans-serif}
-  #page-app #sec-clinicdetail .cd-stat-lbl{font-size:12px;color:var(--text-3);margin-top:3px;font-weight:500}
+  #page-app #sec-clinicdetail .cd-stat-num{font-size:24px;font-weight:700;color:#fff;line-height:1.1;font-family:'Sora',sans-serif}
+  #page-app #sec-clinicdetail .cd-stat-body{position:relative;z-index:1;min-width:0}
+  #page-app #sec-clinicdetail .cd-stat-lbl{font-size:11.5px;color:rgba(255,255,255,.9);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
   #page-app #sec-clinicdetail .cd-meta-l{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);font-weight:600;margin-bottom:3px}
   #page-app #sec-clinicdetail .cd-meta-v{display:block;font-size:14px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #page-app #sec-clinicdetail .cd-meta-v .tag{white-space:nowrap;border-radius:999px;font-size:11px;font-weight:700;padding:3px 11px;text-transform:none;letter-spacing:normal;margin-top:1px}
@@ -4859,7 +4868,7 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
       <table><thead><tr><th>Location Name</th><th>Address</th><th>Actions</th></tr></thead><tbody id='cdLocList'></tbody></table>
     </div>
     <div id='cdTabUsers' style='display:none'>
-      <table><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Status</th></tr></thead><tbody id='cdUserBody'></tbody></table>
+      <table><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id='cdUserBody'></tbody></table>
     </div>
   </div>
 </div>
@@ -4919,9 +4928,9 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
   else if(st.indexOf('pend')>-1)t+='Onboarding is in progress; the clinic is pending activation.';
   box.textContent=t;
  }
-  function statTile(icon,hue,num,label){var d=document.createElement('div');d.className='cd-stat';var ic=document.createElement('div');ic.className='cd-stat-ic hue-'+hue;var i=document.createElement('i');i.setAttribute('data-lucide',icon);ic.appendChild(i);var t=document.createElement('div');var n=document.createElement('div');n.className='cd-stat-num';n.textContent=num;var l=document.createElement('div');l.className='cd-stat-lbl';l.textContent=label;t.appendChild(n);t.appendChild(l);d.appendChild(ic);d.appendChild(t);return d;}
+  function statTile(icon,hue,num,label){var d=document.createElement('div');d.className='cd-stat grad-'+hue;var ic=document.createElement('div');ic.className='cd-stat-ic';var i=document.createElement('i');i.setAttribute('data-lucide',icon);ic.appendChild(i);var t=document.createElement('div');t.className='cd-stat-body';var l=document.createElement('div');l.className='cd-stat-lbl';l.textContent=label;var n=document.createElement('div');n.className='cd-stat-num';n.textContent=num;t.appendChild(l);t.appendChild(n);d.appendChild(ic);d.appendChild(t);return d;}
  function cdHash(str,salt){var h=salt||0;str=String(str);for(var i=0;i<str.length;i++){h=((h<<5)-h+str.charCodeAt(i))|0;}return Math.abs(h);}
- function renderStats(){var box=document.getElementById('cdStats');if(!box)return;var locs=(LOCS[CUR]||[]).length;var urows=document.querySelectorAll('#cdUserBody tr');var total=urows.length,active=0;urows.forEach(function(tr){var tg=tr.lastElementChild?tr.lastElementChild.querySelector('.tag'):null;var t=(tg?tg.textContent:'').toLowerCase();if(t.indexOf('active')>-1)active++;});var docs=4+cdHash(CUR,7)%11;var peers=3+cdHash(CUR,19)%10;var pats=180+cdHash(CUR,31)%781;box.innerHTML='';box.appendChild(statTile('users','blue',pats.toLocaleString(),'Patients'));box.appendChild(statTile('stethoscope','teal',docs,'Doctors'));box.appendChild(statTile('heart-handshake','purple',peers,'Peer Supports'));box.appendChild(statTile('map-pin','indigo',locs,'Locations'));box.appendChild(statTile('user-cog','amber',total,'Team Members'));box.appendChild(statTile('user-check','green',active,'Active'));if(window.lucide)lucide.createIcons();}
+ function renderStats(){var box=document.getElementById('cdStats');if(!box)return;var locs=(LOCS[CUR]||[]).length;var urows=document.querySelectorAll('#cdUserBody tr');var total=urows.length,active=0;urows.forEach(function(tr){var tg=tr.querySelector('.cd-ustatus .tag');var t=(tg?tg.textContent:'').toLowerCase();if(t.indexOf('active')>-1)active++;});var docs=4+cdHash(CUR,7)%11;var peers=3+cdHash(CUR,19)%10;var pats=180+cdHash(CUR,31)%781;box.innerHTML='';box.appendChild(statTile('users','blue',pats.toLocaleString(),'Patients'));box.appendChild(statTile('stethoscope','teal',docs,'Doctors'));box.appendChild(statTile('heart-handshake','purple',peers,'Peer Supports'));box.appendChild(statTile('map-pin','indigo',locs,'Locations'));box.appendChild(statTile('user-cog','amber',total,'Team Members'));box.appendChild(statTile('user-check','green',active,'Active'));if(window.lucide)lucide.createIcons();}
  function renderLocations(){
   var list=document.getElementById('cdLocList');list.innerHTML='';
   var arr=LOCS[CUR]||[];
@@ -4955,16 +4964,27 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
    var tr=document.createElement('tr');
    var td1=document.createElement('td');var srcAv=ur.querySelector('.avatar');var flex=document.createElement('div');flex.className='flex';
    var av=document.createElement('div');if(srcAv){av.className=srcAv.className;av.style.cssText=srcAv.style.cssText;av.textContent=srcAv.textContent;}else{av.className='avatar';}
+   var meta=document.createElement('div');meta.style.minWidth='0';
    var nm=document.createElement('div');nm.className='fw-600';nm.textContent=txt(ur.querySelector('.fw-600'));
-   flex.appendChild(av);flex.appendChild(nm);td1.appendChild(flex);
+   var em=document.createElement('div');em.className='text-xs';em.textContent=txt(ur.querySelector('.text-xs'));
+   meta.appendChild(nm);meta.appendChild(em);flex.appendChild(av);flex.appendChild(meta);td1.appendChild(flex);
    var roleEl=ur.children[1]?ur.children[1].querySelector('.tag'):null;var td2=document.createElement('td');if(roleEl){td2.appendChild(roleEl.cloneNode(true));}else{td2.textContent=txt(ur.children[1]);}
-   var td3=document.createElement('td');td3.className='text-xs';td3.textContent=txt(ur.querySelector('.text-xs'));
-   var sEl=ur.children[4]?ur.children[4].querySelector('.tag'):null;var td4=document.createElement('td');if(sEl){td4.appendChild(sEl.cloneNode(true));}else{td4.textContent=txt(ur.children[4]);}
+   var sEl=ur.children[4]?ur.children[4].querySelector('.tag'):null;var td3=document.createElement('td');td3.className='cd-ustatus';if(sEl){td3.appendChild(sEl.cloneNode(true));}else{td3.textContent=txt(ur.children[4]);}
+   var td4=document.createElement('td');td4.className='td-actions';var wrap=document.createElement('div');wrap.className='flex';wrap.style.gap='8px';
+   wrap.appendChild(uActBtn('pencil','Edit','act-edit',function(){if(window.openInviteUser)openInviteUser();}));
+   var deact=uActBtn('user-x','Deactivate','act-warn',null);
+   deact.onclick=(function(cell,btn){return function(){var tg=cell.querySelector('.tag');if(!tg)return;if(/inactive/i.test(tg.textContent)){tg.textContent='Active';tg.className='tag tag-green';btn.lastChild.textContent=' Deactivate';}else{tg.textContent='Inactive';tg.className='tag tag-gray';btn.lastChild.textContent=' Activate';}renderStats();if(window.lucide)lucide.createIcons();};})(td3,deact);
+   wrap.appendChild(deact);
+   var delb=uActBtn('trash-2','Delete','act-danger',null);
+   delb.onclick=(function(row){return function(){row.remove();var uc=document.getElementById('cdUserCount');if(uc)uc.textContent=document.querySelectorAll('#cdUserBody tr').length;renderStats();};})(tr);
+   wrap.appendChild(delb);td4.appendChild(wrap);
    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tr.appendChild(td4);tbody.appendChild(tr);
   });
   var _uc=document.getElementById('cdUserCount');if(_uc)_uc.textContent=count;
   if(!count){var tr=document.createElement('tr');var td=document.createElement('td');td.setAttribute('colspan','4');td.className='text-xs';td.style.color='var(--text-3)';td.style.padding='16px';td.textContent='No team members assigned to this clinic yet.';tr.appendChild(td);tbody.appendChild(tr);}
+  if(window.lucide)lucide.createIcons();
  }
+ function uActBtn(icon,label,cls,fn){var b=document.createElement('button');b.className='btn btn-ghost btn-sm act-btn '+cls;var ic=document.createElement('i');ic.setAttribute('data-lucide',icon);b.appendChild(ic);b.appendChild(document.createTextNode(' '+label));if(fn)b.onclick=fn;return b;}
  window.cdEdit=function(){if(CUR_TR&&window.editClinic)editClinic(CUR_TR);};
  window.cdTab=function(which){var sec=document.getElementById('sec-clinicdetail');if(!sec)return;sec.querySelectorAll('.cd-tab').forEach(function(t){t.classList.toggle('active',t.getAttribute('data-tab')===which);});var L=document.getElementById('cdTabLocations'),U=document.getElementById('cdTabUsers'),A=document.getElementById('cdAddLocBtn');if(L)L.style.display=which==='locations'?'':'none';if(U)U.style.display=which==='users'?'':'none';if(A)A.style.display=which==='locations'?'':'none';var B=document.getElementById('cdAddUserBtn');if(B)B.style.display=which==='users'?'':'none';var pt=document.getElementById('cdPanelTitle');if(pt)pt.innerHTML=which==='locations'?'<i data-lucide=\'map-pin\'></i> Locations':'<i data-lucide=\'users\'></i> Team Members';if(window.lucide)lucide.createIcons();};
  window.openClinicDetail=function(tr){
