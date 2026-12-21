@@ -2646,7 +2646,7 @@ body{padding-top:0!important}
   #page-app #sec-clinics table tbody td:nth-child(4) .tag-green,#page-app #sec-clinicdetail #cdUserBody td:nth-child(4) .tag-green{background:#E6F6EE!important;color:#15885A!important;border:1px solid rgba(21,136,90,.42)!important;font-weight:700!important}
   #page-app #sec-clinics table tbody td:nth-child(4) .tag-yellow,#page-app #sec-clinicdetail #cdUserBody td:nth-child(4) .tag-yellow{background:#FCF2DB!important;color:#AD7714!important;border:1px solid rgba(173,119,20,.46)!important;font-weight:700!important}
   #sec-clinics .cl-ic{padding:0!important;width:32px;height:32px;min-width:32px;justify-content:center;gap:0}
-  #modalAddClinic .modal{max-width:620px;max-height:calc(100vh - 112px);display:flex;flex-direction:column}
+  #modalAddClinic .modal{max-width:620px;height:calc(100vh - 112px);max-height:calc(100vh - 112px);display:flex;flex-direction:column}
   #modalAddClinic .inv-grid{overflow-y:auto;flex:1;min-height:0}
   #modalAddClinic .cl-step .field{margin-bottom:0}
   #modalAddClinic .cl-step .field.full{grid-column:1/-1}
@@ -2655,7 +2655,7 @@ body{padding-top:0!important}
   #modalAddClinic input,#modalAddClinic select,#modalAddClinic textarea{transition:border-color .12s,box-shadow .12s}
   #modalAddClinic input:hover,#modalAddClinic select:hover,#modalAddClinic textarea:hover{border-color:#BFD1E8}
   #modalAddClinic input:focus,#modalAddClinic select:focus,#modalAddClinic textarea:focus{border-color:#2F6DB0;box-shadow:0 0 0 3px rgba(47,109,176,.12);outline:none}
-  #modalAddClinic textarea{border:1.5px solid #E7E7EC;border-radius:12px;padding:11px 14px;font-size:14px;min-height:76px}
+  #modalAddClinic textarea{border:1.5px solid #E7E7EC;border-radius:12px;padding:11px 14px;font-size:14px;min-height:112px}
   #modalAddClinic .field label{letter-spacing:.005em}
   #modalAddClinic .req{color:#D4736A;font-weight:700}
   #modalAddClinic .ac-sec{margin:12px 0 2px;padding-top:15px;color:#6B7280;font-size:11px;letter-spacing:.07em}
@@ -2680,6 +2680,11 @@ body{padding-top:0!important}
   #modalAddClinic .cl-stepi.done .cl-stepl{color:#3A4250}
   #modalAddClinic .cl-stepbar{flex:1 1 auto;height:2px;background:#E7E7EC;margin:0 12px;border-radius:2px;transition:background .2s}
   #modalAddClinic .cl-stepbar.done{background:#2F6DB0}
+  #modalAddClinic .cl-stepi.done .cl-stepn{font-size:0}
+  #modalAddClinic .cl-stepi.done .cl-stepn::after{content:'\2713';font-size:14px;font-weight:700}
+  #modalAddClinic .modal-footer{border-top:1px solid #EFEFF3;padding-top:16px;margin-top:6px}
+  #modalAddClinic .inv-grid{padding-top:2px}
+  #modalAddClinic .cl-steps{padding-bottom:18px;border-bottom:1px solid #F1F1F5;margin-bottom:20px}
   #modalAddClinic .ac-sec{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin:8px 0 0;padding-top:6px;display:flex;align-items:center;gap:7px;border-top:1px solid var(--border)}
   #modalAddClinic .ac-sec:first-child{border-top:0;padding-top:0;margin-top:0}
   #modalAddClinic .ac-sec::before{content:'';width:6px;height:6px;border-radius:50%;background:#2F6DB0;flex:0 0 auto}
