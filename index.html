@@ -4854,9 +4854,9 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
     <button class='btn btn-primary cd-tab-action' id='cdAddUserBtn' style='padding:9px 16px;font-size:13px;width:auto;display:none' onclick='openInviteUser()'><i data-lucide='plus'></i>Add User</button>
   </div>
   <div class='card'>
-    <div class='card-title cd-panel-title' id='cdPanelTitle' style='margin-bottom:14px'><i data-lucide='map-pin'></i> Locations</div>
+    <div class='card-title cd-panel-title' id='cdPanelTitle' style='margin:4px 0 16px;padding:0 16px'><i data-lucide='map-pin'></i> Locations</div>
     <div id='cdTabLocations'>
-      <table><thead><tr><th>Location</th><th>Address</th><th>Actions</th></tr></thead><tbody id='cdLocList'></tbody></table>
+      <table><thead><tr><th>Location Name</th><th>Address</th><th>Actions</th></tr></thead><tbody id='cdLocList'></tbody></table>
     </div>
     <div id='cdTabUsers' style='display:none'>
       <table><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Status</th></tr></thead><tbody id='cdUserBody'></tbody></table>
@@ -4865,9 +4865,9 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
 </div>
 <div class='modal-overlay' id='modalAddLocation' onclick=&quot;closeModal('modalAddLocation')&quot;>
   <div class='modal' onclick='event.stopPropagation()' style='max-width:420px'>
-    <div class='inv-head'><span class='inv-ic'><i data-lucide='map-pin'></i></span><div><div class='modal-title' style='margin:0'>Add Location</div><div class='inv-sub'>Add a new location to this clinic</div></div></div>
+    <div class='inv-head'><span class='inv-ic'><i data-lucide='map-pin'></i></span><div><div class='modal-title' id='addLocTitle' style='margin:0'>Add Location</div><div class='inv-sub'>Add a new location to this clinic</div></div></div>
     <div class='inv-grid'><div class='field full'><label>Location Name</label><input type='text' id='locName' placeholder='e.g. Main Clinic'></div><div class='field full'><label>Full Address</label><input type='text' id='locAddr' placeholder='Street, City, State ZIP'></div></div>
-    <div class='modal-footer'><button class='btn btn-secondary' onclick=&quot;closeModal('modalAddLocation')&quot;>Cancel</button><button class='btn btn-primary' onclick='createLocation()'>Add Location</button></div>
+    <div class='modal-footer'><button class='btn btn-secondary' onclick=&quot;closeModal('modalAddLocation')&quot;>Cancel</button><button class='btn btn-primary' id='addLocSubmit' onclick='createLocation()'>Add Location</button></div>
   </div>
 </div>
 <script>
@@ -4936,9 +4936,11 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
    flex.appendChild(ic);flex.appendChild(nm);td1.appendChild(flex);
    var td2=document.createElement('td');td2.textContent=locAddr(loc)||(idx===0?'Primary location':'—');
    var td3=document.createElement('td');td3.className='td-actions';
+   var ed=document.createElement('button');ed.className='btn btn-ghost btn-sm act-btn act-edit cd-loc-edit';ed.title='Edit location';var ei=document.createElement('i');ei.setAttribute('data-lucide','pencil');ed.appendChild(ei);
+   ed.onclick=function(){if(window.editLocation)window.editLocation(idx);};
    var rm=document.createElement('button');rm.className='btn btn-ghost btn-sm act-btn act-danger cd-loc-del';rm.title='Remove location';var ti=document.createElement('i');ti.setAttribute('data-lucide','trash-2');rm.appendChild(ti);
    rm.onclick=function(){LOCS[CUR].splice(idx,1);renderLocations();renderDetails();if(window.lucide)lucide.createIcons();};
-   td3.appendChild(rm);
+   td3.appendChild(ed);td3.appendChild(rm);
    tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);list.appendChild(tr);
   });
   if(window.lucide)lucide.createIcons();
@@ -4984,8 +4986,9 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
   try{localStorage.setItem('rhClinicSel',name);}catch(e){}
   try{if(window.lucide)lucide.createIcons();}catch(e){}
  };
- window.openAddLocation=function(){var i=document.getElementById('locName');if(i)i.value='';var a=document.getElementById('locAddr');if(a)a.value='';openModal('modalAddLocation');if(window.lucide)lucide.createIcons();};
- window.createLocation=function(){var nm=(document.getElementById('locName').value||'').trim();var ad=(document.getElementById('locAddr').value||'').trim();if((!nm&&!ad)||!CUR)return;var pa=ad.split(',');var city=pa.length>=2?(pa[pa.length-2].trim()+', '+pa[pa.length-1].trim()):(ad||nm);if(!LOCS[CUR])LOCS[CUR]=[];LOCS[CUR].push({name:nm||ad,addr:ad,city:city});renderLocations();renderDetails();closeModal('modalAddLocation');};
+ window.openAddLocation=function(){window._locEditIdx=null;var i=document.getElementById('locName');if(i)i.value='';var a=document.getElementById('locAddr');if(a)a.value='';var t=document.getElementById('addLocTitle');if(t)t.textContent='Add Location';var b=document.getElementById('addLocSubmit');if(b)b.textContent='Add Location';openModal('modalAddLocation');if(window.lucide)lucide.createIcons();};
+ window.editLocation=function(idx){if(!CUR||!LOCS[CUR]||!LOCS[CUR][idx])return;window._locEditIdx=idx;var loc=LOCS[CUR][idx];var i=document.getElementById('locName');if(i)i.value=(typeof loc==='string'?loc:(loc.name||''));var a=document.getElementById('locAddr');if(a)a.value=(typeof loc==='string'?'':(loc.addr||''));var t=document.getElementById('addLocTitle');if(t)t.textContent='Edit Location';var b=document.getElementById('addLocSubmit');if(b)b.textContent='Save Changes';openModal('modalAddLocation');if(window.lucide)lucide.createIcons();};
+ window.createLocation=function(){var nm=(document.getElementById('locName').value||'').trim();var ad=(document.getElementById('locAddr').value||'').trim();if((!nm&&!ad)||!CUR)return;var pa=ad.split(',');var city=pa.length>=2?(pa[pa.length-2].trim()+', '+pa[pa.length-1].trim()):(ad||nm);if(!LOCS[CUR])LOCS[CUR]=[];var obj={name:nm||ad,addr:ad,city:city};if(window._locEditIdx!=null&&LOCS[CUR][window._locEditIdx]){LOCS[CUR][window._locEditIdx]=obj;}else{LOCS[CUR].push(obj);}window._locEditIdx=null;renderLocations();renderDetails();closeModal('modalAddLocation');};
  var ctb=document.getElementById('clinicTableBody');
  if(ctb){ctb.addEventListener('click',function(e){var del=e.target.closest('.row-del');if(del&&ctb.contains(del)){var dtr=del.closest('tr');if(dtr){var dn=(dtr.querySelector('.fw-600')||{}).textContent||'this clinic';if(window.confirm('Delete '+dn+'? This cannot be undone.')){dtr.remove();var cc=document.getElementById('clinicCount');if(cc)cc.textContent=ctb.querySelectorAll('tr').length;var _dt=ctb.closest('table');if(_dt&&window.rhPaginate)rhPaginate(_dt,false);}}return;}var ed=e.target.closest('.act-edit');if(ed&&ctb.contains(ed)){var etr=ed.closest('tr');if(etr&&window.editClinic)window.editClinic(etr);return;}if(e.target.closest('button'))return;var tr=e.target.closest('tr');if(tr&&tr.parentNode===ctb)openClinicDetail(tr);});}
  function restoreClinicDetail(){
