@@ -2643,6 +2643,27 @@ body{padding-top:0!important}
   #clinicTableBody tr{cursor:pointer}
   #clinicTableBody tr:hover{background:#F7FAFD}
   #sec-clinics .topbar{margin-top:16px!important}
+  #page-app #sec-clinicdetail .cd-hero{background:#fff;margin-top:16px}
+  #page-app #sec-clinicdetail .cd-edit{width:42px!important;height:42px!important;min-width:0!important;padding:0!important;flex-shrink:0;align-self:flex-start}
+  #page-app #sec-clinicdetail .cd-nameline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #page-app #sec-clinicdetail .cd-hr{height:1px;background:var(--border);margin:16px -18px 0}
+  #page-app #sec-clinicdetail .cd-meta{display:flex;flex-wrap:nowrap;align-items:stretch;margin-top:16px}
+  #page-app #sec-clinicdetail .cd-meta-i{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:11px;padding:2px 0 2px 20px;border-left:1px solid #E2E7ED}
+  #page-app #sec-clinicdetail .cd-meta-i:first-child{border-left:none;padding-left:0}
+  #page-app #sec-clinicdetail .cd-meta-i > i,#page-app #sec-clinicdetail .cd-meta-i svg{width:16px;height:16px;color:#2F6DB0!important;stroke:#2F6DB0!important;flex-shrink:0;stroke-width:2}
+  #page-app #sec-clinicdetail .cd-meta-l{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);font-weight:600;margin-bottom:3px}
+  #page-app #sec-clinicdetail .cd-meta-v{display:block;font-size:14px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #page-app #sec-clinicdetail .cd-meta-v .tag{white-space:nowrap}
+  #page-app #sec-clinicdetail .card-title i{width:18px;height:18px;color:#2F6DB0;vertical-align:-3px;margin-right:5px}
+  #page-app #sec-clinicdetail .cd-loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #page-app #sec-clinicdetail .cd-loc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--border);border-radius:11px;transition:border-color .12s,background .12s}
+  #page-app #sec-clinicdetail .cd-loc:hover{border-color:#CFE0F0;background:#FAFCFE}
+  #page-app #sec-clinicdetail .cd-loc-ic{width:38px;height:38px;border-radius:11px;background:rgba(47,109,176,.12);color:#2F6DB0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  #page-app #sec-clinicdetail .cd-loc-ic i{width:18px;height:18px}
+  #page-app #sec-clinicdetail .cd-loc-sub{font-size:11.5px;color:var(--text-3);margin-top:1px}
+  #page-app #sec-clinicdetail .cd-loc-del{opacity:.7;transition:opacity .12s}
+  #page-app #sec-clinicdetail .cd-loc:hover .cd-loc-del{opacity:1}
+  #page-app #sec-clinicdetail .cd-loc-empty{grid-column:1/-1;font-size:13px;color:var(--text-3);padding:10px 2px}
   #page-app #sec-clinics table tbody td:nth-child(6) .tag-green,#page-app #sec-clinicdetail #cdUserBody td:nth-child(4) .tag-green{background:#E6F6EE!important;color:#15885A!important;border:1px solid rgba(21,136,90,.42)!important;font-weight:700!important}
   #page-app #sec-clinics table tbody td:nth-child(6) .tag-yellow,#page-app #sec-clinicdetail #cdUserBody td:nth-child(4) .tag-yellow{background:#FCF2DB!important;color:#AD7714!important;border:1px solid rgba(173,119,20,.46)!important;font-weight:700!important}
   #sec-clinics .cl-ic{padding:0!important;width:32px;height:32px;min-width:32px;justify-content:center;gap:0}
@@ -4784,31 +4805,27 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
 </script>
     <div id='sec-clinicdetail' class='section hidden'>
 
-  <div class='card' style='margin-bottom:16px'>
-    <div class='flex' style='gap:16px;align-items:center'>
-      <div class='avatar' id='cdAvatar' style='width:54px;height:54px;font-size:17px;background:#2F6DB0;color:#fff'>CL</div>
-      <div style='flex:1'>
-        <div class='flex' style='gap:10px;align-items:center'><div style='font-size:19px;font-weight:700' id='cdName'>Clinic</div><span class='tag tag-green' id='cdStatus'>Active</span></div>
-        <div class='text-xs' id='cdSub' style='margin-top:3px'>&mdash;</div>
+  <div class='card cd-hero' style='margin-bottom:16px'>
+    <div class='flex' style='gap:18px;align-items:center;flex-wrap:wrap'>
+      <div class='avatar' id='cdAvatar' style='width:64px;height:64px;font-size:21px;background:#2F6DB0;color:#fff'>CL</div>
+      <div style='flex:1;min-width:200px'>
+        <div class='cd-nameline'><div style='font-size:22px;font-weight:700;letter-spacing:-.01em' id='cdName'>Clinic</div><span class='tag tag-green' id='cdStatus'>Active</span></div>
+        <div class='text-xs' id='cdSub' style='margin-top:5px'>&mdash;</div>
       </div>
-      <button class='btn btn-secondary btn-sm' style='width:auto'><i data-lucide='pencil'></i>Edit Clinic</button>
+      <button class='btn btn-secondary cd-edit' onclick='cdEdit()' aria-label='Edit Clinic'><i data-lucide='pencil'></i></button>
     </div>
+    <div class='cd-hr'></div>
+    <div class='cd-meta' id='cdMeta'></div>
   </div>
-  <div style='display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-bottom:16px'>
-    <div class='card'>
-      <div class='card-header'><div class='card-title'>Clinic Details</div></div>
-      <div id='cdDetails' style='display:flex;flex-direction:column;gap:14px'></div>
+  <div class='card' style='margin-bottom:16px'>
+    <div class='card-header'>
+      <div class='card-title'><i data-lucide='map-pin'></i> Locations <span class='count-badge cb-gray' id='cdLocCount' style='margin-left:8px'>0</span></div>
+      <button class='btn btn-ghost btn-sm act-btn act-edit' onclick='openAddLocation()'><i data-lucide='plus'></i>Add Location</button>
     </div>
-    <div class='card'>
-      <div class='card-header'>
-        <div class='card-title'>Locations <span class='count-badge cb-gray' id='cdLocCount' style='margin-left:8px'>0</span></div>
-        <button class='btn btn-ghost btn-sm act-btn act-edit' onclick='openAddLocation()'><i data-lucide='plus'></i>Add Location</button>
-      </div>
-      <div id='cdLocList' style='display:flex;flex-direction:column;gap:10px'></div>
-    </div>
+    <div id='cdLocList' class='cd-loc-grid'></div>
   </div>
   <div class='card'>
-    <div class='card-header'><div class='card-title'>Team Members <span class='count-badge cb-gray' id='cdUserCount' style='margin-left:8px'>0</span></div></div>
+    <div class='card-header'><div class='card-title'><i data-lucide='users'></i> Team Members <span class='count-badge cb-gray' id='cdUserCount' style='margin-left:8px'>0</span></div></div>
     <table><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Status</th></tr></thead><tbody id='cdUserBody'></tbody></table>
   </div>
 </div>
@@ -4829,32 +4846,40 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
   'Pacific Recovery Solutions':['Glendale, CA']
  };
  function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
- function drow(label,val){
-  var r=document.createElement('div');
-  var l=document.createElement('div');l.className='text-xs';l.style.textTransform='uppercase';l.style.letterSpacing='.04em';l.style.color='var(--text-3)';l.style.marginBottom='3px';l.textContent=label;
-  var v=document.createElement('div');v.className='fw-600';v.style.fontSize='14px';v.textContent=val||'-';
-  r.appendChild(l);r.appendChild(v);return r;
+ function mrow(icon,label,val,tagCls){
+  var d=document.createElement('div');d.className='cd-meta-i';
+  var ii=document.createElement('i');ii.setAttribute('data-lucide',icon);
+  var t=document.createElement('div');t.style.minWidth='0';
+  var l=document.createElement('span');l.className='cd-meta-l';l.textContent=label;
+  var v=document.createElement('span');v.className='cd-meta-v';
+  if(tagCls){var sp=document.createElement('span');sp.className='tag '+tagCls;sp.textContent=val||'-';v.appendChild(sp);}else{v.textContent=val||'-';}
+  t.appendChild(l);t.appendChild(v);d.appendChild(ii);d.appendChild(t);return d;
  }
  function renderDetails(){
-  var box=document.getElementById('cdDetails');box.innerHTML='';
-  box.appendChild(drow('Parent Company',META.par));
-  box.appendChild(drow('Clinic Type',META.sub));
-  box.appendChild(drow('Status',META.status));
-  box.appendChild(drow('Total Locations',String((LOCS[CUR]||[]).length)));
+  var box=document.getElementById('cdMeta');if(!box)return;box.innerHTML='';
+  var st=(META.status||'').toLowerCase();var sc=st.indexOf('active')>-1?'tag-green':(st.indexOf('pend')>-1?'tag-yellow':'tag-gray');
+  box.appendChild(mrow('building-2','Parent Company',META.par));
+  box.appendChild(mrow('stethoscope','Clinic Type',META.sub));
+  box.appendChild(mrow('activity','Status',META.status,sc));
+  box.appendChild(mrow('map-pin','Total Locations',String((LOCS[CUR]||[]).length)));
+  if(window.lucide)lucide.createIcons();
  }
  function renderLocations(){
   var list=document.getElementById('cdLocList');list.innerHTML='';
   var arr=LOCS[CUR]||[];
   document.getElementById('cdLocCount').textContent=arr.length;
   if(CUR_TR&&CUR_TR.children[2])CUR_TR.children[2].textContent=arr.length?arr[0]:'-';
-  if(!arr.length){var e=document.createElement('div');e.className='text-xs';e.style.color='var(--text-3)';e.textContent='No locations yet.';list.appendChild(e);}
+  if(!arr.length){var e=document.createElement('div');e.className='cd-loc-empty';e.textContent='No locations added yet.';list.appendChild(e);}
   arr.forEach(function(loc,idx){
-   var row=document.createElement('div');row.className='flex';row.style.justifyContent='space-between';row.style.alignItems='center';row.style.padding='9px 12px';row.style.border='1px solid var(--border)';row.style.borderRadius='9px';
-   var left=document.createElement('div');left.className='flex';left.style.gap='10px';left.style.alignItems='center';
-   var ic=document.createElement('span');ic.className='avatar';ic.style.background='#EAF1F8';ic.style.color='#3F6E99';var pin=document.createElement('i');pin.setAttribute('data-lucide','map-pin');ic.appendChild(pin);
-   var nm=document.createElement('div');nm.className='fw-600';nm.style.fontSize='13.5px';nm.textContent=loc;
-   left.appendChild(ic);left.appendChild(nm);
-   var rm=document.createElement('button');rm.className='btn btn-ghost btn-sm act-btn act-danger';rm.title='Remove';var ti=document.createElement('i');ti.setAttribute('data-lucide','trash-2');rm.appendChild(ti);
+   var row=document.createElement('div');row.className='cd-loc';
+   var left=document.createElement('div');left.className='flex';left.style.gap='11px';left.style.alignItems='center';left.style.minWidth='0';
+   var ic=document.createElement('span');ic.className='cd-loc-ic';var pin=document.createElement('i');pin.setAttribute('data-lucide','map-pin');ic.appendChild(pin);
+   var tbox=document.createElement('div');tbox.style.minWidth='0';
+   var nm=document.createElement('div');nm.className='fw-600';nm.style.fontSize='14px';nm.textContent=loc;
+   var sub=document.createElement('div');sub.className='cd-loc-sub';sub.textContent=idx===0?'Primary location':('Location '+(idx+1));
+   tbox.appendChild(nm);tbox.appendChild(sub);
+   left.appendChild(ic);left.appendChild(tbox);
+   var rm=document.createElement('button');rm.className='btn btn-ghost btn-sm act-btn act-danger cd-loc-del';rm.title='Remove location';var ti=document.createElement('i');ti.setAttribute('data-lucide','trash-2');rm.appendChild(ti);
    rm.onclick=function(){LOCS[CUR].splice(idx,1);renderLocations();renderDetails();if(window.lucide)lucide.createIcons();};
    row.appendChild(left);row.appendChild(rm);list.appendChild(row);
   });
@@ -4879,6 +4904,7 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
   document.getElementById('cdUserCount').textContent=count;
   if(!count){var tr=document.createElement('tr');var td=document.createElement('td');td.setAttribute('colspan','4');td.className='text-xs';td.style.color='var(--text-3)';td.style.padding='16px';td.textContent='No team members assigned to this clinic yet.';tr.appendChild(td);tbody.appendChild(tr);}
  }
+ window.cdEdit=function(){if(CUR_TR&&window.editClinic)editClinic(CUR_TR);};
  window.openClinicDetail=function(tr){
   if(!tr)return;CUR_TR=tr;
   var name=txt(tr.querySelector('.fw-600'));
