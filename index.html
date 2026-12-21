@@ -7302,7 +7302,9 @@ function jnChatSend(){var inp=document.getElementById('jnChatInput');if(!inp){re
       <div class=&quot;field&quot;><label>Phone <span class='req'>*</span></label><input type=&quot;tel&quot; placeholder=&quot;+1 (555) 000-0000&quot;></div>
       <div class=&quot;field&quot; style=&quot;grid-column:1 / -1&quot;><label>Sex / Gender <span class='req'>*</span></label><div class=&quot;radio-row&quot;><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Male&quot;><span>Male</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Female&quot;><span>Female</span></label><label class=&quot;radio-pill&quot;><input type=&quot;radio&quot; name=&quot;npSex&quot; value=&quot;Other&quot;><span>Other</span></label></div></div>
       <div class=&quot;field&quot;><label>Diagnosis <span class='req'>*</span></label><select><option>OUD</option><option>AUD</option><option>SUD</option><option>OUD + AUD</option><option>Co-occurring</option></select></div>
-      <div class=&quot;field&quot;><label>Assigned clinician <span class='req'>*</span></label><select><option>Dr. Rivera</option><option>L. Chen</option><option>H. Ito</option></select></div>
+      <div class='field'><label>Select Clinic <span class='req'>*</span></label><select id='apClinic' onchange='rhClinicChange(this.value)'><option value='' disabled selected>Select a clinic</option><option>Burbank MOUD Clinic</option><option>Valley Recovery Ctr</option><option>Sunrise Recovery</option><option>Pacific Recovery Solutions</option></select></div>
+      <div class='field'><label>Clinic Location <span class='req'>*</span></label><select id='apClinicLoc'><option value='' disabled selected>Select a clinic first</option></select></div>
+      <div class=&quot;field&quot;><label>Assigned clinician <span class='req'>*</span></label><select id='apClinician'><option value='' disabled selected>Select a clinic first</option></select></div>
     </div>
     <div class=&quot;grid-2&quot;>
       <div class=&quot;field&quot;><label>Time Zone <span class='req'>*</span></label><select id='apState'><option value='' disabled selected>Select your time zone</option><option>Eastern Time</option><option>Central Time</option><option>Mountain Time</option><option>Pacific Time</option><option>Alaska Time</option><option>Hawaii Time</option></select></div>
@@ -7319,8 +7321,28 @@ function jnChatSend(){var inp=document.getElementById('jnChatInput');if(!inp){re
   </div>
 </div>
 
+<script>
+(function(){
+var RH_CLINICS={
+ 'Burbank MOUD Clinic':{loc:['Burbank, CA','North Hollywood, CA'],clin:['Dr. Rivera','L. Chen']},
+ 'Valley Recovery Ctr':{loc:['Van Nuys, CA'],clin:['D. Wright','M. Torres']},
+ 'Sunrise Recovery':{loc:['Glendale, CA','Pasadena, CA'],clin:['M. Flores','H. Ito']},
+ 'Pacific Recovery Solutions':{loc:['Glendale, CA'],clin:['A. Nguyen','S. Park']}
+};
+function opt(x){return '<option>'+x+'</option>';}
+function ph(t){return '<option value=\'\' disabled selected>'+t+'</option>';}
+window.rhClinicChange=function(name){
+ var e=RH_CLINICS[name]||{loc:[],clin:[]};
+ var loc=document.getElementById('apClinicLoc'), clin=document.getElementById('apClinician');
+ if(loc) loc.innerHTML=e.loc.length?e.loc.map(opt).join(''):ph('No location');
+ if(clin) clin.innerHTML=e.clin.length?e.clin.map(opt).join(''):ph('No clinician');
+};
+})();
+</script>
 <style>
 .rh-datewrap{position:relative}
+#modalAddPatient .modal{max-width:540px;padding:30px 40px}
+
 .rh-datewrap .rh-date{padding-right:40px;cursor:pointer}
 .rh-date-ic{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#6E766C;pointer-events:none}
 .rh-date-ic svg{width:17px;height:17px}
@@ -9125,7 +9147,7 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     setInit(document.getElementById('tbPmAv'));
     setInit(document.getElementById('sbAvatar'));var pf=document.getElementById('pfAva');if(pf){pf.style.position='relative';pf.style.overflow='hidden';var pfi=pf.querySelector('img.pf-photo');if(url){if(!pfi){pfi=document.createElement('img');pfi.className='pf-photo';pfi.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';pfi.onerror=function(){this.remove();};pf.appendChild(pfi);}pfi.src=url;}else if(pfi){pfi.remove();}}
     var tb=document.querySelector('.tb-avatar');
-    if(tb){tb.style.setProperty('background-color','#2F6DB0','important');tb.style.removeProperty('background-image');tb.style.position='relative';tb.style.overflow='hidden';tb.textContent=_rhUserIni();if(url){tb.setAttribute('data-haspic','1');var _tbi=document.createElement('img');_tbi.src=url;_tbi.alt='';_tbi.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;';_tbi.onerror=function(){this.remove();};tb.appendChild(_tbi);}else{tb.removeAttribute('data-haspic');}}
+    if(tb){tb.style.setProperty('background-color','#2F6DB0','important');tb.style.setProperty('color','#fff','important');tb.style.removeProperty('background-image');tb.style.position='relative';tb.style.overflow='hidden';tb.textContent=_rhUserIni();if(url){tb.setAttribute('data-haspic','1');var _tbi=document.createElement('img');_tbi.src=url;_tbi.alt='';_tbi.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;';_tbi.onerror=function(){this.remove();};tb.appendChild(_tbi);}else{tb.removeAttribute('data-haspic');}}
   }
   window.applyUserPhoto=applyUserPhoto;
   function epPhotoPick(e){var file=e.target.files&amp;&amp;e.target.files[0];if(!file)return;if(!/^image\//.test(file.type)){if(window.toast)toast('Please choose an image file','info');return;}var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){var max=256;var sc=Math.min(1,max/Math.max(img.width,img.height));var cw=Math.max(1,Math.round(img.width*sc)),ch=Math.max(1,Math.round(img.height*sc));var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var cx=cv.getContext('2d');cx.drawImage(img,0,0,cw,ch);var durl;try{durl=cv.toDataURL('image/jpeg',0.85);}catch(err){durl=rd.result;}window._epPhotoTmp=durl;_epSetPrev(durl);var rm=document.getElementById('epPhotoRemove');if(rm)rm.style.display='';};img.src=rd.result;};rd.readAsDataURL(file);}
