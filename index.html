@@ -2642,7 +2642,6 @@ body{padding-top:0!important}
   #sec-users .act-btn.act-danger:not(.row-del):hover{background:#F8E2C6;color:#C2711A;border-color:#EDCF9D}
   #clinicTableBody tr{cursor:pointer}
   #clinicTableBody tr:hover{background:#F7FAFD}
-  #sec-clinicdetail .pd-crumbs{display:flex;align-items:center;gap:12px;margin-bottom:16px}
   .act-btn.act-warn{background:#FAF2DE;color:#8A6A1E}
   #page-app .act-btn.act-warn:hover{background:#F4E7C6;color:#8A6A1E;border-color:#E6D3A0}
   .act-btn.act-ok{background:#EAF3EA;color:#28598E}
@@ -4681,7 +4680,7 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
 })();
 </script>
     <div id='sec-clinicdetail' class='section hidden'>
-  <div class='pd-crumbs'><button class='pd-back' onclick=&quot;showSection('clinics')&quot; aria-label='Back'><i data-lucide='arrow-left'></i></button><nav class='pd-bc'><span class='pd-bc-link' onclick=&quot;showSection('clinics')&quot;>Clinic Management</span><span class='pd-bc-sep'>/</span><span class='pd-bc-cur' id='cdBcName'>Clinic</span></nav></div>
+
   <div class='card' style='margin-bottom:16px'>
     <div class='flex' style='gap:16px;align-items:center'>
       <div class='avatar' id='cdAvatar' style='width:54px;height:54px;font-size:17px;background:#2F6DB0;color:#fff'>CL</div>
@@ -4789,7 +4788,6 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
   if(!LOCS[name])LOCS[name]=loc?[loc]:[];
   var a=document.getElementById('cdAvatar');if(srcAv){a.textContent=srcAv.textContent;if(srcAv.style.background)a.style.background=srcAv.style.background;}
   document.getElementById('cdName').textContent=name;
-  var bc=document.getElementById('cdBcName');if(bc)bc.textContent=name;
   document.getElementById('cdSub').textContent=sub||par;
   var st=document.getElementById('cdStatus');st.className=statCls;st.textContent=status;
   renderDetails();renderLocations();renderUsers();
@@ -9024,6 +9022,7 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
   function setPageName(id) {
     var el = document.getElementById('appOrg'); if (!el) return;
     if (id === 'patient-detail') { renderPdCrumbTopbar(); return; }
+    if (id === 'clinicdetail') { renderClinicCrumbTopbar(); return; }
     var nm = RH_PAGE_NAMES[id] || 'Dashboard';
     el.innerHTML = '<span class=&quot;app-org-name&quot;>' + nm + '</span>';
   }
@@ -9033,6 +9032,12 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     var root = ((document.getElementById('pdBcRoot')||{}).textContent || 'Patient Management').trim();
     var name = ((document.getElementById('pdBcName')||{}).textContent || 'Patient').trim();
     el.innerHTML = '<div class=&quot;app-crumb&quot;><button class=&quot;app-crumb-back&quot; onclick=&quot;patientBack()&quot; aria-label=&quot;Back&quot;><i data-lucide=\'arrow-left\'></i></button><span class=&quot;app-crumb-link&quot; onclick=&quot;patientBack()&quot;>' + pdEsc(root) + '</span><span class=&quot;app-crumb-sep&quot;>/</span><span class=&quot;app-crumb-cur&quot;>' + pdEsc(name) + '</span></div>';
+    try { if (window.lucide) lucide.createIcons(); } catch(e){}
+  }
+  function renderClinicCrumbTopbar() {
+    var el = document.getElementById('appOrg'); if (!el) return;
+    var name = ((document.getElementById('cdName')||{}).textContent || 'Clinic').trim();
+    el.innerHTML = '<div class=&quot;app-crumb&quot;><button class=&quot;app-crumb-back&quot; onclick=&quot;showSection(\'clinics\')&quot; aria-label=&quot;Back&quot;><i data-lucide=\'arrow-left\'></i></button><span class=&quot;app-crumb-link&quot; onclick=&quot;showSection(\'clinics\')&quot;>Clinic Management</span><span class=&quot;app-crumb-sep&quot;>/</span><span class=&quot;app-crumb-cur&quot;>' + pdEsc(name) + '</span></div>';
     try { if (window.lucide) lucide.createIcons(); } catch(e){}
   }
   function renderOrgLabel() {
