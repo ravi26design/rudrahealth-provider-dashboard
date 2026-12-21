@@ -4794,12 +4794,22 @@ body.persona-peer .nav-item.peer-home-nav{display:flex!important}
   var st=document.getElementById('cdStatus');st.className=statCls;st.textContent=status;
   renderDetails();renderLocations();renderUsers();
   showSection('clinicdetail');
+  try{localStorage.setItem('rhClinicSel',name);}catch(e){}
   try{if(window.lucide)lucide.createIcons();}catch(e){}
  };
  window.openAddLocation=function(){var i=document.getElementById('locName');if(i)i.value='';openModal('modalAddLocation');if(window.lucide)lucide.createIcons();};
  window.createLocation=function(){var v=(document.getElementById('locName').value||'').trim();if(!v||!CUR)return;if(!LOCS[CUR])LOCS[CUR]=[];LOCS[CUR].push(v);renderLocations();renderDetails();closeModal('modalAddLocation');};
  var ctb=document.getElementById('clinicTableBody');
  if(ctb){ctb.addEventListener('click',function(e){if(e.target.closest('button'))return;var tr=e.target.closest('tr');if(tr&&tr.parentNode===ctb)openClinicDetail(tr);});}
+ function restoreClinicDetail(){
+  var sec;try{sec=localStorage.getItem('rhSection');}catch(e){}
+  if(sec!=='clinicdetail')return;
+  var name;try{name=localStorage.getItem('rhClinicSel');}catch(e){}
+  var tr=null;
+  if(name){var ns=document.querySelectorAll('#clinicTableBody .fw-600');for(var i=0;i<ns.length;i++){if(ns[i].textContent.trim()===name){tr=ns[i].closest('tr');break;}}}
+  if(tr){openClinicDetail(tr);}else if(window.showSection){showSection('clinics');}
+ }
+ setTimeout(restoreClinicDetail,400);setTimeout(restoreClinicDetail,900);
 })();
 </script>
 <div id=&quot;sec-users&quot; class=&quot;section hidden&quot;>
