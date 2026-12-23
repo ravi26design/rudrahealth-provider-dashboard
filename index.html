@@ -3765,6 +3765,16 @@ body.persona-peer .nav-item.peer-avail-nav{display:flex!important}
   .app-topbar .dash-search input{width:260px}
   @media (max-width:600px){.app-topbar .dash-search{flex:1 1 100%}.app-topbar .dash-search input{width:100%!important}}
   .tb-icons{display:contents}
+  .tb-context{display:inline-flex;align-items:center;gap:8px;margin-right:6px;font:600 12.5px/1 Manrope,Inter,sans-serif;white-space:nowrap}
+  .tb-context .tb-ctx-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #E5E9F0;border-radius:999px;padding:7px 13px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .tb-context .tb-ctx-ic{width:14px;height:14px;color:#98A2B2;flex:none}
+  .tb-context .tb-ctx-org{color:#1A2230;font-weight:700;letter-spacing:-.01em}
+  .tb-context .tb-ctx-role{color:#2C639D;font-weight:700}
+  .tb-context .tb-ctx-loc{color:#5A6472}
+  .tb-context .tb-ctx-locsel{appearance:none;-webkit-appearance:none;border:none;background:transparent;font:600 12.5px/1 Manrope,Inter,sans-serif;color:#5A6472;cursor:pointer;outline:none;padding:0;margin:0;max-width:150px}
+  .tb-context .tb-ctx-locsel:hover{color:#2C639D}
+  .tb-context .tb-ctx-caret{width:13px;height:13px;color:#98A2B2;flex:none;margin-left:-3px;pointer-events:none}
+  @media (max-width:900px){.tb-context{display:none!important}}
   .tb-search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 16px;min-width:220px;box-shadow:var(--shadow)}
   .tb-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,99,157,.14)}
   .tb-search svg{width:16px;height:16px;color:var(--text-3);flex-shrink:0}
@@ -4135,8 +4145,9 @@ body.persona-peer .nav-item.peer-avail-nav{display:flex!important}
     <div id=&quot;sec-dashboard&quot; class=&quot;section&quot;>
       <div class=&quot;topbar&quot;>
         <div class=&quot;tb-actions&quot;><div class=&quot;dash-filterbar&quot;><div class=&quot;psd-seg-wrap&quot;><button class=&quot;psd-seg active&quot; onclick=&quot;dashMode('day',this)&quot;>Today</button><button class=&quot;psd-seg&quot; onclick=&quot;dashMode('week',this)&quot;>Weekly</button><button class=&quot;psd-seg&quot; onclick=&quot;dashMode('month',this)&quot;>Monthly</button><button class=&quot;psd-seg&quot; onclick=&quot;dashMode('year',this)&quot;>Yearly</button></div><div class=&quot;psd-stepper&quot;><button class=&quot;psd-navbtn&quot; onclick=&quot;dashShift(-1)&quot;><i data-lucide='chevron-left'></i></button><span id=&quot;dashPeriodLabel&quot; class=&quot;psd-period&quot;>Today</span><button class=&quot;psd-navbtn&quot; onclick=&quot;dashShift(1)&quot;><i data-lucide='chevron-right'></i></button></div></div><script>var DF={Daily:{v:[248,17,81,71],sub:['new today','Needs intervention','vs yesterday','out of 100'],delta:['↑ 12','3 new','↑ 4%','↑ 3'],hr:17,ret:'76% today',chart:[60,62,64,63,66,68,69,71,72,74,75,76],badge:'76%'},Weekly:{v:[262,14,84,72],sub:['new this week','Needs intervention','vs last week','out of 100'],delta:['↑ 18','2 new','↑ 6%','↑ 4'],hr:22,ret:'76% this week',chart:[58,60,62,61,64,66,68,69,71,73,74,76],badge:'76%'},Monthly:{v:[310,23,88,74],sub:['new this month','Needs intervention','vs last month','out of 100'],delta:['↑ 34','5 new','↑ 9%','↑ 6'],hr:30,ret:'78% this month',chart:[50,54,57,60,62,65,67,70,72,74,76,78],badge:'78%'},Yearly:{v:[3120,19,86,73],sub:['new this year','Needs intervention','vs last year','out of 100'],delta:['↑ 480','8 new','↑ 11%','↑ 7'],hr:31,ret:'79% this year',chart:[62,64,66,68,70,72,73,75,76,77,78,79],badge:'79%'}};function dashFilter(p,el){var s=el.parentNode.querySelectorAll('.df-seg');for(var i=0;i<s.length;i++)s[i].classList.remove('active');el.classList.add('active');var d=DF[p];if(d){var v=document.querySelectorAll('#sec-dashboard .stat-grid .stat-val');var u=document.querySelectorAll('#sec-dashboard .stat-grid .stat-sub');var g=document.querySelectorAll('#sec-dashboard .stat-grid .delta');for(var j=0;j<v.length&&j<d.v.length;j++){var sf=v[j].getAttribute('data-suffix')||'';v[j].setAttribute('data-count',d.v[j]);v[j].textContent=d.v[j]+sf;}for(var k=0;k<u.length&&k<d.sub.length;k++)u[k].textContent=d.sub[k];for(var m=0;m<g.length&&m<d.delta.length;m++)g[m].textContent=d.delta[m];var hrEl=document.getElementById('hrCount');if(hrEl)hrEl.textContent='5/'+d.hr;var rt=document.getElementById('retTag');if(rt)rt.textContent=d.ret;var bars=document.querySelectorAll('#sec-dashboard .retbar');if(bars.length&&d.chart){for(var b=0;b<bars.length&&b<d.chart.length;b++){var cv=d.chart[b];var yt=185-cv*1.59;bars[b].setAttribute('y',yt.toFixed(1));bars[b].setAttribute('height',(185-yt).toFixed(1));bars[b].setAttribute('data-t','Wk '+(b+1)+' · '+cv+'%');}}var bd=document.getElementById('retBadge');if(bd)bd.textContent=d.badge;}if(window.toast)toast('Showing '+p.toLowerCase()+' view','info');}window._dashMode='day';window._dashOff=0;function dashMode(mode,btn){var segs=btn.parentNode.querySelectorAll('.psd-seg');for(var i=0;i<segs.length;i++){segs[i].classList.remove('active');}window._dashMode=mode;window._dashOff=0;var key={day:'Daily',week:'Weekly',month:'Monthly',year:'Yearly'}[mode];var dd=window.DF?DF[key]:null;if(dd){dashFilter(key,btn);}else{btn.classList.add('active');}dashPeriodRender();}function dashShift(dir){window._dashOff=(window._dashOff||0)+dir;dashPeriodRender();}function dashPeriodRender(){var lbl=document.getElementById('dashPeriodLabel');if(!lbl){return;}var mode=window._dashMode||'day',off=window._dashOff||0;var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var MF=['January','February','March','April','May','June','July','August','September','October','November','December'];function fmtMD(x){return MN[x.getMonth()]+' '+x.getDate();}var out='';if(mode==='day'){var DAY0=new Date(2026,11,16);var d1=new Date(DAY0.getTime()+off*86400000);if(off===0){out='Today';}else if(off===-1){out='Yesterday';}else if(off===1){out='Tomorrow';}else{out=fmtMD(d1);}}else if(mode==='week'){var WEND=new Date(2026,11,12);var end=new Date(WEND.getTime()+off*604800000);var start=new Date(end.getTime()-518400000);out=fmtMD(start)+' – '+fmtMD(end);}else if(mode==='month'){var mdt=new Date(2026,11+off,1);out=MF[mdt.getMonth()]+' '+mdt.getFullYear();}else{out=String(2026+off);}lbl.textContent=out;}window.dashMode=dashMode;window.dashShift=dashShift;window.dashPeriodRender=dashPeriodRender;if(document.readyState!=='loading'){dashPeriodRender();}else{document.addEventListener('DOMContentLoaded',dashPeriodRender);}</script>
-          <div class=&quot;dash-search&quot; style=&quot;position:relative;display:inline-flex;align-items:center&quot;><i data-lucide='search' style='position:absolute;left:13px;width:16px;height:16px;color:#9AA0A8;pointer-events:none'></i><input id=&quot;dashPatientSearch&quot; type=&quot;text&quot; placeholder=&quot;Search patient by name&hellip;&quot; autocomplete=&quot;off&quot; onkeydown=&quot;dashSearchKey(event)&quot; style=&quot;height:42px;box-sizing:border-box;border:1px solid #E1E4E0;border-radius:999px;padding:0 16px 0 35px;font:500 13px/1 Manrope,Inter,sans-serif;color:#242A24;outline:none;width:224px;background:#fff&quot;></div><script>function dashSearchKey(e){if(e.key!=='Enter')return;var q=(e.target.value||'').trim();if(!q)return;if(window.openPatientByName&&openPatientByName(q)){e.target.value='';return;}var ns=document.querySelectorAll('.hr-table .fw-600');var ql=q.toLowerCase();for(var i=0;i<ns.length;i++){if(ns[i].textContent.toLowerCase().indexOf(ql)>-1){var tr=ns[i].closest('tr');if(tr&&tr.querySelector('.hr-rec')){openPatient(tr);e.target.value='';return;}}}if(window.toast)toast('No patient found by that name','info');}</script>
+          <script>function dashSearchKey(e){if(e.key!=='Enter')return;var q=(e.target.value||'').trim();if(!q)return;if(window.openPatientByName&&openPatientByName(q)){e.target.value='';return;}var ns=document.querySelectorAll('.hr-table .fw-600');var ql=q.toLowerCase();for(var i=0;i<ns.length;i++){if(ns[i].textContent.toLowerCase().indexOf(ql)>-1){var tr=ns[i].closest('tr');if(tr&&tr.querySelector('.hr-rec')){openPatient(tr);e.target.value='';return;}}}if(window.toast)toast('No patient found by that name','info');}</script>
           <div class=&quot;tb-icons&quot;>
+          <div class=&quot;tb-context&quot; id=&quot;tbContext&quot;><span class=&quot;tb-ctx-chip&quot;><i data-lucide='building-2' class='tb-ctx-ic'></i><span class=&quot;tb-ctx-org&quot; id=&quot;tbCtxOrg&quot;>BayMark Health</span></span><span class=&quot;tb-ctx-chip&quot; id=&quot;tbCtxRoleChip&quot;><i data-lucide='shield-check' class='tb-ctx-ic'></i><span class=&quot;tb-ctx-role&quot; id=&quot;tbCtxRole&quot;>Administrator</span></span><span class=&quot;tb-ctx-chip tb-ctx-loc&quot; id=&quot;tbCtxLoc&quot;><i data-lucide='map-pin' class='tb-ctx-ic'></i><span>Venice, CA</span></span></div>
           <div class=&quot;tb-notif-wrap&quot; style=&quot;position:relative;display:inline-flex&quot;><button class=&quot;tb-icon-btn&quot; title=&quot;Notifications&quot; onclick=&quot;tbToggleNotif(event)&quot;><i data-lucide='bell'></i><span class=&quot;tb-dot&quot; id=&quot;tbNotifDot&quot;></span></button><div class=&quot;tb-notif-menu&quot; id=&quot;tbNotifMenu&quot;><div class=&quot;tb-notif-head&quot;><span>Notifications</span></div><div class=&quot;tb-notif-list&quot;><div class=&quot;tb-notif-item unread&quot;><div class=&quot;tb-notif-ic&quot; style=&quot;background:#FBEAEA;color:#C0413F&quot;><i data-lucide='siren'></i></div><div class=&quot;tb-notif-body&quot;><div class=&quot;tb-notif-t&quot;>Jamie L. flagged high-risk</div><div class=&quot;tb-notif-d&quot;>3 missed MOUD doses · 78% relapse risk</div><div class=&quot;tb-notif-time&quot;>5 min ago</div></div></div><div class=&quot;tb-notif-item unread&quot;><div class=&quot;tb-notif-ic&quot; style=&quot;background:#E9F1FA;color:#2F6DB0&quot;><i data-lucide='message-square-text'></i></div><div class=&quot;tb-notif-body&quot;><div class=&quot;tb-notif-t&quot;>New survey response - M. Lee</div><div class=&quot;tb-notif-d&quot;>PHQ-9 completed</div><div class=&quot;tb-notif-time&quot;>1 hour ago</div></div></div><div class=&quot;tb-notif-item unread&quot;><div class=&quot;tb-notif-ic&quot; style=&quot;background:#FBF1DF;color:#A9791F&quot;><i data-lucide='trending-down'></i></div><div class=&quot;tb-notif-body&quot;><div class=&quot;tb-notif-t&quot;>MOUD adherence dropped - S. Patel</div><div class=&quot;tb-notif-d&quot;>Down to 72% this week</div><div class=&quot;tb-notif-time&quot;>2 hours ago</div></div></div><div class=&quot;tb-notif-item&quot;><div class=&quot;tb-notif-ic&quot; style=&quot;background:#E8F1EB;color:#245181&quot;><i data-lucide='user-plus'></i></div><div class=&quot;tb-notif-body&quot;><div class=&quot;tb-notif-t&quot;>New patient enrolled - Omar S.</div><div class=&quot;tb-notif-d&quot;>Assigned to H. Ito</div><div class=&quot;tb-notif-time&quot;>Yesterday</div></div></div><div class=&quot;tb-notif-item&quot;><div class=&quot;tb-notif-ic&quot; style=&quot;background:#EFEAF8;color:#6A5CB0&quot;><i data-lucide='calendar-check'></i></div><div class=&quot;tb-notif-body&quot;><div class=&quot;tb-notif-t&quot;>Care plan updated by Dr. Chen</div><div class=&quot;tb-notif-d&quot;>Robert H. · Naltrexone dose review</div><div class=&quot;tb-notif-time&quot;>Yesterday</div></div></div></div><button class=&quot;tb-notif-foot&quot; onclick=&quot;tbNotifViewAll(event)&quot;>View all notifications</button></div></div>
           <div class=&quot;tb-avatar-wrap&quot; style=&quot;position:relative&quot;><div class=&quot;tb-avatar&quot; onclick=&quot;tbToggleProfile(event)&quot;><i data-lucide='user'></i></div><div class=&quot;tb-profile-menu&quot; id=&quot;tbProfileMenu&quot;><div class=&quot;tb-pm-head&quot;><div class=&quot;tb-pm-av&quot; id=&quot;tbPmAv&quot;>DR</div><div><div class=&quot;tb-pm-name&quot; id=&quot;tbPmName&quot;>Dr. Rivera</div><div class=&quot;tb-pm-email&quot; id=&quot;tbPmEmail&quot;>dr.rivera@baymark.org</div><span class=&quot;tb-pm-role&quot; id=&quot;tbPmRole&quot;>Clinician</span></div></div><button class=&quot;tb-pm-item&quot; onclick=&quot;tbViewProfile(event)&quot;><i data-lucide='user'></i> My Profile</button><button class=&quot;tb-pm-item&quot; onclick=&quot;tbChangePassword(event)&quot;><i data-lucide='key-round'></i> Change Password</button><button class=&quot;tb-pm-item danger&quot; onclick=&quot;tbLogout(event)&quot;><i data-lucide='log-out'></i> Logout</button></div></div></div>
         </div>
@@ -7489,26 +7500,26 @@ function jnChatSend(){var inp=document.getElementById('jnChatInput');if(!inp){re
           <div class=&quot;cm-table-wrap&quot;>
             <table class=&quot;cm-table&quot;>
               <thead>
-                <tr><th>Contingency Level</th><th>Daily reflection</th><th>Activity</th><th>Bonus</th></tr>
+                <tr><th>Contingency Level</th><th>Daily reflection</th><th>Activity</th><th>Weekly bonus</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <td><span class=&quot;cm-lvl&quot;><span class=&quot;cm-dot lv-high&quot;></span>High</span></td>
                   <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
                   <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;2.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
+                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;4.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
                 </tr>
                 <tr>
                   <td><span class=&quot;cm-lvl&quot;><span class=&quot;cm-dot lv-low&quot;></span>Low</span></td>
+                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
                   <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;2.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
                   <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
                 </tr>
                 <tr>
                   <td><span class=&quot;cm-lvl&quot;><span class=&quot;cm-dot lv-none&quot;></span>No Contingency</span></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;2.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
+                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
+                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
+                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
                 </tr>
               </tbody>
             </table>
@@ -7728,9 +7739,9 @@ window.rhUserClinicChange=function(name){
     </div>
     <div class='np-sec'>Clinical Assignment</div>
     <div class=&quot;grid-2&quot;>
-      <div class=&quot;field&quot;><label>Diagnosis <span class='req'>*</span></label><select><option>OUD</option><option>AUD</option><option>SUD</option><option>OUD + AUD</option><option>Co-occurring</option></select></div>
       <div class='field'><label>Select Clinic <span class='req'>*</span></label><select id='apClinic' onchange='rhClinicChange(this.value)'><option value='' disabled selected>Select a clinic</option><option>Burbank MOUD Clinic</option><option>Valley Recovery Ctr</option><option>Sunrise Recovery</option><option>Pacific Recovery Solutions</option></select></div>
       <div class='field'><label>Clinic Location <span class='req'>*</span></label><select id='apClinicLoc'><option value='' disabled selected>Select a clinic first</option></select></div>
+      <div class=&quot;field&quot;><label>Diagnosis <span class='req'>*</span></label><select><option>OUD</option><option>AUD</option><option>SUD</option><option>OUD + AUD</option><option>Co-occurring</option></select></div>
       <div class=&quot;field&quot;><label>Assigned clinician <span class='req'>*</span></label><select id='apClinician'><option value='' disabled selected>Select a clinic first</option></select></div>
     </div>
     <div class='np-sec'>Program Details</div>
@@ -9228,6 +9239,7 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     var target=(all || cfg.sections.indexOf(cur)>=0) ? cur : cfg.home;
     var nav=document.querySelector('.sidebar .nav-item[onclick*=&quot;'+target+'&quot;]');
     if(document.getElementById('sec-'+target) && window.showSection) showSection(target,nav);
+    try{ if(window.rhRenderHeaderContext) rhRenderHeaderContext(); }catch(e){}
     try{ if(window.applyUserPhoto) applyUserPhoto(); }catch(e){}
     try{ if(window.lucide) lucide.createIcons(); }catch(e){}
   }
@@ -9275,7 +9287,49 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     var locEl = document.getElementById('appLoc'); if (locEl) locEl.innerHTML = loc;
     try { if (window.lucide) lucide.createIcons(); } catch(e){}
   }
-  function setGreeting() { renderOrgLabel(); }
+  // Header context per login persona: first segment = organisation (admin) or clinic name (clinical staff);
+  // clinicians at a multi-location clinic get a location dropdown, everyone else a static location.
+  var RH_CTX = {
+    admin:     { first:'BayMark Health',      icon:'shield-check',    locs:['Venice, CA'] },
+    clinician: { first:'Burbank MOUD Clinic', icon:'stethoscope',     locs:['Burbank, CA','Glendale, CA','Pasadena, CA'] },
+    peer:      { first:'Sunrise Recovery',    icon:'heart-handshake', locs:['Santa Monica, CA'] },
+    uw:        { first:'UW Research',          icon:'users-round',     locs:['Seattle, WA'] }
+  };
+  function rhCtxPersona(){ try { return (window.rhPersona ? rhPersona() : (localStorage.getItem('rhPersona')||'admin')); } catch(e){ return 'admin'; } }
+  function rhCtxLocsFor(p){ return (RH_CTX[p] || RH_CTX.admin).locs; }
+  function rhCtxCurrentLoc(p){
+    var locs = rhCtxLocsFor(p);
+    var saved; try { saved = localStorage.getItem('rhCtxLoc_'+p); } catch(e){}
+    return (saved && locs.indexOf(saved) >= 0) ? saved : locs[0];
+  }
+  function rhCtxLocChange(v){
+    var p = rhCtxPersona();
+    try { localStorage.setItem('rhCtxLoc_'+p, v); } catch(e){}
+    rhRenderHeaderContext();
+    if (window.toast) toast('Now viewing ' + v, 'info');
+  }
+  window.rhCtxLocChange = rhCtxLocChange;
+  function rhRenderHeaderContext(){
+    var p = rhCtxPersona();
+    var cfg = RH_CTX[p] || RH_CTX.admin;
+    var roleEl = document.getElementById('tbPmRole');
+    var role = (roleEl && (roleEl.textContent||'').trim()) || 'Administrator';
+    var orgEl = document.getElementById('tbCtxOrg'); if (orgEl) orgEl.textContent = cfg.first;
+    var roleChip = document.getElementById('tbCtxRoleChip');
+    if (roleChip) roleChip.innerHTML = '<i data-lucide=&quot;' + (cfg.icon || 'id-card') + '&quot; class=&quot;tb-ctx-ic&quot;></i><span class=&quot;tb-ctx-role&quot; id=&quot;tbCtxRole&quot;>' + role + '</span>';
+    var locEl = document.getElementById('tbCtxLoc');
+    if (locEl){
+      var locs = cfg.locs, cur = rhCtxCurrentLoc(p);
+      if (locs.length > 1){
+        locEl.innerHTML = '<i data-lucide=&quot;map-pin&quot; class=&quot;tb-ctx-ic&quot;></i><select class=&quot;tb-ctx-locsel&quot; aria-label=&quot;Location&quot; onchange=&quot;rhCtxLocChange(this.value)&quot;>' + locs.map(function(l){ return '<option' + (l === cur ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select><i data-lucide=&quot;chevron-down&quot; class=&quot;tb-ctx-caret&quot;></i>';
+      } else {
+        locEl.innerHTML = '<i data-lucide=&quot;map-pin&quot; class=&quot;tb-ctx-ic&quot;></i><span>' + cur + '</span>';
+      }
+    }
+    try { if (window.lucide) lucide.createIcons(); } catch(e){}
+  }
+  window.rhRenderHeaderContext = rhRenderHeaderContext;
+  function setGreeting() { renderOrgLabel(); rhRenderHeaderContext(); }
 
   function animateDashboard() {
     // re-trigger the tile entrance animation
