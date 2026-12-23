@@ -3766,13 +3766,15 @@ body.persona-peer .nav-item.peer-avail-nav{display:flex!important}
   @media (max-width:600px){.app-topbar .dash-search{flex:1 1 100%}.app-topbar .dash-search input{width:100%!important}}
   .tb-icons{display:contents}
   .tb-context{display:inline-flex;align-items:center;gap:8px;margin-right:6px;font:600 12.5px/1 Manrope,Inter,sans-serif;white-space:nowrap}
-  .tb-context .tb-ctx-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #E5E9F0;border-radius:999px;padding:7px 13px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .tb-context .tb-ctx-chip{display:inline-flex;align-items:center;gap:6px;height:34px;box-sizing:border-box;line-height:1;background:#fff;border:1px solid #E5E9F0;border-radius:12px;padding:0 13px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
   .tb-context .tb-ctx-ic{width:14px;height:14px;color:#98A2B2;flex:none}
   .tb-context .tb-ctx-org{color:#1A2230;font-weight:700;letter-spacing:-.01em}
   .tb-context .tb-ctx-role{color:#2C639D;font-weight:700}
   .tb-context .tb-ctx-loc{color:#5A6472}
-  .tb-context .tb-ctx-locsel{appearance:none;-webkit-appearance:none;border:none;background:transparent;font:600 12.5px/1 Manrope,Inter,sans-serif;color:#5A6472;cursor:pointer;outline:none;padding:0;margin:0;max-width:150px}
+  .tb-context .tb-ctx-locsel{appearance:none!important;-webkit-appearance:none!important;-moz-appearance:none!important;border:none;background:transparent!important;background-image:none!important;font:600 12.5px/1 Manrope,Inter,sans-serif;color:#5A6472;cursor:pointer;outline:none;padding:0!important;margin:0;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-context .tb-ctx-locsel::-ms-expand{display:none}
   .tb-context .tb-ctx-locsel:hover{color:#2C639D}
+  .tb-context .tb-ctx-loc > span{display:inline-block;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
   .tb-context .tb-ctx-caret{width:13px;height:13px;color:#98A2B2;flex:none;margin-left:-3px;pointer-events:none}
   @media (max-width:900px){.tb-context{display:none!important}}
   .tb-search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 16px;min-width:220px;box-shadow:var(--shadow)}
