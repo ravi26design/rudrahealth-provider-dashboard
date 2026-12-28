@@ -2893,12 +2893,13 @@ body.persona-uw #patientTabs .tab[onclick*='tab-care-plan'],
 body.persona-uw #patientTabs .tab[onclick*='tab-risk'],
 body.persona-uw #tab-care-plan,
 body.persona-uw #tab-risk{display:none!important}
-/* UW Staff: no Patient Chat / telehealth entry points anywhere */
-body.persona-uw .hr-table .ra.chat,
-body.persona-uw .hr-table .ra.call,
-body.persona-uw .hr-table .ra.video,
-body.persona-uw .pd-actions .pd-iconbtn[data-tip='Call'],
-body.persona-uw .pd-actions .pd-iconbtn[data-tip='Video']{display:none!important}
+/* UW Staff: no Patient Chat / telehealth entry points anywhere.
+   #page-app prefix raises specificity above #page-app td .ra{display:inline-flex!important} */
+body.persona-uw #page-app td .ra.chat,
+body.persona-uw #page-app td .ra.call,
+body.persona-uw #page-app td .ra.video,
+body.persona-uw #page-app .pd-actions .pd-iconbtn[data-tip='Call'],
+body.persona-uw #page-app .pd-actions .pd-iconbtn[data-tip='Video']{display:none!important}
 .ph-hero{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#EAF2FB,#F4F8FC);border:1px solid #DCE8F5;border-radius:18px;padding:20px 24px;margin-bottom:18px}
 .ph-hero-l{display:flex;align-items:center;gap:16px}
 .ph-ava{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#5E95D0,#2F6DB0);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px/1 Manrope,Inter,sans-serif;box-shadow:0 6px 16px rgba(47,109,176,.3);flex-shrink:0}
