@@ -7590,6 +7590,21 @@ function jnChatSend(){var inp=document.getElementById('jnChatInput');if(!inp){re
             #sec-rewards .cm-money>span{font:700 15px/1 Manrope,Inter,sans-serif;color:#8A928A}
             #sec-rewards .cm-money input{width:60px;border:none;outline:none;background:none;font:700 16px/1 Manrope,Inter,sans-serif;color:#1A2230;text-align:right;-moz-appearance:textfield}
             #sec-rewards .cm-money input::-webkit-outer-spin-button,#sec-rewards .cm-money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+            /* Mobile: clean per-row card stacking (overrides the generic .rtable stack, which collides with the money inputs) */
+            @media(max-width:900px){
+              #page-app #sec-rewards .cm-table{display:block;min-width:0}
+              #page-app #sec-rewards .cm-table thead{display:none}
+              #page-app #sec-rewards .cm-table tbody,#page-app #sec-rewards .cm-table tr,#page-app #sec-rewards .cm-table td{display:block;width:100%}
+              #page-app #sec-rewards .cm-table tr{background:#fff;border:1px solid #E6EAEF;border-radius:14px;padding:6px 16px 12px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+              #page-app #sec-rewards .cm-table tr:last-child{margin-bottom:0}
+              #page-app #sec-rewards .cm-table td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border:none!important;border-bottom:1px solid rgba(60,70,60,.07)!important;text-align:left}
+              #page-app #sec-rewards .cm-table td:first-child{padding:6px 0 11px;border-bottom:1px solid rgba(60,70,60,.12)!important}
+              #page-app #sec-rewards .cm-table tr td:last-child{border-bottom:none!important}
+              #page-app #sec-rewards .cm-table td::before{content:attr(data-label);font:700 11px/1.3 Manrope,Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#9AA0A8;flex:0 0 auto}
+              #page-app #sec-rewards .cm-table td:first-child::before{display:none}
+              #page-app #sec-rewards .cm-table .cm-lvl{font-size:15px}
+              #page-app #sec-rewards .cm-table .cm-money{flex:0 0 auto}
+            }
             #sec-rewards .cm-actionbar{display:none;align-items:center;justify-content:flex-end;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(60,70,60,.1)}
             #sec-rewards .cm-actionbar.show{display:flex}
             #sec-rewards .cm-dirty-note{margin-right:auto;font:600 13px/1 Manrope,Inter,sans-serif;color:#9A7C28;display:inline-flex;align-items:center;gap:7px}
@@ -8218,7 +8233,7 @@ function closeMobSidebar(){var s=document.querySelector('.sidebar'),o=document.g
 <!-- ═══ FEATURES: push notifications · desktop high-risk alert · voice+chat assistant ═══ -->
 <style id=&quot;feat-notify-assistant&quot;>
   #aiFab{display:none;position:fixed;right:22px;bottom:22px;z-index:400;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#F5BE46,#E09E2B);color:#fff;box-shadow:0 12px 30px rgba(224,158,43,.42);align-items:center;justify-content:center;transition:transform .18s,box-shadow .18s}
-  body.no-ai .sb-ai-btn,body.no-ai #aiFab{display:none!important}
+  body.no-ai .sb-ai-btn,body.no-ai #aiFab,body.no-ai .sb-ai-sep{display:none!important}
   .sb-ai-btn{display:flex;align-items:center;gap:9px;width:calc(100% - 28px);min-height:45px;box-sizing:border-box;margin:10px 14px 12px;padding:12px 14px;border:none;border-radius:12px;background:linear-gradient(135deg,#F5BE46,#E09E2B);color:#fff;font:700 13.5px/1 Manrope,Inter,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(224,158,43,.3);transition:filter .14s,transform .1s;text-align:left}
   .sb-ai-sep{height:1px;background:var(--border-2);margin:2px 16px 4px;border-radius:1px}
   #page-app.sb-collapsed .sb-ai-sep{margin:4px 15px 8px}
