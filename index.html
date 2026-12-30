@@ -7592,18 +7592,18 @@ function jnChatSend(){var inp=document.getElementById('jnChatInput');if(!inp){re
             #sec-rewards .cm-money input::-webkit-outer-spin-button,#sec-rewards .cm-money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
             /* Mobile: clean per-row card stacking (overrides the generic .rtable stack, which collides with the money inputs) */
             @media(max-width:900px){
-              #page-app #sec-rewards .cm-table{display:block;min-width:0}
-              #page-app #sec-rewards .cm-table thead{display:none}
-              #page-app #sec-rewards .cm-table tbody,#page-app #sec-rewards .cm-table tr,#page-app #sec-rewards .cm-table td{display:block;width:100%}
-              #page-app #sec-rewards .cm-table tr{background:#fff;border:1px solid #E6EAEF;border-radius:14px;padding:8px 22px 30px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+              #page-app #sec-rewards .cm-table{display:block!important;min-width:0!important}
+              #page-app #sec-rewards .cm-table thead{display:none!important}
+              #page-app #sec-rewards .cm-table tbody,#page-app #sec-rewards .cm-table tr{display:block!important;width:100%}
+              #page-app #sec-rewards .cm-table tr{background:#fff;border:1px solid #E6EAEF;border-radius:14px;padding:10px 22px 14px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
               #page-app #sec-rewards .cm-table tr:last-child{margin-bottom:0}
-              #page-app #sec-rewards .cm-table td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border:none!important;border-bottom:1px solid rgba(60,70,60,.07)!important;text-align:left}
-              #page-app #sec-rewards .cm-table td:first-child{padding:6px 0 11px;border-bottom:1px solid rgba(60,70,60,.12)!important}
-              #page-app #sec-rewards .cm-table tr td:last-child{border-bottom:none!important}
-              #page-app #sec-rewards .cm-table td::before{content:attr(data-label);font:700 11px/1.3 Manrope,Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#9AA0A8;flex:0 0 auto}
-              #page-app #sec-rewards .cm-table td:first-child::before{display:none}
+              #page-app #sec-rewards .cm-table td{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;height:auto!important;min-height:0!important;position:static!important;padding:16px 0!important;border:none!important;border-bottom:1px solid rgba(60,70,60,.09)!important;text-align:left;white-space:normal}
+              #page-app #sec-rewards .cm-table td:first-child{padding:6px 0 16px!important;border-bottom:1px solid rgba(60,70,60,.12)!important}
+              #page-app #sec-rewards .cm-table tr td:last-child{border-bottom:none!important;padding-bottom:4px!important}
+              #page-app #sec-rewards .cm-table td::before{content:attr(data-label);font:700 11px/1.3 Manrope,Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#9AA0A8;flex:1 1 auto;max-width:none;text-align:left}
+              #page-app #sec-rewards .cm-table td.td-title::before,#page-app #sec-rewards .cm-table td:first-child::before{display:none!important}
               #page-app #sec-rewards .cm-table .cm-lvl{font-size:15px}
-              #page-app #sec-rewards .cm-table .cm-money{flex:0 0 auto}
+              #page-app #sec-rewards .cm-table .cm-money{flex:0 0 auto;background:#fff}
             }
             #sec-rewards .cm-actionbar{display:none;align-items:center;justify-content:flex-end;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(60,70,60,.1)}
             #sec-rewards .cm-actionbar.show{display:flex}
