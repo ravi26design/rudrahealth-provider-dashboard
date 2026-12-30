@@ -7539,32 +7539,37 @@ function jnChatSend(){var inp=document.getElementById('jnChatInput');if(!inp){re
       <div style=&quot;margin-top:16px&quot;>
         <div class=&quot;card&quot;>
           <div class=&quot;card-header&quot;><div class=&quot;card-title&quot;>Contingency Level</div></div>
-          <div class=&quot;cm-table-wrap&quot;>
-            <table class=&quot;cm-table&quot;>
-              <thead>
-                <tr><th>Contingency Level</th><th>Daily reflection</th><th>Activity</th><th>Weekly bonus</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class=&quot;cm-lvl&quot;><span class=&quot;cm-dot lv-high&quot;></span>High</span></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;2.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;4.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                </tr>
-                <tr>
-                  <td><span class=&quot;cm-lvl&quot;><span class=&quot;cm-dot lv-low&quot;></span>Low</span></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                </tr>
-                <tr>
-                  <td><span class=&quot;cm-lvl&quot;><span class=&quot;cm-dot lv-none&quot;></span>No Contingency</span></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                  <td><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class=&quot;cm-cards&quot;>
+            <div class=&quot;cm-card&quot;>
+              <div class=&quot;cm-tier cm-tier-high&quot;>
+                <div class=&quot;cm-tier-hd&quot;><span class=&quot;cm-dot lv-high&quot;></span><span class=&quot;cm-tier-txt&quot;><b>High</b><em>Full incentive</em></span></div>
+                <div class=&quot;cm-fields&quot;>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Daily reflection<em>per entry</em></span><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Activity<em>per activity</em></span><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;2.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Weekly bonus<em>per week</em></span><div class=&quot;cm-money cm-money-bonus&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;4.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                </div>
+              </div>
+            </div>
+            <div class=&quot;cm-card&quot;>
+              <div class=&quot;cm-tier cm-tier-low&quot;>
+                <div class=&quot;cm-tier-hd&quot;><span class=&quot;cm-dot lv-low&quot;></span><span class=&quot;cm-tier-txt&quot;><b>Low</b><em>Reduced incentive</em></span></div>
+                <div class=&quot;cm-fields&quot;>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Daily reflection<em>per entry</em></span><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Activity<em>per activity</em></span><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Weekly bonus<em>per week</em></span><div class=&quot;cm-money cm-money-bonus&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;1.50&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                </div>
+              </div>
+            </div>
+            <div class=&quot;cm-card&quot;>
+              <div class=&quot;cm-tier cm-tier-none&quot;>
+                <div class=&quot;cm-tier-hd&quot;><span class=&quot;cm-dot lv-none&quot;></span><span class=&quot;cm-tier-txt&quot;><b>No Contingency</b><em>Tracking only</em></span></div>
+                <div class=&quot;cm-fields&quot;>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Daily reflection<em>per entry</em></span><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Activity<em>per activity</em></span><div class=&quot;cm-money&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                  <div class=&quot;cm-field&quot;><span class=&quot;cm-field-l&quot;>Weekly bonus<em>per week</em></span><div class=&quot;cm-money cm-money-bonus&quot;><span>$</span><input type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.5&quot; value=&quot;0.00&quot; onchange=&quot;this.value=(parseFloat(this.value)||0).toFixed(2)&quot;></div></div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class=&quot;cm-actionbar&quot; id=&quot;cmActionbar&quot;>
             <span class=&quot;cm-dirty-note&quot;>Unsaved changes</span>
@@ -7572,24 +7577,50 @@ function jnChatSend(){var inp=document.getElementById('jnChatInput');if(!inp){re
             <button class=&quot;btn btn-primary cm-btn&quot; type=&quot;button&quot; onclick=&quot;cmRewardsSave()&quot;>Save changes</button>
           </div>
           <style>
-            #sec-rewards .cm-table-wrap{overflow-x:auto}
-            #sec-rewards .cm-table{width:100%;border-collapse:separate;border-spacing:0;min-width:560px}
-            #sec-rewards .cm-table th{font:700 12px/1 Manrope,Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#8B928A;padding:0 14px 13px;border-bottom:1px solid rgba(60,70,60,.12);text-align:center;white-space:nowrap}
-            #sec-rewards .cm-table th:first-child{text-align:left}
-            #sec-rewards .cm-table td{padding:16px 14px;border-bottom:1px solid rgba(60,70,60,.07);vertical-align:middle;text-align:center}
-            #sec-rewards .cm-table td:first-child{text-align:left}
-            #sec-rewards .cm-table tbody tr:last-child td{border-bottom:none}
-            #sec-rewards .cm-table tbody tr:hover td{background:#F7F9FB}
-            #sec-rewards .cm-lvl{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 Manrope,Inter,sans-serif;color:#242A24}
-            #sec-rewards .cm-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block}
-            #sec-rewards .cm-dot.lv-high{background:#3E7CBF}
-            #sec-rewards .cm-dot.lv-low{background:#9A7C28}
-            #sec-rewards .cm-dot.lv-none{background:#9AA0A6}
-            #sec-rewards .cm-money{display:inline-flex;align-items:center;gap:3px;background:#fff;border:1.5px solid #DDE2E8;border-radius:9px;padding:6px 12px;transition:border .14s,box-shadow .14s}
+            #sec-rewards .cm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+            #sec-rewards .cm-card{border:1px solid #E6EAEF;border-radius:16px;background:#fff;overflow:hidden}
+            #sec-rewards .cm-tier{padding:18px 20px}
+            #sec-rewards .cm-card .cm-tier + .cm-tier{border-top:1px solid #EDF0F3}
+            /* Tier header chip (dot + name + descriptor), keyed by level colour */
+            #sec-rewards .cm-tier-hd{display:inline-flex;align-items:center;gap:12px;padding:9px 16px 9px 13px;border-radius:13px;border:1px solid transparent;margin-bottom:16px}
+            #sec-rewards .cm-tier-txt{display:flex;flex-direction:column;gap:3px;text-align:left}
+            #sec-rewards .cm-tier-txt b{font:700 15.5px/1 Manrope,Inter,sans-serif;color:#222A2E}
+            #sec-rewards .cm-tier-txt em{font:600 11.5px/1 Manrope,Inter,sans-serif;font-style:normal;color:#9BA2A8}
+            #sec-rewards .cm-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block}
+            #sec-rewards .cm-tier-high .cm-tier-hd{background:rgba(62,124,191,.07);border-color:rgba(62,124,191,.16)}
+            #sec-rewards .cm-tier-high .cm-tier-txt em{color:#4E7CAE}
+            #sec-rewards .cm-tier-low .cm-tier-hd{background:rgba(154,124,40,.08);border-color:rgba(154,124,40,.18)}
+            #sec-rewards .cm-tier-low .cm-tier-txt em{color:#977A2A}
+            #sec-rewards .cm-tier-none .cm-tier-hd{background:rgba(150,160,166,.1);border-color:rgba(150,160,166,.2)}
+            #sec-rewards .cm-dot.lv-high{background:#3E7CBF;box-shadow:0 0 0 3px rgba(62,124,191,.17)}
+            #sec-rewards .cm-dot.lv-low{background:#9A7C28;box-shadow:0 0 0 3px rgba(154,124,40,.17)}
+            #sec-rewards .cm-dot.lv-none{background:#9AA0A6;box-shadow:0 0 0 3px rgba(150,160,166,.18)}
+            /* Fields stacked vertically inside each card: label left, money right */
+            #sec-rewards .cm-fields{display:flex;flex-direction:column;gap:13px}
+            #sec-rewards .cm-field{display:flex;align-items:center;justify-content:space-between;gap:12px}
+            #sec-rewards .cm-field-l{display:flex;flex-direction:column;gap:3px;font:700 11px/1.3 Manrope,Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#99A1A9}
+            #sec-rewards .cm-field-l em{font:600 10px/1 Manrope,Inter,sans-serif;letter-spacing:.2px;text-transform:none;font-style:normal;color:#BBC1C8}
+            /* Money inputs */
+            #sec-rewards .cm-money{display:flex;align-items:center;gap:4px;width:118px;flex:0 0 auto;box-sizing:border-box;background:#fff;border:1.5px solid #E2E7EC;border-radius:10px;padding:9px 14px;justify-content:flex-end;transition:border .14s,box-shadow .14s}
+            #sec-rewards .cm-money:hover{border-color:#C9D2DB}
             #sec-rewards .cm-money:focus-within{border-color:#6C9FCC;box-shadow:0 0 0 3px rgba(108,159,204,.14)}
-            #sec-rewards .cm-money>span{font:700 15px/1 Manrope,Inter,sans-serif;color:#8A928A}
-            #sec-rewards .cm-money input{width:60px;border:none;outline:none;background:none;font:700 16px/1 Manrope,Inter,sans-serif;color:#1A2230;text-align:right;-moz-appearance:textfield}
+            #sec-rewards .cm-money>span{font:700 14px/1 Manrope,Inter,sans-serif;color:#9AA2AA;flex-shrink:0}
+            #sec-rewards .cm-money input{width:100%;min-width:0;border:none;outline:none;background:none;font:700 16px/1 Manrope,Inter,sans-serif;color:#1A2230;text-align:right;-moz-appearance:textfield}
             #sec-rewards .cm-money input::-webkit-outer-spin-button,#sec-rewards .cm-money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+            /* Weekly bonus = the headline payout, lightly accented */
+            #sec-rewards .cm-money-bonus{background:#F4F8FC;border-color:#D7E3F0}
+            #sec-rewards .cm-money-bonus>span{color:#6E97C2}
+            #sec-rewards .cm-money-bonus input{color:#2F6DB0}
+            #sec-rewards .cm-tier-none .cm-money input,#sec-rewards .cm-tier-none .cm-money>span{color:#AEB4BA}
+            #sec-rewards .cm-tier-none .cm-money-bonus{background:#F7F8F9;border-color:#E4E7EB}
+            /* Narrower: 3-up becomes a single column of full-width cards */
+            @media(max-width:980px){
+              #sec-rewards .cm-cards{grid-template-columns:1fr}
+            }
+            @media(max-width:560px){
+              #sec-rewards .cm-field-l{flex-direction:row;align-items:baseline;gap:6px}
+              #sec-rewards .cm-tier-hd{display:flex}
+            }
             #sec-rewards .cm-actionbar{display:none;align-items:center;justify-content:flex-end;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(60,70,60,.1)}
             #sec-rewards .cm-actionbar.show{display:flex}
             #sec-rewards .cm-dirty-note{margin-right:auto;font:600 13px/1 Manrope,Inter,sans-serif;color:#9A7C28;display:inline-flex;align-items:center;gap:7px}
@@ -11466,7 +11497,7 @@ body:not(.rh-authed) #mobLogo{display:none!important}
 #sec-patients .hr-table .text-xs{font-size:var(--fz-caption);font-weight:var(--fw-body)}
 </style>
 <script>
-function rhLabelTables(){try{var ts=document.querySelectorAll('.section table');for(var i=0;i<ts.length;i++){var t=ts[i];t.classList.add('rtable');var hs=t.querySelectorAll('thead th');var hdr=[];for(var h=0;h<hs.length;h++){var _hc=hs[h].cloneNode(true);var _jk=_hc.querySelectorAll('.ci-info,.ci-sort,button');for(var _j=0;_j<_jk.length;_j++){if(_jk[_j].parentNode)_jk[_j].parentNode.removeChild(_jk[_j]);}hdr.push(_hc.textContent.replace(/\s+/g,' ').trim());}var rows=t.querySelectorAll('tbody tr');for(var r=0;r<rows.length;r++){var tds=rows[r].children;for(var c=0;c<tds.length;c++){var td=tds[c];var lab=hdr[c];if(lab!==undefined){if(lab!==''){td.setAttribute('data-label',lab);}}if(c===0){td.classList.add('td-title');}if(c===tds.length-1){if(td.querySelector('button,.rowact')){td.classList.add('td-actions');}}}}}}catch(e){}}
+function rhLabelTables(){try{var ts=document.querySelectorAll('.section table');for(var i=0;i<ts.length;i++){var t=ts[i];if(t.hasAttribute('data-plain')){continue;}t.classList.add('rtable');var hs=t.querySelectorAll('thead th');var hdr=[];for(var h=0;h<hs.length;h++){var _hc=hs[h].cloneNode(true);var _jk=_hc.querySelectorAll('.ci-info,.ci-sort,button');for(var _j=0;_j<_jk.length;_j++){if(_jk[_j].parentNode)_jk[_j].parentNode.removeChild(_jk[_j]);}hdr.push(_hc.textContent.replace(/\s+/g,' ').trim());}var rows=t.querySelectorAll('tbody tr');for(var r=0;r<rows.length;r++){var tds=rows[r].children;for(var c=0;c<tds.length;c++){var td=tds[c];var lab=hdr[c];if(lab!==undefined){if(lab!==''){td.setAttribute('data-label',lab);}}if(c===0){td.classList.add('td-title');}if(c===tds.length-1){if(td.querySelector('button,.rowact')){td.classList.add('td-actions');}}}}}}catch(e){}}
 try{rhLabelTables();}catch(e){}
 function rhHeaderIcon(l){l=(l||'').toLowerCase();
  if(/full name|patient|name|member|staff|^user/.test(l))return 'circle-user';
