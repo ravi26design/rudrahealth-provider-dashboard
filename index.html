@@ -8979,6 +8979,42 @@ function closeMobSidebar(){var s=document.querySelector('.sidebar'),o=document.g
   .dhr-meta .mi{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .dhr-meta .mi svg{width:15px;height:15px;flex-shrink:0}
 </style>
+<style>
+#modalRscDetail .rscd-modal{max-width:560px;width:94%;padding:0;max-height:90vh;overflow-y:auto;border-radius:20px;position:relative}
+#modalRscDetail .rscd-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+#modalRscDetail .rscd-x:hover{background:rgba(255,255,255,.36)}
+#modalRscDetail .rscd-x i{width:17px;height:17px}
+#modalRscDetail .rscd-hero{position:relative;padding:26px 26px 22px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#3E7ABB,#5E9AD6)}
+#modalRscDetail .rscd-hero.t-video{background:linear-gradient(135deg,#D4736A,#E08C84)}
+#modalRscDetail .rscd-hero.t-book{background:linear-gradient(135deg,#3E9A7C,#58B89A)}
+#modalRscDetail .rscd-hero.t-podcast{background:linear-gradient(135deg,#D99A3E,#E8B85E)}
+#modalRscDetail .rscd-hero.t-course{background:linear-gradient(135deg,#8B7EC8,#A594DC)}
+#modalRscDetail .rscd-hero-glyph{position:absolute;right:-20px;bottom:-30px;width:150px;height:150px;color:#fff;opacity:.15;transform:rotate(-12deg)}
+#modalRscDetail .rscd-type{display:inline-block;font:700 10.5px/1 Manrope,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.22);padding:5px 11px;border-radius:20px;margin-bottom:12px;position:relative}
+#modalRscDetail .rscd-title{font:800 22px/1.25 Sora,Inter,sans-serif;margin:0;position:relative;max-width:88%}
+#modalRscDetail .rscd-body{padding:20px 26px 4px}
+#modalRscDetail .rscd-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#modalRscDetail .rscd-chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 Manrope,Inter,sans-serif;color:#51607A;background:#F4F6FA;border:1px solid #E6EAF1;border-radius:9px;padding:7px 11px}
+#modalRscDetail .rscd-chip i{width:13px;height:13px;color:#8A93A6}
+#modalRscDetail .rscd-chip.ceu{color:#2F8F72;background:#E9F6F1;border-color:#CDE9DF}
+#modalRscDetail .rscd-chip.ceu i{color:#2F8F72}
+#modalRscDetail .rscd-desc{font-size:14px;line-height:1.65;color:#45505E;margin:0 0 20px}
+#modalRscDetail .rscd-sec-t{font:700 11px/1 Manrope,Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#9AA0AC;margin-bottom:13px}
+#modalRscDetail .rscd-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+#modalRscDetail .rscd-points li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#3A4450;line-height:1.45}
+#modalRscDetail .rscd-points li i{width:17px;height:17px;color:#3E9A7C;flex:none;margin-top:1px}
+#modalRscDetail .rscd-foot{display:flex;justify-content:flex-end;gap:10px;padding:18px 26px 24px;margin-top:16px;border-top:1px solid #EEF1F5}
+#rscGrid .rsc-card{cursor:pointer}
+@media(max-width:600px){#modalRscDetail .rscd-modal{width:100%;max-width:calc(100vw - 20px)}#modalRscDetail .rscd-title{font-size:19px;max-width:100%}#modalRscDetail .rscd-hero{padding:22px 20px 18px}#modalRscDetail .rscd-body{padding:18px 20px 2px}#modalRscDetail .rscd-foot{padding:16px 20px 20px}}
+</style>
+<div class=&quot;modal-overlay&quot; id=&quot;modalRscDetail&quot; onclick=&quot;closeModal('modalRscDetail')&quot;>
+  <div class=&quot;modal rscd-modal&quot; onclick=&quot;event.stopPropagation()&quot;>
+    <button class=&quot;rscd-x&quot; onclick=&quot;closeModal('modalRscDetail')&quot; aria-label=&quot;Close&quot;><i data-lucide='x'></i></button>
+    <div class=&quot;rscd-hero&quot; id=&quot;rscdHero&quot;><i data-lucide='book-open' class=&quot;rscd-hero-glyph&quot; id=&quot;rscdGlyph&quot;></i><span class=&quot;rscd-type&quot; id=&quot;rscdType&quot;>Article</span><h2 class=&quot;rscd-title&quot; id=&quot;rscdTitle&quot;></h2></div>
+    <div class=&quot;rscd-body&quot;><div class=&quot;rscd-meta&quot; id=&quot;rscdMeta&quot;></div><p class=&quot;rscd-desc&quot; id=&quot;rscdDesc&quot;></p><div class=&quot;rscd-sec-t&quot; id=&quot;rscdPointsHead&quot;>What you'll take away</div><ul class=&quot;rscd-points&quot; id=&quot;rscdPoints&quot;></ul></div>
+    <div class=&quot;rscd-foot&quot;><button class=&quot;btn btn-secondary&quot; onclick=&quot;closeModal('modalRscDetail')&quot;>Close</button><button class=&quot;btn btn-primary&quot; id=&quot;rscdCta&quot; onclick=&quot;rscdCtaClick()&quot;>Open</button></div>
+  </div>
+</div>
 <div class=&quot;modal-overlay&quot; id=&quot;modalDailyHighRisk&quot; onclick=&quot;closeModal('modalDailyHighRisk')&quot;>
   <div class=&quot;modal&quot; onclick=&quot;event.stopPropagation()&quot; style=&quot;max-width:500px&quot;>
     <div class=&quot;dhr-head&quot;>
@@ -9736,9 +9772,56 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
   function epPhotoRemoveFn(){window._epPhotoTmp='';var p=document.getElementById('epAvaPrev');if(p){p.textContent=p.getAttribute('data-ini')||'';}_epSetPrev('');var rm=document.getElementById('epPhotoRemove');if(rm)rm.style.display='none';var fi=document.getElementById('epPhotoInput');if(fi)fi.value='';}
   window.epPhotoPick=epPhotoPick;window.epPhotoRemoveFn=epPhotoRemoveFn;
   function rscFilter(cat, el){var g=document.getElementById('rscGrid');if(g){var cards=g.querySelectorAll('.rsc-card');cards.forEach(function(c){c.style.display=(cat==='all'||c.getAttribute('data-cat')===cat)?'':'none';});}var tabs=document.querySelectorAll('#rscTabs .tab');tabs.forEach(function(t){t.classList.remove('active');});if(el)el.classList.add('active');}
-  function rscOpen(btn){var c=btn.closest('.rsc-card')||btn.closest('.rsc-feat');var t=c?c.getAttribute('data-title'):'';if(window.toast)toast('Opening: '+(t||'resource'),'info');}
+  var RSC_DETAILS={
+'Motivational Interviewing: Core Skills Refresher':{desc:'A refresher on the core MI skills — open questions, affirmations, reflective listening and summaries — and how they draw out the motivation a person already carries.',points:['Practice the four core OARS skills','Roll with resistance instead of confronting it','Recognize and reinforce change talk']},
+'Setting Healthy Boundaries as a Peer Specialist':{desc:'Clear boundaries protect both you and the people you support. This piece covers where lines commonly blur in peer work and how to hold them with warmth.',points:['Spot early signs of boundary drift','Say no without damaging rapport','Protect your own recovery and energy']},
+'Understanding MOUD: Methadone, Buprenorphine, Naltrexone':{desc:'A plain-language guide to the three main medications for opioid use disorder — how each one works, what to expect, and how to talk about them without stigma.',points:['Compare how each medication works','Address common myths about MOUD','Support adherence and shared decisions']},
+'Trauma-Informed Language That Builds Trust':{desc:'The words we choose can rebuild trust or erode it. Learn language patterns that feel safe to people who carry trauma histories.',points:['Swap stigmatizing terms for neutral ones','Lead with safety, choice and collaboration','Repair quickly when language misses']},
+'De-escalation in Crisis Moments':{desc:'A practical walkthrough of staying calm and grounded when a conversation escalates, with techniques you can use in the moment.',points:['Read escalation cues early','Regulate your own tone and body language','Guide the moment back toward safety']},
+'Sharing Your Lived Experience Ethically':{desc:'Your story is a powerful tool when it is used with intention. This session covers when and how to share it so that it serves the other person.',points:['Share with purpose, not habit','Keep the focus on the other person','Protect your own privacy and limits']},
+'Harm Reduction 101':{desc:'An introduction to harm-reduction principles and how to meet people where they are, without requiring abstinence as the starting point.',points:['Understand the harm-reduction philosophy','Offer practical safety strategies','Reduce stigma and keep people engaged']},
+'In the Realm of Hungry Ghosts':{desc:'A landmark work by Gabor Maté that draws on years with patients to argue that addiction is rooted in pain and disconnection.',points:['See addiction through a trauma lens','Understand the biology of craving','Reflect on compassion-first care']},
+'The Body Keeps the Score':{desc:'An influential exploration by Bessel van der Kolk of how trauma reshapes the body and brain — and the paths that help people heal.',points:['Learn how trauma lives in the body','Explore evidence-based healing paths','Connect theory to daily peer work']},
+'Lost Connections':{desc:'Johann Hari examines the social and environmental roots of depression and anxiety, and the power of reconnection in recovery.',points:['Rethink the causes of depression','See connection as a core intervention','Apply the ideas to peer support']},
+'Recovery Stories: Voices from the Field':{desc:'Candid conversations with people in long-term recovery and the peers who walked beside them — honest, hopeful and grounded in real experience.',points:['Hear recovery journeys first-hand','Learn what peer support felt like','Find language and hope to carry forward']},
+'The Science of Addiction, Explained':{desc:'An accessible deep-dive into the neuroscience of addiction — what happens in the brain, why relapse occurs, and what recovery changes.',points:['Understand the brain reward system','Learn why relapse fits the pattern','Translate the science for the people you support']}
+};
+  function rscCtaLabel(cat){return cat==='video'?'Watch video':cat==='podcast'?'Listen now':cat==='book'?'Add to reading list':cat==='course'?'Start course':'Read article';}
+  function rscTxt(el){return el?(el.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function rscOpenCard(card){
+    if(!card)return;
+    var cat=card.getAttribute('data-cat')||'article';
+    var title=card.getAttribute('data-title')||rscTxt(card.querySelector('.rsc-title'))||'Resource';
+    var typeLbl=rscTxt(card.querySelector('.rsc-type'))||cat;
+    var dur=rscTxt(card.querySelector('.rsc-dur'));
+    var src=rscTxt(card.querySelector('.rsc-src'));
+    var ceu=rscTxt(card.querySelector('.rsc-ceu'));
+    var tag=rscTxt(card.querySelector('.rsc-tag'));
+    var glyphs={article:'book-open',video:'play-circle',book:'book',podcast:'podcast',course:'graduation-cap'};
+    var det=RSC_DETAILS[title]||{};
+    var hero=document.getElementById('rscdHero');hero.className='rscd-hero t-'+cat;
+    document.getElementById('rscdType').textContent=typeLbl;
+    document.getElementById('rscdTitle').textContent=title;
+    document.getElementById('rscdGlyph').setAttribute('data-lucide',glyphs[cat]||'book-open');
+    var meta=document.getElementById('rscdMeta');meta.innerHTML='';
+    function addChip(icon,txt,cls){if(!txt)return;var s=document.createElement('span');s.className='rscd-chip'+(cls?' '+cls:'');if(icon){var ic=document.createElement('i');ic.setAttribute('data-lucide',icon);s.appendChild(ic);}s.appendChild(document.createTextNode(txt));meta.appendChild(s);}
+    addChip(cat==='book'?'book-open':'clock',dur);
+    addChip(cat==='book'?'user':(cat==='course'?'layers':'folder'),src);
+    if(ceu)addChip('award',ceu,'ceu');
+    if(tag&&!ceu)addChip('tag',tag);
+    document.getElementById('rscdDesc').textContent=det.desc||('A curated '+cat+' from the RudraHealth learning library.');
+    var head=document.getElementById('rscdPointsHead');var ul=document.getElementById('rscdPoints');ul.innerHTML='';
+    var pts=det.points||[];head.style.display=pts.length?'':'none';
+    pts.forEach(function(p){var li=document.createElement('li');var ic=document.createElement('i');ic.setAttribute('data-lucide','check-circle');li.appendChild(ic);var sp=document.createElement('span');sp.textContent=p;li.appendChild(sp);ul.appendChild(li);});
+    var cta=document.getElementById('rscdCta');cta.textContent=rscCtaLabel(cat);cta.setAttribute('data-rsc-title',title);
+    openModal('modalRscDetail');
+    try{if(window.lucide)lucide.createIcons();}catch(e){}
+  }
+  function rscOpen(btn){rscOpenCard(btn.closest('.rsc-card')||btn.closest('.rsc-feat'));}
+  function rscdCtaClick(){var cta=document.getElementById('rscdCta');var t=cta.getAttribute('data-rsc-title');if(window.toast)toast('Opening: '+(t||'resource'),'info');}
+  document.addEventListener('click',function(e){var card=e.target.closest('#rscGrid .rsc-card');if(!card)return;var b=e.target.closest('button,a');if(b){var oc=b.getAttribute('onclick')||'';if(/rscToggleBook|rscOpen/.test(oc))return;}rscOpenCard(card);});
   function rscToggleBook(b){var on=b.classList.toggle('rsc-on');b.textContent=on?'On your reading list':'Add to reading list';if(window.toast)toast(on?'Added to your reading list':'Removed from your reading list','success');}
-  window.rscFilter=rscFilter;window.rscOpen=rscOpen;window.rscToggleBook=rscToggleBook;
+  window.rscFilter=rscFilter;window.rscOpen=rscOpen;window.rscToggleBook=rscToggleBook;window.rscOpenCard=rscOpenCard;window.rscdCtaClick=rscdCtaClick;
   function apptIni(n){var p=(n||'').replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/);return((p[0]?p[0][0]:'')+(p[1]?p[1][0]:'')).toUpperCase()||'P';}
   function apptPtAvatars(){var avs=document.querySelectorAll('.appt-pt .appt-pt-ava');avs.forEach(function(a){var nm=a.getAttribute('data-name')||'';if(!a.querySelector('.ini')){var sp=document.createElement('span');sp.className='ini';sp.textContent=apptIni(nm);a.appendChild(sp);}if(a.querySelector('img'))return;var img=document.createElement('img');img.src='https://i.pravatar.cc/80?u='+encodeURIComponent(nm+'-rudrahealth');img.onerror=function(){this.remove();};a.appendChild(img);});}
   function apptPtToggle(e){if(e&&e.stopPropagation)e.stopPropagation();var _b=e&&(e.currentTarget||e.target);var m=(_b&&_b.closest)?_b.closest('.appt-pt'):document.getElementById('apptPt');if(!m)return;if(window.apptPtAvatars)apptPtAvatars();var opening=!m.classList.contains('open');if(opening){document.querySelectorAll('.appt-pt.open').forEach(function(o){if(o!==m)o.classList.remove('open');});}m.classList.toggle('open');if(opening){if(m.id==='apptTimeDd'&&window.apptRenderSlots)apptRenderSlots();if(m.id==='apptDateDd'&&window.apptRenderDates)apptRenderDates();var inp=m.querySelector('.appt-pt-search input');if(inp){inp.value='';apptPtSearch(inp);setTimeout(function(){inp.focus();},30);}}}
