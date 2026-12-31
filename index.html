@@ -3782,10 +3782,11 @@ body.persona-uw #page-app .pd-actions .pd-iconbtn[data-tip='Video']{display:none
   .tb-context .tb-ctx-ic{width:14px;height:14px;color:#98A2B2;flex:none}
   .tb-context .tb-ctx-org{color:#1A2230;font-weight:700;letter-spacing:-.01em}
   .tb-context .tb-ctx-role{color:#2C639D;font-weight:700}
-  .tb-context .tb-ctx-loc{color:#5A6472}
-  .tb-context .tb-ctx-locsel{appearance:none!important;-webkit-appearance:none!important;-moz-appearance:none!important;border:none;background:transparent!important;background-image:none!important;font:600 12.5px/1 Manrope,Inter,sans-serif;color:#5A6472;cursor:pointer;outline:none;padding:0!important;margin:0;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-context .tb-ctx-loc{color:#5A6472;position:relative;cursor:pointer}
+  .tb-context .tb-ctx-locval{font:600 12.5px/1 Manrope,Inter,sans-serif;color:#5A6472;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+  .tb-context .tb-ctx-loc:hover .tb-ctx-locval{color:#2C639D}
+  .tb-context .tb-ctx-locsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0!important;border:none;background:transparent!important;background-image:none!important;appearance:none!important;-webkit-appearance:none!important;-moz-appearance:none!important;z-index:2}
   .tb-context .tb-ctx-locsel::-ms-expand{display:none}
-  .tb-context .tb-ctx-locsel:hover{color:#2C639D}
   #page-app .tb-ctx-locsel:focus,#page-app .tb-ctx-locsel:focus-visible,.tb-ctx-locsel:focus,.tb-ctx-locsel:focus-visible{outline:none!important;box-shadow:none!important;border-color:transparent!important}
   .tb-context .tb-ctx-loc > span{display:inline-block;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
   .tb-context .tb-ctx-caret{width:13px;height:13px;color:#98A2B2;flex:none;margin-left:-3px;pointer-events:none}
@@ -9444,7 +9445,7 @@ function pdNav(d){if(window.toast)toast(d>0?'Next period':'Previous period','inf
     if (locEl){
       var locs = cfg.locs, cur = rhCtxCurrentLoc(p);
       if (locs.length > 1){
-        locEl.innerHTML = '<i data-lucide=&quot;map-pin&quot; class=&quot;tb-ctx-ic&quot;></i><select class=&quot;tb-ctx-locsel&quot; aria-label=&quot;Location&quot; onchange=&quot;rhCtxLocChange(this.value)&quot;>' + locs.map(function(l){ return '<option' + (l === cur ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select><i data-lucide=&quot;chevron-down&quot; class=&quot;tb-ctx-caret&quot;></i>';
+        locEl.innerHTML = '<i data-lucide=&quot;map-pin&quot; class=&quot;tb-ctx-ic&quot;></i><span class=&quot;tb-ctx-locval&quot;>' + cur + '</span><i data-lucide=&quot;chevron-down&quot; class=&quot;tb-ctx-caret&quot;></i><select class=&quot;tb-ctx-locsel&quot; aria-label=&quot;Location&quot; onchange=&quot;rhCtxLocChange(this.value)&quot;>' + locs.map(function(l){ return '<option' + (l === cur ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select>';
       } else {
         locEl.innerHTML = '<i data-lucide=&quot;map-pin&quot; class=&quot;tb-ctx-ic&quot;></i><span>' + cur + '</span>';
       }
